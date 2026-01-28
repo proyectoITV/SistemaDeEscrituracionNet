@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="WpfApplication2.UserControl1"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="499" d:DesignWidth="952" Loaded="UserControl_Loaded" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit">
+    <UserControl.Resources>
+        <ResourceDictionary  >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Background="White" Name="gdDetalle">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="108*" />
+            <ColumnDefinition Width="186*" />
+            <ColumnDefinition Width="131*" />
+            <ColumnDefinition Width="189*" />
+            <ColumnDefinition Width="130*" />
+            <ColumnDefinition Width="208*" />
+        </Grid.ColumnDefinitions>
+        <GroupBox Grid.ColumnSpan="6" Header="Datos del dependiente" Height="118" HorizontalAlignment="Left" Margin="18,40,0,0" Name="gboxDependiente" VerticalAlignment="Top" Width="918" Style="{StaticResource EstiloGroupBox}">
+            <Grid>
+                <CheckBox Content="Copropietario" Height="16" HorizontalAlignment="Left" Margin="13,78,0,0" Name="chkDepCopropietario" VerticalAlignment="Top" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="100,11,0,0" Name="txtNombre" Style="{StaticResource Texbox}" TabIndex="1" Text="{Binding Path=Nombres}" VerticalAlignment="Top" Width="167" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="415,16,0,0" Name="txtPaterno" Style="{StaticResource Texbox}" TabIndex="2" Text="{Binding Path=ApellidoPaterno}" VerticalAlignment="Top" Width="167" />
+                <TextBox Height="23" HorizontalAlignment="Right" Margin="0,10,4,0" Name="txtMaterno" Style="{StaticResource Texbox}" TabIndex="3" Text="{Binding Path=ApellidoMaterno}" VerticalAlignment="Top" Width="167" />
+                <Label Content="Apellido Paterno:" Height="28" HorizontalAlignment="Left" Margin="279,11,0,0" Name="lblApellidoPaterno" VerticalAlignment="Top" />
+                <Label Content="Apellido Materno:" Height="28" HorizontalAlignment="Left" Margin="601,10,0,0" Name="lblApellidoMaterno" VerticalAlignment="Top" />
+                <Label Content="Nombre:" Height="28" HorizontalAlignment="Left" Margin="11,11,0,0" Name="label1" VerticalAlignment="Top" />
+                <Label Content="Sexo:" Height="28" HorizontalAlignment="Left" Margin="279,41,0,0" Name="lblSexo" VerticalAlignment="Top" Width="39" />
+                <ComboBox DisplayMemberPath="Sexo" FontSize="11" FontWeight="Normal" Height="24" HorizontalAlignment="Left" IsSynchronizedWithCurrentItem="False" ItemsSource="{Binding sexo}" Margin="415,44,0,0" Name="cboxSexo" SelectedIndex="0" SelectedValue="{Binding Path=SelectedItem.IdSexo, ElementName=cboxSexo, Mode=Default}" SelectedValuePath="IdSexo" Style="{StaticResource EstiloCombo}" TabIndex="5" VerticalAlignment="Top" Width="167" />
+                <my:DatePicker Height="25" HorizontalAlignment="Right" Margin="0,42,640,0" Name="dtpFechaNac" TabIndex="4" Text="{Binding Path=FechaNac}" VerticalAlignment="Top" Width="167" />
+                <Label Content="Fecha de Nac:" Height="28" HorizontalAlignment="Left" Margin="10,41,0,0" Name="lblFechaNac" VerticalAlignment="Top" />
+                <ComboBox DisplayMemberPath="Parentesco" Height="23" HorizontalAlignment="Left" ItemsSource="{Binding}" Margin="734,40,0,0" Name="cboxParentesco" SelectedValue="{Binding Path=SelectedItem.IdParentesco, ElementName=cboxParentesco, Mode=Default}" SelectedValuePath="IdParentesco" Style="{StaticResource EstiloCombo}" TabIndex="6" VerticalAlignment="Top" Width="167" />
+                <Label Content="Parentesco:" Height="28" HorizontalAlignment="Left" Margin="600,40,0,0" Name="label2" VerticalAlignment="Top" Width="72" />
+            </Grid>
+        </GroupBox>
+        
+        <Button Grid.Column="5" Height="30" HorizontalAlignment="Left" Margin="89,424,0,0" Name="cmdCancelar" VerticalAlignment="Top" Width="100" Click="cmdCancelar_Click" Style="{StaticResource RoundedButton}">
+            <Grid Width="100">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="11*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Margin="2.5,2,2.5,4" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+                <TextBlock FontFamily="calibri" FontSize="12" FontWeight="Normal" Foreground="Black" Grid.Column="1" HorizontalAlignment="Left" Margin="4,4.675,0,8.325" Width="60" Text="Cancelar"></TextBlock>
+            </Grid>
+        </Button>
+        <Button Grid.Column="4" Grid.ColumnSpan="2" Height="30" HorizontalAlignment="Left" Margin="110,423,0,0" Name="cmdAceptar" VerticalAlignment="Top" Width="100" Click="cmdAceptar_Click" Style="{StaticResource RoundedButton}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/aprobar.png" />
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="10,5.5,16,7.5" Text="Aceptar"></TextBlock>
+            </Grid>
+        </Button>
+        <Label Content="Representante:" Grid.ColumnSpan="2" Height="28" HorizontalAlignment="Left" Margin="22,172,0,0" Name="lblRepresentantes" VerticalAlignment="Top" Width="101" Visibility="Visible" />
+        <ComboBox Grid.Column="1" DisplayMemberPath="Nombres"   SelectedValue="{Binding Path=SelectedItem.IdSolicitante, ElementName=cboxRepresentantes, Mode=Default}" SelectedValuePath="IdSolicitante" Grid.ColumnSpan="5" Height="23" HorizontalAlignment="Left" ItemsSource="{Binding}" Margin="13,177,0,0" Name="cboxRepresentantes" Style="{StaticResource EstiloCombo}" VerticalAlignment="Top" Width="797" Visibility="Visible" SelectionChanged="cboxRepresentantes_SelectionChanged">
+          
+        </ComboBox>
+        <GroupBox Grid.ColumnSpan="6" Header="Datos del representante" HorizontalAlignment="Left" Margin="16,217,0,106" Name="gboxRepresentante" Width="918" IsEnabled="False" Visibility="Visible" Style="{StaticResource EstiloGroupBox}">
+            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Label Content="Nombre:" Height="24" HorizontalAlignment="Left" Margin="10,2,0,0" Name="lblNombre" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <TextBox Height="23" HorizontalAlignment="Right" Margin="0,5,16,0" Name="textBox1" VerticalAlignment="Top" Width="798" />
+                <Label Content="Fecha de Nac:" Height="24" HorizontalAlignment="Left" Margin="11,31,0,0" Name="label3" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <Label Content="Estado Civil:" Height="23" HorizontalAlignment="Left" Margin="10,89,0,0" Name="lblEdoCivil" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <Label Content="Número acta:" Height="24" HorizontalAlignment="Left" Margin="11,117,0,0" Name="lblNumeroActa" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <Label Content="Sexo:" Height="24" HorizontalAlignment="Left" Margin="11,60,0,0" Name="label4" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <TextBox Height="23" HorizontalAlignment="Right" Margin="0,31,652,0" Name="txtFechaNac" VerticalAlignment="Top" Width="162" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="92,60,0,0" Name="txtSexo" VerticalAlignment="Top" Width="162" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="92,89,0,0" Name="txtEdoCivil" VerticalAlignment="Top" Width="162" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="93,116,0,0" Name="txtNumeroActa" VerticalAlignment="Top" Width="161" />
+                <Label Content="Lugar de Nacimiento:" Height="28" HorizontalAlignment="Left" Margin="272,30,0,0" Name="lblLugarNac" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <Label Content="Nacionalidad:" Height="28" HorizontalAlignment="Left" Margin="272,60,0,0" Name="lblNacionalidad" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <Label Content="Regimen  Matrimonio:" Height="28" HorizontalAlignment="Left" Margin="272,88,0,0" Name="lblRegimen" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <Label Content="Identificación oficial:" Height="28" HorizontalAlignment="Left" Margin="272,117,0,0" Name="lblIdentificacion" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="145" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="410,33,0,0" Name="txtLugarNac" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="410,61,0,0" Name="txtNacionalidad" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="410,89,0,0" Name="txtRegimenMat" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="410,115,0,0" Name="txtIdentificacion" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="727,33,0,0" Name="txtEstadoNac" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="727,61,0,0" Name="txtOcupacion" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="727,89,0,0" Name="txtTelefono" VerticalAlignment="Top" Width="163" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="727,116,0,0" Name="txtCurp" VerticalAlignment="Top" Width="163" />
+                <Label Content="Estado de Nacimiento:" Height="28" HorizontalAlignment="Left" Margin="593,31,0,0" Name="lblEstadoNac" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="123" />
+                <Label Content="Ocupación:" Height="28" HorizontalAlignment="Left" Margin="593,58,0,0" Name="lblOcupacion" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="123" />
+                <Label Content="Telefono:" Height="28" HorizontalAlignment="Left" Margin="593,86,0,0" Name="lblTelefono" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="123" />
+                <Label Content="CURP:" Height="28" HorizontalAlignment="Left" Margin="593,116,0,0" Name="lblCurp" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="123" />
+            </Grid>
+        </GroupBox>
+        <TextBlock Height="15" HorizontalAlignment="Right" Margin="0,0,24,85" Name="txbModificar" VerticalAlignment="Bottom" Visibility="Visible" Width="142" Grid.Column="5"><Hyperlink Click="hLinkModificar_Click" Name="hLinkModificar" Foreground="#FF262641">Modificar Representante</Hyperlink></TextBlock>
+        <Button Height="30" HorizontalAlignment="Left" Margin="19,422,0,0" Name="cboxAgregar" VerticalAlignment="Top" Width="100" Click="cboxAgregar_Click" Grid.ColumnSpan="2" Style="{StaticResource RoundedButton}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/agregar.png" />
+                <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Margin="0,11,10,3" Text="Representante" TextAlignment="Center" Grid.Column="1"></TextBlock>
+                <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.Column="1" Margin="10,1,16,13" Text="Agregar" TextAlignment="Center"></TextBlock>
+            </Grid>
+        </Button>
+    </Grid>
+</UserControl>

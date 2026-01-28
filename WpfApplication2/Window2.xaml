@@ -1,0 +1,10 @@
+﻿<Window x:Class="WpfApplication2.Window2"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+   Icon="/WpfApplication2;component/IconoEscrituracion.ico"
+    Title=""  Height="245" Width="430" Closed="Window_Closed" 
+        WindowStartupLocation="CenterScreen" WindowState="Maximized" WindowStyle="SingleBorderWindow">
+    <Grid  Name="Master">
+        
+    </Grid>
+</Window>

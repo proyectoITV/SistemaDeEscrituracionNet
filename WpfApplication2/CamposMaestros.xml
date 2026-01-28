@@ -1,0 +1,517 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<node type="General" Name="CamposDisponibles">
+  <node type="ObjetoOperacion" Name="ObjetoOperacion">
+    <node type="DescripcionColonia" Name="DescripcionColonia">
+      <node type="Municipio" Name="Municipio">
+        <node type="Municipio" Name="VCSL108"/>
+      </node>
+      <node type="NombreColonia" Name="NombreColonia">
+        <node type="NombreColonia" Name="VCSL110"/>
+      </node>
+      <node type="DatosOrigenColonia" Name="DatosOrigenColonia">
+        <node type="DatosOrigenColonia" Name="VCSL134"/>
+      </node>
+      <node type="DatosFacultativos" Name="DatosFacultativos">
+        <node type="DatosFacultativos" Name="VCSL135"/>
+      </node>
+      <node type="DatosInstrumentoJuridico" Name="DatosInstrumentoJuridico">
+        <node type="DatosInstrumentoJuridico" Name="VCSL142"/>
+      </node>
+      <node type="SuperficieTotal" Name="SuperficieTotal">
+        <node type="SuperficieTotal" Name="VCSL102"/>
+      </node>
+      <node type="SuperficieConstruida" Name="SuperficieConstruida">
+        <node type="SuperficieConstruida" Name="VCSL144"/>
+      </node>
+      <node type="ColindanciaPoligono" Name="ColindanciaPoligono">
+        <node type="ColindanciaPoligono" Name="VCSL103"/>
+      </node>
+      <node type="CodigoPostal" Name="CodigoPostal">
+        <node type="CodigoPostal" Name="VCSL150"/>
+      </node>
+      <node type="AdquisicionColonia" Name="AdquisicionColonia">
+        <node type="AdquisicionColonia" Name="VCSL104"/>
+      </node>
+      <node type="NumRPPAdquisicion" Name="NumRPPAdquisicion">
+        <node type="NumRPPAdquisicion" Name="VCSL105"/>
+      </node>
+      <node type="LegajoRPPAdquisicion" Name="LegajoRPPAdquisicion">
+        <node type="LegajoRPPAdquisicion" Name="VCSL106"/>
+      </node>
+      <node type="SeccionRPPAdquisicion" Name="SeccionRPPAdquisicion">
+        <node type="SeccionRPPAdquisicion" Name="VCSL107"/>
+      </node>
+      <node type="MunicipioRPPAdquisicion" Name="MunicipioRPPAdquisicion">
+        <node type="MunicipioRPPAdquisicion" Name="VCSL108"/>
+      </node>
+      <node type="FechaRegistroAdquisicion" Name="FechaRegistroAdquisicion">
+        <node type="FechaRegistroAdquisicion" Name="VCSL109"/>
+      </node>
+      <node type="FechaAutCabildo" Name="FechaAutCabildo">
+        <node type="FechaAutCabildo" Name="VCSL111"/>
+      </node>
+      <node type="NumRPPAutCabildo" Name="NumRPPAutCabildo">
+        <node type="NumRPPAutCabildo" Name="VCSL112"/>
+      </node>
+      <node type="LegajoRPPAutCabildo" Name="LegajoRPPAutCabildo">
+        <node type="LegajoRPPAutCabildo" Name="VCSL113"/>
+      </node>
+      <node type="SeccionRPPAutCabildo" Name="SeccionRPPAutCabildo">
+        <node type="SeccionRPPAutCabildo" Name="VCSL114"/>
+      </node>
+      <node type="MunicipioRPPAutCabildo" Name="MunicipioRPPAutCabildo">
+        <node type="MunicipioRPPAutCabildo" Name="VCSL115"/>
+      </node>
+      <node type="FechaRegistroRPPAutCabildo" Name="FechaRegistroRPPAutCabildo">
+        <node type="FechaRegistroRPPAutCabildo" Name="VCSL116"/>
+      </node>
+    </node>
+    <node type="DescripcionLote" Name="DescripcionLote">
+      <node type="Municipio" Name="Municipio">
+        <node type="Municipio" Name="VCSL108"/>
+      </node>
+      <node type="Colonia" Name="Colonia">
+        <node type="Colonia" Name="VCSL110"/>
+      </node>
+      <node type="LoteDireccion" Name="LoteDireccion">
+        <node type="LoteDireccion" Name="VCSL101"/>
+      </node>
+      <node type="Manzana" Name="Manzana">
+        <node type="Manzana" Name="VCSL118"/>
+      </node>
+      <node type="Lote" Name="Lote">
+        <node type="Lote" Name="VCSL117"/>
+      </node>
+      <node type="Superficie" Name="Superficie">
+        <node type="Superficie" Name="VCSL119"/>
+      </node>
+      <node type="NumeroFinca" Name="NumeroFinca">
+        <node type="NumeroFinca" Name="VCSL151"/>
+      </node>
+      <node type="ClaveCatastro" Name="ClaveCatastro">
+        <node type="ClaveCatastro" Name="VCSL161"/>
+      </node>
+      <node type="Orientacion1" Name="Orientacion1">
+        <node type="Orientacion1" Name="VCSL120"/>
+      </node>
+      <node type="Metros1" Name="Metros1">
+        <node type="Metros1" Name="VCSL121"/>
+      </node>
+      <node type="Colindante1" Name="Colindante1">
+        <node type="Colindante1" Name="VCSL122"/>
+      </node>
+      <node type="Orientacion2" Name="Orientacion2">
+        <node type="Orientacion2" Name="VCSL123"/>
+      </node>
+      <node type="Metros2" Name="Metros2">
+        <node type="Metros2" Name="VCSL124"/>
+      </node>
+      <node type="Colindante2" Name="Colindante2">
+        <node type="Colindante2" Name="VCSL125"/>
+      </node>
+      <node type="Orientacion3" Name="Orientacion3">
+        <node type="Orientacion3" Name="VCSL126"/>
+      </node>
+      <node type="Metros3" Name="Metros3">
+        <node type="Metros3" Name="VCSL127"/>
+      </node>
+      <node type="Colindante3" Name="Colindante3">
+        <node type="Colindante3" Name="VCSL128"/>
+      </node>
+      <node type="Orientacion4" Name="Orientacion4">
+        <node type="Orientacion4" Name="VCSL129"/>
+      </node>
+      <node type="Metros4" Name="Metros4">
+        <node type="Metros4" Name="VCSL130"/>
+      </node>
+      <node type="Colindante4" Name="Colindante4">
+        <node type="Colindante4" Name="VCSL131"/>
+      </node>
+    </node>
+  </node>
+
+  <node type="Comprador" Name="Comprador">
+    <node type="Generales" Name="Generales">
+      <node type="Nombre" Name="Nombre">
+        <node type="Nombre" Name="VC08"/>
+      </node>
+      <node type="CURP" Name="CURP">
+        <node type="CURP" Name="VC75"/>
+      </node>
+      <node type="Ocupacion" Name="Ocupacion">
+        <node type="Ocupacion" Name="VC11"/>
+      </node>
+      <node type="EstadoCivil" Name="EstadoCivil">
+        <node type="EstadoCivil" Name="VC10"/>
+      </node>
+      <node type="LugarNacimiento" Name="LugarNacimiento">
+        <node type="Originariode" Name="VCSL100"/>
+      </node>
+      <node type="DomicilioHabita" Name="*DomicilioHabita">
+        <node type="Municipio" Name="Municipio">
+          <node type="Municipio" Name="VC73"/>
+        </node>
+        <node type="Localidad" Name="Localidad">
+          <node type="Localidad" Name="VC76"/>
+        </node>
+        <node type="Colonia" Name="Colonia">
+          <node type="Colonia" Name="***************"/>
+        </node>
+        <node type="Direccion" Name="Direccion">
+          <node type="Direccion" Name="VC12"/>
+        </node>
+      </node>
+      <node type="DomicilioConstruye" Name="*DomicilioConstruye">
+        <node type="Municipio" Name="Municipio">
+          <node type="Municipio" Name="***************"/>
+        </node>
+        <node type="LocalidadConstruye" Name="LocalidadConstruye">
+          <node type="LocalidadConstruye" Name="VC79"/>
+        </node>
+        <node type="Colonia" Name="Colonia">
+          <node type="Colonia" Name="VC14"/>
+        </node>
+        <node type="Direccion" Name="Direccion">
+          <node type="Direccion" Name="VC13"/>
+        </node>
+        <node type="Calle1Construye" Name="Calle1Construye">
+          <node type="Calle1Construye" Name="VC89"/>
+        </node>
+        <node type="Calle2Construye" Name="Calle2Construye">
+          <node type="Calle2Construye" Name="VC90"/>
+        </node>
+        <node type="SeccionConstruye" Name="SeccionConstruye">
+          <node type="SeccionConstruye" Name="VC71"/>
+        </node>
+        <node type="ManzanaConstruye" Name="ManzanaConstruye">
+          <node type="ManzanaConstruye" Name="VC69"/>
+        </node>
+        <node type="LoteConstruye" Name="LoteConstruye">
+          <node type="LoteConstruye" Name="VC70"/>
+        </node>
+        <node type="SuperficiePredio" Name="SuperficiePredio">
+          <node type="SuperficiePredio" Name="VC15"/>
+        </node>
+        <node type="ColindanciaNoreste" Name="ColindanciaNoreste">
+          <node type="ColindanciaNoreste" Name="VC16"/>
+        </node>
+        <node type="ColindanciaSureste" Name="ColindanciaSureste">
+          <node type="ColindanciaSureste" Name="VC17"/>
+        </node>
+        <node type="ColindanciaSuroeste" Name="ColindanciaSuroeste">
+          <node type="ColindanciaSuroeste" Name="VC18"/>
+        </node>
+        <node type="ColindanciaNoroeste" Name="ColindanciaNoroeste">
+          <node type="ColindanciaNoroeste" Name="VC19"/>
+        </node>
+        <node type="NumeroRPP" Name="NumeroRPP">
+          <node type="NumeroRPP" Name="VC20"/>
+        </node>
+        <node type="Legajo" Name="Legajo">
+          <node type="Legajo" Name="VC21"/>
+        </node>
+        <node type="Seccion" Name="Seccion">
+          <node type="Seccion" Name="VC22"/>
+        </node>
+        <node type="FechaInscripcionRPP" Name="FechaInscripcionRPP">
+          <node type="FechaInscripcionRPP" Name="VC23"/>
+        </node>
+        <node type="MunicipioInscripcion" Name="MunicipioInscripcion">
+          <node type="MunicipioInscripcion" Name="VC24"/>
+        </node>
+        <node type="CertificadoNoGravamen" Name="CertificadoNoGravamen">
+          <node type="CertificadoNoGravamen" Name="VC25"/>
+        </node>
+        <node type="FechaCertificadoNoGrav" Name="FechaCertificadoNoGrav">
+          <node type="FechaCertificadoNoGrav" Name="VC26"/>
+        </node>
+      </node>
+    </node>
+    <node type="Conyuge" Name="Conyuge">
+      <node type="Nombre" Name="Nombre">
+        <node type="Nombre" Name="VC09"/>
+      </node>
+      <node type="Ocupacion" Name="Ocupacion">
+        <node type="Ocupacion" Name="*Ocupacion*"/>
+      </node>
+    </node>
+  </node>
+
+  <node type="Subsidios" Name="Subsidios">
+    <node type="CertificadoSubsidioFederal" Name="CertificadoSubsidioFederal">
+      <node type="CertificadoSubsidioFederal" Name="************"/>
+    </node>
+    <node type="CertificadoSubsidioEstatal" Name="CertificadoSubsidioEstatal">
+      <node type="CertificadoSubsidioEstatal" Name="VC72"/>
+    </node>
+    <node type="MontoSubsidioFederal" Name="MontoSubsidioFederal">
+      <node type="MontoSubsidioFederal" Name="VC93"/>
+    </node>
+    <node type="MontoSubsidioFederalConLetra" Name="MontoSubsidioFederalConLetra">
+      <node type="MontoSubsidioFederalConLetra" Name="VC94"/>
+    </node>
+    <node type="MontoSubsidioEstatal" Name="MontoSubsidioEstatal">
+      <node type="CertificadoSubsidioFederal" Name="VC91"/>
+    </node>
+    <node type="MontoSubsidioEstatalConLetra" Name="MontoSubsidioEstatalConLetra">
+      <node type="MontoSubsidioEstatalConLetra" Name="VC92"/>
+    </node>
+  </node>
+
+  <node type="Operacion" Name="Operacion">
+    <node type="Folio" Name="Folio">
+      <node type="Folio" Name="VC02"/>
+    </node>
+    <node type="Contrato" Name="Contrato">
+      <node type="Contrato" Name="VC01"/>
+    </node>
+    <node type="SolEscritura" Name="SolEscritura">
+      <node type="SolEscritura" Name="VCSL198"/>
+    </node>
+    <node type="SelloDigital" Name="SelloDigital">
+      <node type="Sellodigital" Name="VCSL199"/>
+    </node>
+    <node type="FechaLugarOperacion" Name="FechaLugarOperacion">
+      <node type="Fecha" Name="Fecha">
+        <node type="Hora" Name="Hora">
+          <node type="Hora" Name="VC04"/>
+        </node>
+        <node type="Dia" Name="Dia">
+          <node type="Dia" Name="VC05"/>
+        </node>
+        <node type="Mes" Name="Mes">
+          <node type="Mes" Name="VC06"/>
+        </node>
+        <node type="Año" Name="Año">
+          <node type="Año" Name="VC07"/>
+        </node>
+      </node>
+      <node type="Lugar" Name="Lugar">
+        <node type="Ciudad" Name="Ciudad">
+          <node type="Ciudad" Name="VC03"/>
+        </node>
+      </node>
+    </node>
+    <node type="Montos" Name="Montos">
+      <node type="MontoCredito" Name="MontoCredito">
+        <node type="MontoCredito" Name="VC27"/>
+      </node>
+      <node type="MontoCreditoLetra" Name="MontoCreditoLetra">
+        <node type="MontoCreditoLetra" Name="VC28"/>
+      </node>
+      <node type="MontoCreditoVSM" Name="MontoCreditoVSM">
+        <node type="MontoCreditoVSM" Name="VC29"/>
+      </node>
+      <node type="TipoPagoInicial" Name="TipoPagoInicial">
+        <node type="TipoPagoInicial" Name="VC31"/>
+      </node>
+      <node type="MontoPagoInicial" Name="MontoPagoInicial">
+        <node type="MontoPagoInicial" Name="VC34"/>
+      </node>
+      <node type="MontoPagoInicialLetra" Name="MontoPagoInicialLetra">
+        <node type="MontoPagoInicialLetra" Name="VC35"/>
+      </node>
+      <node type="TotalAFinanciar" Name="TotalAFinanciar">
+        <node type="TotalAFinanciar" Name="VCSL137"/>
+      </node>
+      <node type="TotalAFinanciarConLetra" Name="TotalAFinanciarConLetra">
+        <node type="TotalAFinanciarConLetra" Name="VCSL138"/>
+      </node>
+      <node type="TotalAdelanto" Name="TotalAdelanto">
+        <node type="TotalAdelanto" Name="VCSL139"/>
+      </node>
+      <node type="TotalAdelantoConLetra" Name="TotalAdelantoConLetra">
+        <node type="TotalAdelantoConLetra" Name="VCSL140"/>
+      </node>
+      <node type="GastosAdministracion" Name="GastosAdministracion">
+        <node type="GastosAdministracionFederal" Name="GastosAdministracionFederal">
+          <node type="GastosAdministracionFederal" Name="VC36"/>
+        </node>
+        <node type="GastosAdministracionFederalConLetra" Name="GastosAdministracionFederalConLetra">
+          <node type="GastosAdministracionFederalConLetra" Name="VC37"/>
+        </node>
+        <node type="GastosAdministracionEstatal" Name="GastosAdministracionEstatal">
+          <node type="GastosAdministracionEstatal" Name="VC38"/>
+        </node>
+        <node type="GastosAdministracionEstatalConLetra" Name="GastosAdministracionEstatalConLetra">
+          <node type="GastosAdministracionEstatalConLetra" Name="VC39"/>
+        </node>
+      </node>
+      <node type="Ministraciones" Name="Ministraciones">
+        <node type="MontoPrimerMinistracion" Name="MontoPrimerMinistracion">
+          <node type="MontoPrimerMinistracion" Name="VC40"/>
+        </node>
+        <node type="MontoPrimerMinistracionConLetra" Name="MontoPrimerMinistracionConLetra">
+          <node type="MontoPrimerMinistracionConLetra" Name="VC41"/>
+        </node>
+        <node type="MontoPrimerMinistracionVSM" Name="MontoPrimerMinistracionVSM">
+          <node type="MontoPrimerMinistracionVSM" Name="VC42"/>
+        </node>
+        <node type="MontoSegundaMinistracion" Name="MontoSegundaMinistracion">
+          <node type="MontoSegundaMinistracion" Name="VC43"/>
+        </node>
+        <node type="MontoSegundaMinistracionConLetra" Name="MontoSegundaMinistracionConLetra">
+          <node type="MontoSegundaMinistracionConLetra" Name="VC44"/>
+        </node>
+        <node type="MontoSegundaMinistracionVSM" Name="MontoSegundaMinistracionVSM">
+          <node type="MontoSegundaMinistracionVSM" Name="VC45"/>
+        </node>
+        <node type="MontoTercerMinistracion" Name="MontoTercerMinistracion">
+          <node type="MontoTercerMinistracion" Name="VC46"/>
+        </node>
+        <node type="MontoTercerMinistracionConLetra" Name="MontoTercerMinistracionConLetra">
+          <node type="MontoTercerMinistracionConLetra" Name="VC47"/>
+        </node>
+        <node type="MontoTercerMinistracionVSM" Name="MontoTercerMinistracionVSM">
+          <node type="MontoTercerMinistracionVSM" Name="VC48"/>
+        </node>
+      </node>
+    </node>
+    <node type="Pagos" Name="Pagos">
+      <node type="NumeroPagos" Name="NumeroPagos">
+        <node type="NumeroPagos" Name="VC50"/>
+      </node>
+      <node type="MontoPago" Name="MontoPago">
+        <node type="MontoPago" Name="VC51"/>
+      </node>
+      <node type="MontoPagoVSM" Name="MontoPagoVSM">
+        <node type="MontoPagoVSM" Name="VC52"/>
+      </node>
+      <node type="MontoPagoConLetra" Name="MontoPagoConLetra">
+        <node type="MontoPagoConLetra" Name="VC53"/>
+      </node>
+      <node type="MontoUltimoPago" Name="MontoUltimoPago">
+        <node type="MontoUltimoPago" Name="VC54"/>
+      </node>
+      <node type="MontoUltimoPagoConLetra" Name="MontoUltimoPagoConLetra">
+        <node type="MontoUltimoPagoConLetra" Name="VC55"/>
+      </node>
+      <node type="DiasdePago" Name="DiasdePago">
+        <node type="DiasdePago" Name="VC86"/>
+      </node>
+      <node type="FechaInicio" Name="FechaInicio">
+        <node type="FechaInicio" Name="VC78"/>
+      </node>
+      <node type="FechaTermino" Name="FechaTermino">
+        <node type="FechaTermino" Name="VC81"/>
+      </node>
+      <node type="ProyeccionPagos" Name="ProyeccionPagos">
+        <node type="ProyeccionPagos" Name="VC77"/>
+      </node>
+    </node>
+    <node type="Tasas" Name="Tasas">
+      <node type="InteresOrdinarioAnual" Name="InteresOrdinarioAnual">
+        <node type="InteresOrdinarioAnual" Name="VC49"/>
+      </node>
+      <node type="InteresMoratorioMensual" Name="InteresMoratorioMensual">
+        <node type="InteresMoratorioMensual" Name="VC61"/>
+      </node>
+    </node>
+    <node type="DatosDelPagare" Name="DatosDelPagare">
+      <node type="NumeroDePagares" Name="NumeroDePagares">
+        <node type="NumeroDePagares" Name="VC60"/>
+      </node>
+      <node type="MontoDelPagare" Name="MontoDelPagare">
+        <node type="MontoDelPagare" Name="VC62"/>
+      </node>
+      <node type="MontoDelPagareConLetra" Name="MontoDelPagareConLetra">
+        <node type="MontoDelPagareConLetra" Name="VC65"/>
+      </node>
+      <node type="MesVencimientoPagare" Name="MesVencimientoPagare">
+        <node type="MesVencimientoPagare" Name="VC63"/>
+      </node>
+      <node type="AñoVencimientoPagare" Name="AñoVencimientoPagare">
+        <node type="AñoVencimientoPagare" Name="VC64"/>
+      </node>
+      <node type="NombreDelAval" Name="NombreDelAval">
+        <node type="NombreDelAval" Name="VC66"/>
+      </node>
+      <node type="DomicilioAval" Name="DomicilioAval">
+        <node type="DomicilioAval" Name="VC67"/>
+      </node>
+      <node type="MunicipioResideAval" Name="MunicipioResideAval">
+        <node type="MunicipioResideAval" Name="VC68"/>
+      </node>
+    </node>
+  </node>
+  <node type="OtrosParticipantes" Name="OtrosParticipantes">
+    <node type="DirectorItavu" Name="DirectorItavu">
+      <node type="DirectorItavu" Name="VC56"/>
+    </node>
+    <node type="NombreDelegado" Name="NombreDelegado">
+      <node type="NombreDelegado" Name="VC57"/>
+    </node>
+    <node type="DireccionDelegacion" Name="DireccionDelegacion">
+      <node type="DireccionDelegacion" Name="VCSL136"/>
+    </node>
+    <node type="NombreTestigo1" Name="NombreTestigo1">
+      <node type="NombreTestigo1" Name="VC58"/>
+    </node>
+    <node type="NombreTestigo2" Name="NombreTestigo2">
+      <node type="NombreTestigo2" Name="VC59"/>
+    </node>
+    <node type="RepresentanteLegal" Name="RepresentanteLegal">
+      <node type="RepresentanteLegal" Name="VC87"/>
+    </node>
+    <node type="DocumentoAcreditacionRL" Name="DocumentoAcreditacionRL">
+      <node type="DocumentoAcreditacionRL" Name="VC88"/>
+    </node>
+    <node type="ProveedorMateriales" Name="ProveedorMateriales">
+      <node type="ProveedorMateriales" Name="VC30"/>
+    </node>
+  </node>
+  <node type="DatosCertificadoNotario" Name="DatosCertificadoNotario">
+    <node type="NumeroCertificacion" Name="NumeroCertificacion">
+      <node type="NumeroCertificacion" Name="VCSL145"/>
+    </node>
+    <node type="NumeroCertificacionConLetra" Name="NumeroCertificacionConLetra">
+      <node type="NumeroCertificacionConLetra" Name="VCSL146"/>
+    </node>
+    <node type="HoraCertificacion" Name="HoraCertificacion">
+      <node type="HoraCertificacion" Name="VCSL147"/>
+    </node>
+    <node type="MinutosCertificacion" Name="MinutosCertificacion">
+      <node type="MinutosCertificacion" Name="VCSL148"/>
+    </node>
+    <node type="FechaCertificacion" Name="FechaCertificacion">
+      <node type="FechaCertificacion" Name="VCSL149"/>
+    </node>
+  </node>
+  <node type="OtrosEspeciales" Name="OtrosEspeciales">
+    <node type="MontoCreditoSierraVentana" Name="MontoCreditoSierraVentana">
+      <node type="MontoCreditoSierraVentana" Name="VC82"/>
+    </node>
+    <node type="MontoCreditoSierraVentanaConLetra" Name="MontoCreditoSierraVentanaConLetra">
+      <node type="MontoCreditoSierraVentanaConLetra" Name="VC83"/>
+    </node>
+    <node type="TotalFinanciarSierraVentana" Name="TotalFinanciarSierraVentana">
+      <node type="TotalFinanciarSierraVentana" Name="VC84"/>
+    </node>
+    <node type="TotalFinanciarSierraVentanaConLetra" Name="TotalFinanciarSierraVentanaConLetra">
+      <node type="TotalFinanciarSierraVentanaConLetra" Name="VC85"/>
+    </node>
+    <node type="DiferenciaAhorroProvivah" Name="DiferenciaAhorroProvivah">
+      <node type="DiferenciaAhorroProvivah" Name="VCSL152"/>
+    </node>
+    <node type="DiferenciaAhorroProvivahConLetra" Name="DiferenciaAhorroProvivahConLetra">
+      <node type="DiferenciaAhorroProvivahConLetra" Name="VCSL153"/>
+    </node> 
+  </node>
+  <node type="Antecedentes" Name="Antecedentes">
+    <node type="Decreto1" Name="Decretos1">
+      <node type="Decreto1" Name="VCSL164"/>
+    </node>
+    <node type="Decreto2" Name="Decreto2">
+      <node type="Decreto2" Name="VCSL165"/>
+    </node>
+    <node type="Plan-plano" Name="Plan-plano">
+      <node type="Plan-plano" Name="VCSL166"/>
+    </node>
+    <node type="Precio" Name="Precio">
+      <node type="Precio" Name="VCSL167"/>
+    </node>
+    <node type="Ev-cion" Name="Ev-cion">
+      <node type="Ev-cion" Name="VCSL168"/>
+    </node>
+  </node>
+</node>

@@ -1,0 +1,209 @@
+﻿<Window x:Class="WpfApplication2.wBusquedas"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="" Height="362" Width="776" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" Loaded="Window_Loaded" WindowStyle="ToolWindow" WindowStartupLocation="CenterOwner" Icon="/WpfApplication2;component/IconoEscrituracion.ico">
+    <Window.Resources>
+        <ResourceDictionary  >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="625*" />
+            <ColumnDefinition Width="129*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="299*" />
+            <RowDefinition Height="24*" />
+        </Grid.RowDefinitions>
+        <GroupBox Header="Opciones" Height="113" HorizontalAlignment="Left" Margin="606,186,0,0" Name="gboxAcciones" VerticalAlignment="Top" Width="141" Style="{StaticResource EstiloGroupBox}" Grid.RowSpan="2" Grid.ColumnSpan="2">
+            <Grid>
+                <Button Height="30" Margin="15,0,14,10" Name="cmd_Cancelar" VerticalAlignment="Bottom" Click="cmd_Cancelar_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Margin="2.5,2,2.5,4" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+                        <TextBlock Foreground="Black" Grid.Column="1" Margin="0,5,16,8" Text="Cancelar" TextAlignment="Center" />
+                    </Grid>
+                </Button>
+                <Button Height="33" HorizontalAlignment="Right" Margin="0,7,14,0" Name="cmd_Aceptar" VerticalAlignment="Top" Width="100" Click="cmd_Aceptar_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Margin="2.5,2,2.5,4" Source="/WpfApplication2;component/IMAGENES/aprobar.png" />
+                        <TextBlock Foreground="Black" Grid.Column="1" Margin="11,6,16,7" Text="Aceptar" />
+                    </Grid>
+                </Button>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Busqueda" Height="144" HorizontalAlignment="Left" Margin="606,42,0,0" Name="gboxBusqueda" VerticalAlignment="Top" Width="141" Style="{StaticResource EstiloGroupBox}" Grid.ColumnSpan="2">
+            <Grid>
+                <Button Height="30" Margin="14,0,15,11" Name="cmd_BuscaLote" VerticalAlignment="Bottom" Click="cmd_BuscaLote_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Margin="2.5,2,2.5,4" Source="IMAGENES\casa-icono.png" />
+                        <TextBlock Foreground="Black" Grid.Column="1" Margin="0,5,16,8" Text="Lote" TextAlignment="Center" />
+                    </Grid>
+                </Button>
+                <Button Height="33" HorizontalAlignment="Right" Margin="0,8,15,0" Name="cmd_BuscarNombre" VerticalAlignment="Top" Width="100" Click="cmd_BuscarNombre_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Margin="2.5,2,2.5,4" Source="IMAGENES\persona.png" />
+                        <TextBlock Foreground="Black" Grid.Column="1" Margin="11,6,16,7" Text="Nombre" />
+                    </Grid>
+                </Button>
+                <Button Height="30" Margin="15,0,14,46" Name="cmd_BuscarFolio" VerticalAlignment="Bottom" Click="cmd_BuscarFolio_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Margin="2.5,2,2.5,4" Source="/WpfApplication2;component/Images/vista-previa.png" />
+                        <TextBlock Foreground="Black" Grid.Column="1" Margin="0,5,16,8" Text="Folio" TextAlignment="Center" />
+                    </Grid>
+                </Button>
+            </Grid>
+        </GroupBox>
+        <Grid Height="269" HorizontalAlignment="Left" Margin="12,42,0,0" Name="GridBusquedaPorNombre" VerticalAlignment="Top" Width="588" Visibility="Visible" Grid.RowSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="8*" />
+                <ColumnDefinition Width="188*" />
+                <ColumnDefinition Width="12*" />
+                <ColumnDefinition Width="188*" />
+                <ColumnDefinition Width="12*" />
+                <ColumnDefinition Width="188*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="1" Grid.ColumnSpan="5" Header="..." Height="257" HorizontalAlignment="Left" Name="groupBox2" VerticalAlignment="Top" Width="574" Style="{StaticResource EstiloGroupBox}">
+                <Grid />
+            </GroupBox>
+            <Label Content="Paterno" HorizontalAlignment="Left" Margin="18,45,0,194" Name="label2" Grid.Column="1" />
+            <Label Content="Materno" Height="28" HorizontalAlignment="Left" Margin="18,0,0,166" Name="label3" VerticalAlignment="Bottom" Grid.Column="1" />
+            <TextBox Height="23" HorizontalAlignment="Left" Margin="95,22,0,0" Name="txtNombre" VerticalAlignment="Top" Width="305" Grid.Column="1" Grid.ColumnSpan="5" Style="{StaticResource Texbox}" KeyDown="txtNombre_KeyDown" GotFocus="txtNombre_GotFocus" />
+            <TextBox Height="23" HorizontalAlignment="Left" Margin="95,49,0,0" Name="txtPaterno" VerticalAlignment="Top" Width="305" Grid.Column="1" Grid.ColumnSpan="5" Style="{StaticResource Texbox}" KeyDown="txtPaterno_KeyDown" />
+            <TextBox Height="23" HorizontalAlignment="Left" Margin="95,76,0,0" Name="txtMaterno" VerticalAlignment="Top" Width="305" KeyDown="txtMaterno_KeyDown" Grid.Column="1" Grid.ColumnSpan="5" Style="{StaticResource Texbox}" />
+            <TextBox Text="{Binding SelectedItem.CONTRATO, ElementName=dgNombres}" Height="26" HorizontalAlignment="Left" Margin="68,239,0,0" Name="txtContratoNombre" VerticalAlignment="Top" Width="101" Grid.Column="5" Visibility="Hidden" />
+            <my:DataGrid AutoGenerateColumns="False" Background="White" ItemsSource="{Binding}" ColumnHeaderStyle="{StaticResource HeaderStyleVentnasEmergentes}" Margin="16,103,24,25" Name="dgNombres" Visibility="Visible" FontSize="11" Grid.ColumnSpan="5" Grid.Column="1" Style="{StaticResource DataGrydStyle}" KeyDown="dgNombres_KeyDown" SelectionChanged="dgNombres_SelectionChanged" MouseDoubleClick="dgNombres_MouseDoubleClick">
+                <my:DataGrid.Columns>
+                    <my:DataGridTextColumn Binding="{Binding Path=CONTRATO}" Header="CONTRATO" SortMemberPath="CONTRATO" Visibility="Hidden" />
+                    <my:DataGridTextColumn Binding="{Binding Path=NOMBRE}" Header="Nombre" SortMemberPath="NOMBRE" MinWidth="200" />
+                    <my:DataGridTextColumn Binding="{Binding Path=Municipio}" Header="Municipio" SortMemberPath="MUNICIPIO" Visibility="Visible" />
+                    <my:DataGridTextColumn Binding="{Binding Path=COLONIA}" Header="Colonia" SortMemberPath="COLONIA" />
+                    <my:DataGridTextColumn Binding="{Binding Path=MANZANA}" Header="Manzana" SortMemberPath="MANZANA" />
+                    <my:DataGridTextColumn Binding="{Binding Path=LOTE}" Header="Lote" SortMemberPath="LOTE" />
+                </my:DataGrid.Columns>
+            </my:DataGrid>
+            <Label Content="Nombre" HorizontalAlignment="Left" Margin="18,18,0,220" Name="label1" Grid.Column="1" />
+        </Grid>
+        <TextBlock FontSize="15" FontStyle="Italic" Height="23" HorizontalAlignment="Left" Margin="13,12,0,0" Name="txbBusqueda" Text="Busqueda por nombre" VerticalAlignment="Top" Width="149" Style="{StaticResource letraTituloOp}" />
+        <Grid Height="269" HorizontalAlignment="Left" Margin="13,42,0,0" Name="GridBusquedaPorLote" VerticalAlignment="Top" Width="587" Visibility="Hidden" Grid.RowSpan="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="76*" />
+                <RowDefinition Height="25*" />
+                <RowDefinition Height="10*" />
+                <RowDefinition Height="24*" />
+                <RowDefinition Height="122*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20*" />
+                <ColumnDefinition Width="547*" />
+                <ColumnDefinition Width="20*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Header="..." Height="257" HorizontalAlignment="Left" Margin="6,0,0,0" Name="groupBox1" VerticalAlignment="Top" Width="575" Grid.ColumnSpan="3" Grid.RowSpan="5" Style="{StaticResource EstiloGroupBox}" Visibility="Visible">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="106*" />
+                        <RowDefinition Height="128*" />
+                    </Grid.RowDefinitions>
+                    <Rectangle Height="154" HorizontalAlignment="Left" Margin="4,80,0,0" Name="rectangle1" VerticalAlignment="Top" Width="554" Style="{StaticResource EstiloRectanguloRed}" Grid.RowSpan="2" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="435,88,0,0" Name="txtContratoLote" VerticalAlignment="Top" Width="117" Background="{x:Null}" KeyDown="txtContratoLote_KeyDown" BorderBrush="{x:Null}" IsHitTestVisible="True" IsEnabled="True" AllowDrop="True" IsUndoEnabled="True" IsReadOnly="True" Focusable="True" Grid.RowSpan="2" Text="CONTRATO" FontSize="10" />
+                    <Label Content="Contrato" Height="28" HorizontalAlignment="Left" Margin="374,85,0,0" Name="label10" VerticalAlignment="Top" Style="{StaticResource letraNormal}" FontWeight="SemiBold" Focusable="False" IsEnabled="True" Grid.RowSpan="2" FontSize="10" />
+                    <Label Content="Colonia" Height="24" Margin="287,16,212,0" Name="label4" VerticalAlignment="Top" Style="{StaticResource letraNormal}" />
+                    <Label Content="Municipio" Height="25" HorizontalAlignment="Left" Margin="6,15,0,0" Name="label5" VerticalAlignment="Top" Width="63" Style="{StaticResource letraNormal}" />
+                    <TextBox Height="23" Margin="345,0,0,39" Name="txt_manzana" TabIndex="3" VerticalAlignment="Bottom" Width="68" HorizontalAlignment="Left" Style="{StaticResource Texbox}" KeyDown="txt_manzana_KeyDown" />
+                    <TextBox Height="23" HorizontalAlignment="Right" Name="txt_lote" VerticalAlignment="Bottom" Width="68" Margin="0,0,8,40" Style="{StaticResource Texbox}" KeyDown="txt_lote_KeyDown" />
+                    <Label Content="Manzana" Height="24" HorizontalAlignment="Left" Margin="287,0,0,39" Name="label6" VerticalAlignment="Bottom" Width="64" Style="{StaticResource letraNormal}" />
+                    <Label Content="Lote" Height="24" HorizontalAlignment="Right" Margin="0,0,78,41" Name="label7" VerticalAlignment="Bottom" Width="33" Style="{StaticResource letraNormal}" />
+                    <ComboBox Height="23" IsEditable="True" ItemsSource="{Binding}" Margin="67,15,0,0" Name="cbox_municipio" SelectedIndex="-1" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" TabIndex="1" VerticalAlignment="Top" Style="{StaticResource EstiloCombo}" HorizontalAlignment="Left" Width="185" SelectionChanged="cbox_municipio_SelectionChanged" KeyDown="cbox_municipio_KeyDown" />
+                    <ComboBox Height="23" HorizontalAlignment="Right" IsEditable="True" ItemsSource="{Binding}" Name="cbox_colonia" SelectedIndex="-1" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" TabIndex="2" VerticalAlignment="Top" Width="210" Margin="0,14,8,0" Style="{StaticResource EstiloCombo}" SelectionChanged="cbox_colonia_SelectionChanged" KeyDown="cbox_colonia_KeyDown" />
+                    <Label Content="Seccion" Height="24" HorizontalAlignment="Left" Name="label8" VerticalAlignment="Bottom" Width="61" Margin="6,0,0,39" Style="{StaticResource letraNormal}" />
+                    <Label Content="Fila" Height="24" HorizontalAlignment="Left" Margin="154,0,0,40" Name="label9" VerticalAlignment="Bottom" Width="30" Style="{StaticResource letraNormal}" />
+                    <TextBox Height="23" Margin="0,0,311,40" Name="txtFila" TabIndex="3" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="68" Style="{StaticResource Texbox}" KeyDown="txtFila_KeyDown" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="67,0,0,40" Name="txtSeccion" VerticalAlignment="Bottom" Width="68" Style="{StaticResource Texbox}" KeyDown="txtSeccion_KeyDown" />
+                    <Label Content="Solicitante" HorizontalAlignment="Left" Margin="81,86,0,120" Name="label11" Style="{StaticResource letraNormal}" FontWeight="SemiBold" Grid.RowSpan="2" FontSize="10" />
+                    <Label Background="{x:Null}" BorderBrush="{x:Null}" Height="30" HorizontalAlignment="Left" Margin="81,102,0,0" Name="lblNombreLote" VerticalAlignment="Top" Width="268"  Content="NOMBRE (S)" Grid.RowSpan="2" FontSize="10" />
+                    <Label Content="COLINDANCIA1" Height="22" HorizontalAlignment="Left" Margin="81,53,0,0" Name="lblCol1" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="449" Grid.Row="1" FontSize="10" />
+                    <Label Content="COLINDANCIA2" Height="22" HorizontalAlignment="Left" Margin="81,71,0,0" Name="lblCol2" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="449" Grid.Row="1" FontSize="10" />
+                    <Label Content="COLINDANCIA3" Height="22" HorizontalAlignment="Left" Margin="81,89,0,0" Name="lblCol3" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="449" Grid.Row="1" FontSize="10" />
+                    <Label Content="COLINDANCIA4" Height="22" HorizontalAlignment="Left" Margin="81,107,0,0" Name="lblCol4" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="449" Grid.Row="1" FontSize="10" />
+                    <Label Content="Colindancias" HorizontalAlignment="Left" Margin="81,38,0,62" Name="label12" Style="{StaticResource letraNormal}" FontWeight="SemiBold" Grid.Row="1" FontSize="10" />
+                    <Image Height="56" HorizontalAlignment="Left" Margin="17,91,0,0" Name="image1" Stretch="Fill" VerticalAlignment="Top" Width="61" Source="/WpfApplication2;component/Images/usuario-icono-4788-48.png" Grid.RowSpan="2" />
+                    <Label Background="{x:Null}" BorderBrush="{x:Null}" Height="30" HorizontalAlignment="Left" Margin="81,10,0,0" Name="lblApellidosLote"  VerticalAlignment="Top" Width="375" Content="APELLIDO (S)" Style="{StaticResource letraNormal}" FontSize="10" FontWeight="Normal" Grid.Row="1" />
+                    <Image Height="56" HorizontalAlignment="Left" Margin="17,61,0,0" Name="image3" Source="/WpfApplication2;component/Images/puntos-cardinales.png" Stretch="Fill" VerticalAlignment="Top" Width="61" Grid.Row="1" />
+                    <Label Content="Superficie" Grid.Row="1" Height="28" HorizontalAlignment="Left" Margin="374,38,0,0" Name="lblSuperficie" VerticalAlignment="Top" FontWeight="SemiBold" FontSize="10" />
+                    <Label Content="0" Grid.Row="1" Height="28" HorizontalAlignment="Left" Margin="435,38,0,0" Name="lblsuperficieR" VerticalAlignment="Top" FontSize="10" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+        <ListView Height="35" HorizontalAlignment="Left" Margin="188,0,0,0" Name="listViewDatos" VerticalAlignment="Top" Width="175" Visibility="Hidden" />
+        <Grid Grid.RowSpan="2" Height="269" HorizontalAlignment="Left" Margin="12,42,0,0" Name="GridBusquedaPorFolio" VerticalAlignment="Top" Width="588" Visibility="Hidden">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="51*" />
+                <RowDefinition Height="211*" />
+            </Grid.RowDefinitions>
+            <GroupBox Grid.RowSpan="2" Header="..." Height="250" HorizontalAlignment="Left" Margin="8,6,0,0" Name="groupBox3" VerticalAlignment="Top" Width="572" Style="{StaticResource EstiloGroupBox}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="112*" />
+                        <RowDefinition Height="115*" />
+                    </Grid.RowDefinitions>
+                    <Rectangle Height="117" HorizontalAlignment="Left" Margin="13,82,0,0" Name="rectangle2" VerticalAlignment="Top" Width="538" Style="{StaticResource EstiloRectanguloRed}" Grid.RowSpan="2" />
+                    <Label Content="Delegacion" Height="28" HorizontalAlignment="Left" Margin="17,43,0,0" Name="lblDelegacion" VerticalAlignment="Top" Width="69" />
+                    <ComboBox ItemsSource="{Binding}" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" Height="23" HorizontalAlignment="Left" Margin="86,47,0,0" Name="cboxDelegacion" VerticalAlignment="Top" Width="293" Style="{StaticResource EstiloCombo}" IsEditable="True" KeyDown="cboxDelegacion_KeyDown" TabIndex="2" />
+                    <Label Content="Folio" Height="28" HorizontalAlignment="Left" Margin="389,44,0,0" Name="lblFolio" VerticalAlignment="Top" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="431,47,0,0" Name="txtFolio" VerticalAlignment="Top" Width="120" Style="{StaticResource Texbox}" KeyDown="txtFolio_KeyDown" TabIndex="3" />
+                    <ComboBox ItemsSource="{Binding}" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" Height="23" HorizontalAlignment="Left" Margin="86,12,0,0" Name="cboxPrograma" VerticalAlignment="Top" Width="465" Style="{StaticResource EstiloCombo}" IsEditable="True" KeyDown="cboxPrograma_KeyDown" TabIndex="1" />
+                    <Label Content="Programa" Height="28" HorizontalAlignment="Left" Margin="17,10,0,0" Name="lblPrograma" VerticalAlignment="Top" Width="65" />
+                    <Label Height="28" Margin="86,20,53,0" Name="lblBeneficiarioApellidos" VerticalAlignment="Top" Style="{StaticResource letraNormal}" FontWeight="Normal" Content="APELLIDOS (S)" FontSize="11" Grid.Row="1" />
+                    <TextBox Height="23" HorizontalAlignment="Left" Margin="431,92,0,0" Name="textBox1" VerticalAlignment="Top" Width="120" Background="{x:Null}" BorderBrush="{x:Null}" Grid.RowSpan="2" />
+                    <TextBox Height="28" HorizontalAlignment="Right" Margin="0,92,18,0" Name="txtContratoFolio" VerticalAlignment="Top" Width="98" KeyDown="lblContratoFolio_KeyDown" TabIndex="4" Background="{x:Null}" BorderBrush="{x:Null}" IsReadOnly="True" Grid.RowSpan="2" Text="CONTRATO" FontSize="11" />
+                    <Label Content="Solicitante" Height="28" HorizontalAlignment="Left" Margin="86,90,0,0" Name="lblbenifiarioE" VerticalAlignment="Top" FontWeight="SemiBold" Grid.RowSpan="2" />
+                    <Label Content="Contrato" Margin="383,90,0,109" Name="label13" FontWeight="SemiBold" Grid.RowSpan="2" HorizontalAlignment="Left" Width="69" />
+                    <Image Height="56" HorizontalAlignment="Left" Margin="19,103,0,0" Name="image2" Stretch="Fill" VerticalAlignment="Top" Width="61" Source="/WpfApplication2;component/Images/usuario-icono-4788-48.png" Grid.RowSpan="2" />
+                    <Label Height="28" Margin="86,1,206,0" Name="lblBeneficiarioNombre" VerticalAlignment="Top" FontSize="11" Content="NOMBRE (S)" Style="{StaticResource letraNormal}" FontWeight="Normal" Grid.Row="1" />
+                    <Label Content="Estatus" FontWeight="SemiBold" Height="28" Margin="384,0,0,0" Name="label14" VerticalAlignment="Top" HorizontalAlignment="Left" Width="69" Grid.Row="1" />
+                    <Label FontWeight="Normal" Height="28" Margin="444,1,47,0" Name="lblEstatus" VerticalAlignment="Top" Grid.Row="1" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>

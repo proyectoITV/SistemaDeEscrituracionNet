@@ -1,0 +1,60 @@
+﻿<Window x:Class="WpfApplication2.CapturaDatosMandante"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CapturaDatosMandante" Height="671" Width="1114" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Image Height="48" HorizontalAlignment="Left" Margin="-2,0,0,0" Name="image2" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" />
+        <Label Content="Mandatos" HorizontalAlignment="Right" Margin="0,12,19,584" Name="label10" Style="{StaticResource letraTituloVentana}" Width="238" />
+        <GroupBox Header="Parametros de Busqueda" Height="156" HorizontalAlignment="Left" Margin="10,60,0,0" Name="groupBox1" VerticalAlignment="Top" Width="1070">
+            <Grid Background="WhiteSmoke">
+                <Label Content="Municipio:" FontWeight="Normal" Height="28" HorizontalAlignment="Left" Margin="19,9,0,0" Name="label1" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <ComboBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEditable="True" ItemsSource="{Binding}"  Margin="109,14,0,0" Name="cboxMunicipio" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" Style="{StaticResource EstiloCombo}" TabIndex="1" VerticalAlignment="Top" Width="772" SelectionChanged="cboxMunicipio_SelectionChanged" KeyDown="cboxMunicipio_KeyDown" />
+                <Label Content="Colonia:" FontWeight="Normal" Height="28" HorizontalAlignment="Left" Margin="19,35,0,0" Name="label2" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="58" />
+                <ComboBox FontWeight="Normal" Height="23" IsEditable="true" ItemsSource="{Binding}"  Margin="109,40,177,0" Name="cboxColonia"  Style="{StaticResource EstiloCombo}" TabIndex="2" VerticalAlignment="Top" SelectionChanged="cboxColonia_SelectionChanged" KeyDown="cboxColonia_KeyDown" />
+                <Label Content="Programa:" FontWeight="Normal" Height="28" HorizontalAlignment="Left" Margin="19,62,0,0" Name="label3" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="58" />
+                <ComboBox FontWeight="Normal" Height="23" IsEditable="true" ItemsSource="{Binding}" Margin="109,67,177,0" Name="cboxPrograma" Style="{StaticResource EstiloCombo}" TabIndex="2" VerticalAlignment="Top" SelectionChanged="cboxPrograma_SelectionChanged" KeyDown="cboxPrograma_KeyDown" />
+                <Label Content="Mandante" FontWeight="Normal" Height="28" HorizontalAlignment="Left" Margin="19,90,0,0" Name="label4" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="69" />
+                <ComboBox FontWeight="Normal" Height="23" IsEditable="true" ItemsSource="{Binding}" Margin="109,95,177,0" Name="cboxMandante" Style="{StaticResource EstiloCombo}" TabIndex="2" VerticalAlignment="Top" SelectionChanged="cboxMandante_SelectionChanged" KeyDown="cboxMandante_KeyDown" />
+                <Button Background="White" Height="38" HorizontalAlignment="Right" Margin="0,0,36,55" Name="cmdMostrar" Style="{StaticResource RoundedButton}" VerticalAlignment="Bottom" Width="112" Click="cmdMostrar_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Height="25" Source="/WpfApplication2;component/IMAGENES/icono_detalles.png" Width="25" />
+                        <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="7,2,15,11" Text="Mostrar" />
+                        <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="4,14,8,-1" Text="Informacion" />
+                    </Grid>
+                </Button>
+            </Grid>
+        </GroupBox>
+        <my:DataGrid AutoGenerateColumns="False" ColumnHeaderStyle="{StaticResource HeaderStyle}" ItemsSource="{Binding}" Margin="11,232,12,12" Name="GridPuente" Style="{StaticResource DataGrydStyle}" TabIndex="6" HorizontalGridLinesBrush="{x:Null}" PreviewMouseDoubleClick="GridPuente_PreviewMouseDoubleClick">
+            <my:DataGrid.Columns>
+                <my:DataGridTextColumn Binding="{Binding Path=IdMandante}" Header="IdMandante"  IsReadOnly="True" Width="100" TextBlock.TextAlignment="center"/>
+                <my:DataGridTextColumn Binding="{Binding Path=Municipio}" Header="Municipio" Width="120" IsReadOnly="True"  />
+                <my:DataGridTextColumn Binding="{Binding Path=Colonia}" Header="Colonia" Width="200" IsReadOnly="True"  />
+                <my:DataGridTextColumn Binding="{Binding Path=Programa}" Header="Programa" Width="200" IsReadOnly="True"  />
+                <my:DataGridTextColumn Binding="{Binding Path=Mandante}" Header="Mandante" Width="Auto" IsReadOnly="True"  />
+                <my:DataGridTextColumn Binding="{Binding Path=Propietarios}" Header="Priopietarios"   IsReadOnly="True" Width="Auto" />
+                <my:DataGridTextColumn Binding="{Binding Path=Seccion}" Header="Sección" IsReadOnly="True" Width="Auto" />
+                <my:DataGridTextColumn Binding="{Binding Path=Numero}" Header="Número" IsReadOnly="True" Width="Auto" />
+                <my:DataGridTextColumn Binding="{Binding Path=Legajo}" Header="Legajo" IsReadOnly="True" Width="Auto" />
+                <my:DataGridTextColumn Binding="{Binding Path=Finca}" Header="N° Finca" IsReadOnly="True" Width="Auto" />
+                <my:DataGridTextColumn Binding="{Binding Path=DatosMandato}" Header="Mandato" IsReadOnly="True" Width="Auto" />
+            </my:DataGrid.Columns>
+        </my:DataGrid>
+    </Grid>
+</Window>

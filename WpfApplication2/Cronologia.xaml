@@ -1,0 +1,137 @@
+﻿<Window x:Class="WpfApplication2.Cronologia"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+     xmlns:local="clr-namespace:WpfApplication2"     
+    Title="Cronologia" Height="514" Width="934" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" Loaded="Window_Loaded" WindowStartupLocation="CenterOwner" FontFamily="CALIBRI" WindowStyle="ToolWindow" Closed="Window_Closed" ResizeMode="NoResize" Icon="/WpfApplication2;component/IconoEscrituracion.ico">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <my:DataGrid AutoGenerateColumns="False" Margin="36,0,30,90" Name="dg_cronologia"  LoadingRow="dg_cronologia_LoadingRow" ColumnHeaderStyle="{StaticResource HeaderStyle}" Style="{StaticResource DataGrydStyle}" SelectionChanged="dg_cronologia_SelectionChanged" MouseDoubleClick="dg_cronologia_MouseDoubleClick" Height="263" VerticalAlignment="Bottom">
+          <my:DataGrid.Columns>
+               
+                <my:DataGridTextColumn Binding="{Binding Path=FechaAccion}" Header="FECHA"   IsReadOnly="True" Width="65"></my:DataGridTextColumn>
+                <my:DataGridTextColumn Binding="{Binding Path=Actividad}" Header="ACTIVIDAD" IsReadOnly="True" Width="auto"></my:DataGridTextColumn>
+                <my:DataGridTextColumn Binding="{Binding Path=nombre}" Header="NOMBRE" IsReadOnly="True" Width="auto"></my:DataGridTextColumn>
+                <my:DataGridTextColumn Binding="{Binding Path=comentarios}" Header="COMENTARIOS" IsReadOnly="True" Width="300">
+                    <my:DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </my:DataGridTextColumn.ElementStyle>
+                </my:DataGridTextColumn>
+                <my:DataGridTextColumn Binding="{Binding Path=soporte_sustento}"  IsReadOnly="True" Width="150">
+                    <my:DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                        </Style>
+                    </my:DataGridTextColumn.ElementStyle>
+                </my:DataGridTextColumn>
+               
+                <my:DataGridTextColumn Binding="{Binding Path=estatus}"   Header="Estatus" SortMemberPath="estatus" Visibility="Hidden" Foreground="Blue" Width="150" />              
+            </my:DataGrid.Columns>
+
+        </my:DataGrid>
+        <Button Height="30" HorizontalAlignment="Right" Margin="0,0,252,23" Name="cmd_Regresar" TabIndex="9" VerticalAlignment="Bottom" Width="120" Click="cmd_Regresar_Click" Visibility="Visible" IsEnabled="True">
+            <Grid Width="120">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="0*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Height="25" Source="IMAGENES\regresar.png" Width="25" />
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="11,0,16,13" Text="Cancelar"></TextBlock>
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Margin="1,0,7,0" Height="17" VerticalAlignment="Bottom" Grid.Column="1" Text="Ultima Accion"></TextBlock>
+            </Grid>
+        </Button>
+        <Button Height="30" HorizontalAlignment="Right" Margin="0,0,27,22" Name="cmd_Cancela" VerticalAlignment="Bottom" Width="100" Click="cmd_Cancela_Click">
+            <Grid Width="100">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="64" />
+                    <ColumnDefinition Width="11*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Margin="2.5,1,2.5,5" Source="IMAGENES\cancel_48.png" />
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" HorizontalAlignment="Left" Margin="4,4.675,0,8.325" Width="60" Text="Cancelar"></TextBlock>
+            </Grid>
+        </Button>
+        <GroupBox Header="Detalle" Height="102" Margin="36,0,30,0" Name="gboxDetalle" VerticalAlignment="Top" Style="{StaticResource EstiloGroupBox}" BorderThickness="0.9">
+            <Grid Background="WhiteSmoke">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="18*" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="16*" />
+                    <ColumnDefinition Width="86*" />
+                    <ColumnDefinition Width="134*" />
+                    <ColumnDefinition Width="92*" />
+                    <ColumnDefinition Width="59*" />
+                    <ColumnDefinition Width="423*" />
+                </Grid.ColumnDefinitions>
+                <Label Content="Solicitante" Height="28" HorizontalAlignment="Left" Margin="84,13,0,0" Name="lblSolicitante" VerticalAlignment="Top" Width="539" Grid.ColumnSpan="5" Grid.Column="1" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="Colonia" Height="28" HorizontalAlignment="Right" Margin="0,13,50,0" Name="lblColonia" VerticalAlignment="Top" Width="373" Grid.Column="5" Grid.Row="1" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="Contrato" Height="28" HorizontalAlignment="Left" Name="lblContrato" VerticalAlignment="Top" FontWeight="Normal" Grid.Column="1" Grid.RowSpan="2" Margin="85,-3,0,0" Grid.ColumnSpan="2" Style="{StaticResource letraNormal}" />
+                <Label Content="Municipio" HorizontalAlignment="Left" Margin="84,14,0,6" Name="lblMunicipio" Width="160" Grid.ColumnSpan="3" Grid.Row="1" Grid.RowSpan="3" Grid.Column="1" Style="{StaticResource letraNormal}" />
+                <Label Content="CONTRATO:" Grid.Column="1" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="0,-3,0,0" Name="label1" VerticalAlignment="Top" FontWeight="Bold" Style="{StaticResource letraNormal}" />
+                <Label Content="SOLCITANTE:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="15,13,0,0" Name="label2" VerticalAlignment="Top" Grid.RowSpan="3" Grid.ColumnSpan="2" />
+                <Label Content="MUNICIPIO:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="0,13,0,0" Name="label3" VerticalAlignment="Top" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="COLONIA:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="0,13,0,0" Name="label4" VerticalAlignment="Top" Grid.Column="4" Grid.Row="1" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="Manzana" Height="28" HorizontalAlignment="Left" Margin="84,14,0,0" Name="lblManzana" VerticalAlignment="Top" Width="54" Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="Lote" Height="28" HorizontalAlignment="Left" Margin="0,13,0,0" Name="lblLote" VerticalAlignment="Top" Width="45" Grid.Column="3" Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="MANZANA:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="0,13,0,0" Name="label5" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="LOTE:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="96,13,0,0" Name="label6" VerticalAlignment="Top" Grid.Column="2" Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="SECCION:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Name="label7" VerticalAlignment="Top" Grid.Column="4" Grid.Row="2" Grid.RowSpan="3" Margin="0,13,0,0" Style="{StaticResource letraNormal}" />
+                <Label Content="FILA:" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="140,13,0,0" Name="label8" VerticalAlignment="Top" Grid.Column="5" Grid.Row="2" Grid.RowSpan="3" />
+                <Label Content="Sector" Height="28" HorizontalAlignment="Left" Margin="0,13,0,0" Name="lblSector" VerticalAlignment="Top" Width="100" Grid.Column="5" Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Label Content="Fila" Height="28" HorizontalAlignment="Left" Margin="180,13,0,0" Name="lblFila" VerticalAlignment="Top" Width="100" Grid.Column="5" Grid.Row="2" Grid.RowSpan="3" Style="{StaticResource letraNormal}" />
+                <Button Grid.Column="5" Grid.Row="2" Grid.RowSpan="3" Height="32" HorizontalAlignment="Left" Margin="385,13,0,0" Name="cmdMarcarEnviar1" VerticalAlignment="Top" Width="32" Click="cmdMarcarEnviar1_Click" ToolTip="Marcar para envio de información De Oficinas Centrales a Delegacion" Visibility="Hidden">
+            <Grid>
+            <Image Height="25" HorizontalAlignment="Left" Margin="0" Name="image1" Stretch="Fill" VerticalAlignment="Top" Width="25" Source="/WpfApplication2;component/Images/descargar.png" />
+          </Grid>
+        </Button></Grid>
+        </GroupBox>
+        <ListView Height="9" HorizontalAlignment="Left" Margin="765,385,0,0" Name="listViewDetalles" VerticalAlignment="Top" Width="120" Visibility="Hidden" />
+        <Button ContentStringFormat="" Height="30" HorizontalAlignment="Right" Margin="0,0,138,22" Name="cmd_Imprimir" TabIndex="7" VerticalAlignment="Bottom" Width="101.111" Click="cmd_Imprimir_Click" IsEnabled="False">
+            <Grid Width="100">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="75" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Margin="2.5,2,2.5,4" Source="IMAGENES\icono_impresora.png" />
+                <TextBlock FontFamily="calibri" FontSize="13" Foreground="Black" Grid.Column="1" Margin="8.888,4,13.332,9" Text="Imprimir"></TextBlock>
+            </Grid>
+        </Button>
+        <Expander Header="Agregar Comentario" Height="78" HorizontalAlignment="Left" Margin="36,0,0,6" Name="exComentario" VerticalAlignment="Bottom" Width="479" ExpandDirection="Up" Visibility="Hidden">
+            <Grid>
+                <TextBox Height="48" HorizontalAlignment="Left" Margin="10,0,0,6" Name="txtComentario" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Bottom" Visibility="Visible" Width="416" VerticalScrollBarVisibility="Visible" MaxLines="4" MaxLength="300" TextAlignment="Justify" />
+                <Button ContentStringFormat="" Height="30" HorizontalAlignment="Right" Margin="0,0,14,13" Name="cmdGuardarComentario" TabIndex="7" VerticalAlignment="Bottom" Width="31" Click="cmdGuardarComentario_Click">
+                    <Grid Width="29">
+
+                        <Image Margin="2,0,2,1" Source="/WpfApplication2;component/IMAGENES/guardar.png" />
+                    </Grid>
+                </Button>
+            </Grid>
+        </Expander>
+        <Label Content="**Este contrato tiene unas observaciones financieras. Para visualizarlas de doble click sobre el registro de VoBo. Finanzas." Height="31" HorizontalAlignment="Left" Margin="252,103,0,0" Name="lblMensajeAclaraciones" VerticalAlignment="Top" Width="638" FontSize="11" FontFamily="Segoe UI" Foreground="#FF9A1414" FontWeight="Bold" Visibility="Hidden" />
+    </Grid>
+</Window>

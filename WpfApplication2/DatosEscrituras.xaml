@@ -1,0 +1,137 @@
+﻿<Window x:Class="WpfApplication2.DatosEscrituras"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Icon="/WpfApplication2;component/IconoEscrituracion.ico"
+    Title="" Height="824" Width="1018" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize">
+    <Window.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+    </Window.Resources>
+    <Grid  Background="{x:Null}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="778*" />
+            <RowDefinition Height="7*" />
+        </Grid.RowDefinitions>
+        <TabControl Height="426" HorizontalAlignment="Left" Margin="56,264,0,0" Name="tabControl1" VerticalAlignment="Top" Width="879" Style="{StaticResource EstiloTabControl2}">
+            <TabItem Header="Decreto1" Name="tabDecreto1" Style="{StaticResource EstiloTab2}">
+                <Grid>
+                    <TextBox AcceptsReturn="True" CharacterCasing="Normal" Height="336" Margin="21,32,28,0" Name="textBox1" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto" />
+                    <Label Content="Decreto1" Height="28" HorizontalAlignment="Left" Margin="21,6,0,0" Name="label3" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="120" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Decreto2" Name="tabDecreto2" Style="{StaticResource EstiloTab2}">
+                <Grid>
+                    <TextBox AcceptsReturn="True" CharacterCasing="Normal" Height="320" Margin="21,0,27,41" Name="textBox2" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Auto" />
+                    <Label Content="Decreto2" Height="28" HorizontalAlignment="Left" Margin="21,6,0,0" Name="label4" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="120" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Precio" Name="tabPrecio" Style="{StaticResource EstiloTab2}">
+                <Grid>
+                    <TextBox AcceptsReturn="True" CharacterCasing="Normal" Height="314" Margin="21,0,28,50" Name="textBox3" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Auto" />
+                    <Label Content="Precio" HorizontalAlignment="Left" Margin="21,6,0,361" Name="label5" Style="{StaticResource letraNormal}" Width="120" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Plano" Name="tabPlano" Style="{StaticResource EstiloTab2}">
+                <Grid>
+                    <TextBox AcceptsReturn="True" CharacterCasing="Normal" Height="324" Margin="21,0,25,38" Name="textBox4" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Auto" />
+                    <Label Content="Plano" HorizontalAlignment="Left" Margin="21,6,0,360" Name="label6" Style="{StaticResource letraNormal}" Width="120" />
+                </Grid>
+
+
+            </TabItem>
+            <TabItem Header="Eviccion" Name="tabEviccion" Style="{StaticResource EstiloTab2}">
+                <Grid>
+                    <TextBox AcceptsReturn="True" CharacterCasing="Normal" Height="329" Margin="27,0,33,33" Name="textBox5" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Auto" />
+                    <Label Content="Eviccion" HorizontalAlignment="Left" Margin="27,6,0,360" Name="label7" Style="{StaticResource letraNormal}" Width="120" />
+                </Grid>
+
+
+            </TabItem>
+            <TabItem Header="Acta Constitutiva" Name="tabActa" Style="{StaticResource EstiloTab2}">
+                <Grid>
+                    <TextBox AcceptsReturn="True" CharacterCasing="Normal" Height="325" Margin="25,0,25,34" Name="textBox6" Style="{StaticResource Texbox}" TextWrapping="Wrap" VerticalAlignment="Bottom" VerticalScrollBarVisibility="Auto" />
+                    <Label Content="Acta Constitutiva" HorizontalAlignment="Left" Margin="25,9,0,357" Name="label14" Style="{StaticResource letraNormal}" Width="120" />
+                </Grid>
+
+
+            </TabItem>
+        
+        </TabControl>
+        <Image Height="48" HorizontalAlignment="Left" Margin="-2,0,0,0" Name="image1" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" />
+        <GroupBox FontWeight="Bold" Header="Filtros de Información" Height="124" Margin="56,81,61,0" Name="groupBox1" VerticalAlignment="Top" Style="{StaticResource EstiloGroupBox}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="21*" />
+                    <RowDefinition Height="80*" />
+                </Grid.RowDefinitions>
+                <Label FontWeight="Normal" Height="28" HorizontalAlignment="Left" Margin="6,6,0,0" Name="label1" VerticalAlignment="Top" Width="84" Style="{StaticResource letraNormal}" Grid.RowSpan="2">Municipio:</Label>
+                <ComboBox FontWeight="Normal" Height="24" HorizontalAlignment="Left" ItemsSource="{Binding}" Margin="81,10,0,0" Name="cbox_municipio" DisplayMemberPath="Municipio" SelectedValuePath="idmunicipio" SelectionChanged="cbox_municipio_SelectionChanged" VerticalAlignment="Top" Width="310" IsEditable="True" Style="{StaticResource EstiloCombo}" Grid.RowSpan="2" TabIndex="1" KeyDown="cbox_municipio_KeyDown">
+ 
+                </ComboBox>
+                <Label FontWeight="Normal" Height="28" HorizontalAlignment="Left" Margin="422,6,0,0" Name="label2" VerticalAlignment="Top" Width="58" Style="{StaticResource letraNormal}" Grid.RowSpan="2">Colonia:</Label>
+                <ComboBox FontWeight="Normal" ItemsSource="{Binding}" Margin="0,8,59,69" Name="cbox_colonia" DisplayMemberPath="Colonia" SelectedValuePath="idcolonia" SelectionChanged="cbox_colonia_SelectionChanged" IsEditable="True" Style="{StaticResource EstiloCombo}" HorizontalAlignment="Right" Width="312" Grid.RowSpan="2" TabIndex="2" KeyDown="cbox_colonia_KeyDown">
+
+                </ComboBox>
+                <Label Height="28" HorizontalAlignment="Left" Margin="6,18,0,0" Name="label9" VerticalAlignment="Top" Content="Seccion:" Width="55" FontWeight="Normal" Grid.Row="1" />
+                <Label Content="Fila:" Height="28" HorizontalAlignment="Left" Margin="229,19,0,0" Name="label10" VerticalAlignment="Top" Width="55" FontWeight="Normal" Grid.Row="1" />
+                <Label Content="Lote:" Height="28" HorizontalAlignment="Right" Margin="0,20,182,0" Name="label11" VerticalAlignment="Top" Width="34" FontWeight="Normal" Grid.Row="1" />
+                <Label Content="Manzana:" Height="28" HorizontalAlignment="Left" Margin="422,18,0,0" Name="label12" VerticalAlignment="Top" Width="63" FontWeight="Normal" Grid.Row="1" />
+                <Button  Height="30" HorizontalAlignment="Left" Margin="710,46,0,0" Name="cmdBuscar" VerticalAlignment="Top" Width="100" Click="cmdBuscar_Click" Grid.Row="1" FontWeight="Normal" TabIndex="7" Background="White" Style="{StaticResource RoundedButton}">
+                   <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"></ColumnDefinition>
+                        <ColumnDefinition Width="75"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Image Source="IMAGENES\search_48.png" Margin="2.5,2,2.5,4"></Image>
+                    <TextBlock FontSize="12" Foreground="Black" Grid.Column="1" Margin="9,6,12,8" Text="Buscar"></TextBlock>
+            </Grid>
+            </Button>
+                <TextBox Grid.Row="1" Height="23" HorizontalAlignment="Left" Margin="81,20,0,0" Name="txtSeccion" VerticalAlignment="Top" Width="120" FontWeight="Normal" Style="{StaticResource Texbox}" TabIndex="3" KeyDown="txtSeccion_KeyDown" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="271,18,0,0" Name="txtFila" VerticalAlignment="Top" Width="120" Grid.Row="1" FontWeight="Normal" Style="{StaticResource Texbox}" TabIndex="4" KeyDown="txtFila_KeyDown" />
+                <TextBox Height="23" HorizontalAlignment="Right" Margin="0,20,220,0" Name="txtManzana" VerticalAlignment="Top" Width="120" Grid.Row="1" FontWeight="Normal" Style="{StaticResource Texbox}" TabIndex="5" KeyDown="txtManzana_KeyDown" />
+                <TextBox Height="23" HorizontalAlignment="Right" Margin="0,18,60,0" Name="txtLote" VerticalAlignment="Top" Width="120" Grid.Row="1" FontWeight="Normal" Style="{StaticResource Texbox}"  TabIndex="6" KeyDown="txtLote_KeyDown" />
+            </Grid>
+        </GroupBox>
+        <Button Height="30" HorizontalAlignment="Right" Margin="0,0,182,29" Name="cmd_guardar" VerticalAlignment="Bottom" Width="100" Click="cmd_guardar_Click" Background="White" Style="{StaticResource RoundedButton}">
+            <Grid Width="100" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30"></ColumnDefinition>
+                    <ColumnDefinition Width="75"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Image Source="IMAGENES\guardar.png" Margin="2.5,2,2.5,4"></Image>
+                <TextBlock  FontSize="12" Foreground="Black"  Grid.Column="1" Margin="11,6,16,7" FontFamily="calibri" Text="Guardar"></TextBlock>
+            </Grid>
+        </Button>
+        <Button Height="30" HorizontalAlignment="Right" Margin="0,0,67,29" Name="cmd_cancelar" VerticalAlignment="Bottom" Width="100" Click="cmd_cancelar_Click" Style="{StaticResource RoundedButton}" Background="White">
+            <Grid Width="100" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30"></ColumnDefinition>
+                    <ColumnDefinition Width="64"></ColumnDefinition>
+                    <ColumnDefinition Width="11*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Image Source="IMAGENES\cancel_48.png" Margin="2.5,1,2.5,5"></Image>
+                <TextBlock  FontSize="12" Foreground="Black"  Grid.Column="1" Margin="4,4.675,0,8.325" FontFamily="calibri" HorizontalAlignment="Left" Width="60" Text="Cancelar"></TextBlock>
+            </Grid>
+        </Button>
+        <ListView Height="29.881" HorizontalAlignment="Left" Margin="92,0,0,23" VerticalAlignment="Bottom" Width="303.303" Name="listviewEscrituras" Visibility="Hidden" />
+        <Label ClipToBounds="False" FontWeight="Bold" Height="36" HorizontalAlignment="Right" Margin="0,12,12,0" Name="label8" VerticalAlignment="Top" Width="250" Style="{StaticResource letraTituloVentana}" Content="Edición de Antecedentes"></Label>
+        <Label Content="Plantilla:" Height="28" HorizontalAlignment="Left" Margin="56,715,0,0" Name="label13" VerticalAlignment="Top" Width="55" />
+        <Label Content="Ruta" Height="28" HorizontalAlignment="Left" Margin="114,715,0,0" Name="lblRuta" VerticalAlignment="Top" Width="428" />
+        <StackPanel Background="Transparent" Margin="263,210,212,520" Name="stpMensaje" Orientation="Vertical" />
+    </Grid>
+</Window>

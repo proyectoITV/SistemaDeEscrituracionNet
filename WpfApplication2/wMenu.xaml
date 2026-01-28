@@ -1,0 +1,641 @@
+﻿<Window x:Class="WpfApplication2.wMenu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="" Height="766" Width="1601" WindowState="Maximized" Loaded="Window_Loaded" Icon="/WpfApplication2;component/IconoEscrituracion.ico" Closed="Window_Closed">
+    <Window.Background>
+        <ImageBrush ImageSource="/WpfApplication2;component/Images/fondoprincipal.jpg" />
+    </Window.Background>
+    <Window.Resources>
+        <ResourceDictionary >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </Window.Resources>
+    <Grid ForceCursor="True" Background="{x:Null}">
+        <ToolBar Height="50" Margin="-4,-1,0,0" VerticalAlignment="Top" Name="toolBarJuridico" Visibility="Visible" BorderBrush="DarkGray" BorderThickness="2">
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdSolicitudJ" Click="cmdSolicitudJ_Click" IsEnabled="True">
+                <Grid Width="77" Height="30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="Segoe UI" FontSize="11" Foreground="Black" Margin="32,0,4,18" Text="Solicitud" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/solicitud.png" Margin="-5,1,9,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdSeguimientoJ" Click="cmdSeguimientoJ_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,5.5,-2,7.5" Text="Seguimiento" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/seguimiento.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <!--<ToolBar>-->
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdImpresion" Click="cmdImpresion_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="35,0,-1,21" Text="Impresion de" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/impresora.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <!--<Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdImpresionD"  IsEnabled="False" ToolBar.OverflowMode="Always" Click="cmdImpresionD_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"></ColumnDefinition>
+                            <ColumnDefinition Width="100*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="48"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="35,0,-1,21" Text="Impresion de" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,31,-2,8" Text="Desarrolladores" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                        <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/impresora.png" Margin="2.5,1,2.5,5"></Image>
+                    </Grid>
+                </Button>-->
+            <!--</ToolBar>-->
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEnvioCertificacion" Click="cmdEnvioCertificacion_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Envios a" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="32,18,-2,0" Text="Certificación" TextAlignment="Center" VerticalAlignment="Top" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/EnviarCertificacion.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEnvioFirmas" Click="cmdEnvioFirmas_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Envios a" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Firmas" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/EnvioFirmas.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEnvioSello" Click="cmdEnvioSello_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Envios a" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Sello y firma" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/EnviarSello.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEnvioRpp" Click="cmdEnvioRpp_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Envios a" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="IRPP" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/EnviarRPP.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEnvioDelegacion" Click="cmdEnvioDelegacion_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Envios a" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Delegacion" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/resguardo.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEnvioRecibir" Click="cmdEnvioRecibir_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Recibir" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Paquete" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Recibir%20paquete.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEntrega" Click="cmdEntrega_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Entrega de" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Entrega.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdAutorizacion" Click="cmdAutorizacion_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="32,0,-1,21" Text="Autorizacion" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Especial" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/autorizacion.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <ToolBar>
+                <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdCapturaFinca" Click="cmdCapturaFinca_Click" IsEnabled="False">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"></ColumnDefinition>
+                            <ColumnDefinition Width="100*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Captura" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="de Finca" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                        <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/editarColonia.png" Margin="2.5,1,2.5,5"></Image>
+                    </Grid>
+                </Button>
+                <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdCapturaMandato" IsEnabled="True" Click="cmdCapturaMandato_Click" ToolBar.OverflowMode="Always">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"></ColumnDefinition>
+                            <ColumnDefinition Width="100*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Captura" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                        <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="de Mandato" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                        <Image Source="/WpfApplication2;component/IMAGENES/editar.png" Margin="2.5,1,2.5,5"></Image>
+                    </Grid>
+                </Button>
+            </ToolBar>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdDocumentosMaestros" Click="cmdDocumentosMaestros_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="34,0,-1,21" Text="Documentos" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Maestros" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/DocumentosMaestros.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdCancelarTramite" Click="cmdCancelarTramite_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="34,0,-1,25" Text="Cancelación" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,12,-2,14" Text="de Trámite" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,23,-2,3" Text="de Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/cancelar.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdReportesJ" Click="cmdReportesJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="35,12,-2,15" Text="Reportes" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Reportes.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+        <ToolBar>
+        <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdIndicadoresJ" Click="cmdIndicadoresJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="35,12,-2,15" Text="Indicadores" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/Images/indicadores.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdIndicadoresS"  IsEnabled="True" ToolBar.OverflowMode="Always" Click="cmdIndicadoresS_Click">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="35,-5,-2,15" Text="Indicadores" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="35,12,-2,15" Text="Seguimiento" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2">
+                    </TextBlock>
+                    <Image Source="/WpfApplication2;component/Images/indicadores.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+        </ToolBar>
+        <Separator />
+            <Button Grid.Row="5" Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdConfiguracionJ" Click="cmdConfiguracionJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Margin="34,13,0,14" Text="Configuracion" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/configuracion.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdSalirJ" Click="cmdSalir_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Salir" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+                </Grid>
+            </Button>
+        </ToolBar>
+        <ToolBar Background="#FFF1EDED" Height="50" Name="toolBarGeneral" VerticalAlignment="Top" Width="auto"  Margin="-4,-1,0,0" Visibility="Hidden" BorderBrush="DarkGray" BorderThickness="2">
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" IsEnabled="True" Name="cmdSolicitudG" Click="cmdSolicitudJ_Click" >
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.Column="1" Margin="4,5.5,-2,7.5" Text="Solicitud" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/solicitud.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Click="cmdSeguimientoJ_Click" Name="cmdSeguimientoG" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.ColumnSpan="2" Margin="31,5.5,-2,7.5" Text="Seguimiento" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/seguimiento.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdReportesG" Click="cmdReportesJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.ColumnSpan="2" Margin="35,12,-2,15" Text="Reportes" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Reportes.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5"     Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdEntregaDeleg" Click="cmdEntregaDeleg_Click" IsEnabled="False">
+                <Grid Width="100" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="39,0,-1,21" Text="Entrega de" TextAlignment="Justify" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,18,-2,8" Text="Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Entrega.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Row="5"     Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdCancelarTramiteDel" Click="cmdCancelarTramite_Click" IsEnabled="False">
+                <Grid Width="100" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="34,0,-1,25" Text="Cancelación" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,12,-2,14" Text="de Trámite" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,23,-2,3" Text="de Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/cancelar.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+
+            
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdConfiguracioncer" Click="cmdConfiguracionJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Configuracion" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/configuracion.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdSalircer" Click="cmdSalir_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Salir" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+                </Grid>
+            </Button>
+        </ToolBar>
+
+        <ToolBar Background="#FFF1EDED" Height="50" Name="toolBarTecnica" VerticalAlignment="Top" Width="auto" Visibility="Hidden"  Margin="-4,-1,0,0" BorderBrush="DarkGray" BorderThickness="2">
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdSolicitudT" Click="cmdSolicitudJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.Column="1" Margin="4,5.5,-2,7.5" Text="Solicitud" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/solicitud.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdSeguimientoT" Click="cmdSeguimientoJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.ColumnSpan="2" Margin="31,5.5,-2,7.5" Text="Seguimiento" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/seguimiento.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdEdicionColoniaT" Click="cmdEdicionColonia_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.Column="1" Margin="4,0,-1,21" Text="Edición de" TextAlignment="Justify" VerticalAlignment="Bottom" />
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.ColumnSpan="2" Margin="31,18,-2,0" Text="Colonia" TextAlignment="Center" VerticalAlignment="Top" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/editar.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdReportesT" Click="cmdReportesJ_Click" IsEnabled="False">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.ColumnSpan="2" Margin="35,12,-2,15" Text="Reportes" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Reportes.png" />
+                </Grid>
+            </Button>
+            <Separator />
+
+            <Button Grid.Row="5"     Grid.Column="1" Width="100" Grid.ColumnSpan="2" Name="cmdCancelarTramiteTec" Click="cmdCancelarTramite_Click" IsEnabled="False">
+                <Grid Width="100" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"></ColumnDefinition>
+                        <ColumnDefinition Width="100*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="34,0,-1,25" Text="Cancelación" TextAlignment="Center" VerticalAlignment="Bottom" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,12,-2,14" Text="de Trámite" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Margin="31,23,-2,3" Text="de Escritura" TextAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2"></TextBlock>
+                    <Image Source="/WpfApplication2;component/IMAGENES_CARRUSEL/cancelar.png" Margin="2.5,1,2.5,5"></Image>
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdConfiguracionT" Click="cmdConfiguracionJ_Click" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Configuracion" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/configuracion.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdSalirT"  IsEnabled="True" Click="cmdSalir_Click">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Salir" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+                </Grid>
+            </Button>
+        </ToolBar>
+        <StatusBar Height="19.998" Name="statusBar1" VerticalAlignment="Bottom" Grid.ColumnSpan="2"  FontFamily="CALIBRI" FontSize="11" BorderThickness="1" BorderBrush="#FFA39B9B">
+            <StatusBarItem Content="MODULO DE ESCRITURACIÓN" Width="200" FontWeight="Bold" HorizontalContentAlignment="Center"></StatusBarItem>
+            <Separator></Separator>
+            <StatusBarItem   Content="VERSION:" FontWeight="SemiBold"></StatusBarItem>
+            <TextBlock  Name="txbVersion" Text="2.122 30-09-2025" Width="100"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem   Content="SERVIDOR:" FontWeight="SemiBold"></StatusBarItem>
+            <TextBlock  Name="txbServidor" Width="120"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem   Content="BASE DE DATOS:" FontWeight="SemiBold"></StatusBarItem>
+            <TextBlock   Name="txbBaseDatos" Width="150"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem Content="FECHA:" FontWeight="SemiBold"></StatusBarItem>
+            <TextBlock Name="txbFecha" Width="220"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem  Content="HORA DE INICIO:" FontWeight="SemiBold"></StatusBarItem>
+            <TextBlock Name="txbHora"  Width="110"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem  Content="SOPORTE:" FontWeight="SemiBold"></StatusBarItem>
+            <TextBlock Name="txbCorreo"   Text="itavu.informatica@tamaulipas.gob.mx" ></TextBlock>
+            <StatusBarItem ></StatusBarItem>
+        </StatusBar>
+        <StackPanel Height="88" Margin="508,517,458,122" Name="stpMensajeMenu" VerticalAlignment="Center" Visibility="Visible" />
+
+        <ToolBar Background="#FFF1EDED" Height="237" Name="toolBarCerificados" VerticalAlignment="Top" Margin="-1,47,0,0" Visibility="Hidden" BorderBrush="DarkGray" BorderThickness="2" FlowDirection="LeftToRight" Width="122" HorizontalAlignment="Left">
+            <ToolBar.Resources>
+                <Style TargetType="{x:Type ToolBarPanel}">
+                    <Setter Property="Orientation" Value="Vertical"/>
+                </Style>
+            </ToolBar.Resources>
+
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" IsEnabled="True" Name="cmdRegistrarCer" Click="cmdRegistrarCer_Click">
+            <Grid Width="100">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition Width="100*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                </Grid.RowDefinitions>
+                <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,5,0,22" Text="Seguimiento" TextAlignment="Center" VerticalAlignment="Center" />
+                <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/editar.png" />
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="33,26,1,2" Text="Certificados" TextAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="37,16,-3,12" Text="de" TextAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+            <Separator/>
+            
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdConfiguracion" IsEnabled="True" Click="cmdConfiguracion_Click">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="100*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40" />
+                        </Grid.RowDefinitions>
+                        <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Configuracion" TextAlignment="Center" VerticalAlignment="Center" />
+                        <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/configuracion.png" />
+                    </Grid>
+                </Button>
+                <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdReportesS"  Click="cmdReportesS_Click">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40" />
+                        <ColumnDefinition Width="100*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.ColumnSpan="2" Margin="35,12,-2,15" Text="Reportes" TextAlignment="Center" VerticalAlignment="Center" />
+                    <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES_CARRUSEL/Reportes.png" />
+                </Grid>
+            </Button>
+            <Separator />
+            <Button Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="5" Width="100" Name="cmdSalir" IsEnabled="True" Click="cmdSalir_Click_1">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="100*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40" />
+                        </Grid.RowDefinitions>
+                        <TextBlock FontFamily="calibri" FontSize="10" Foreground="Black" Grid.ColumnSpan="2" Margin="34,13,0,14" Text="Salir" TextAlignment="Center" VerticalAlignment="Center" />
+                        <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+                    </Grid>
+                </Button>
+            <Separator />
+        </ToolBar>
+        <ListView Height="20" HorizontalAlignment="Left" Margin="234,423,0,0" Name="listViewDetalles" VerticalAlignment="Top" Visibility="Hidden" Width="120" />
+        <Label  FlowDirection="LeftToRight" FontSize="15" FontStyle="Italic" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="38,601,0,90" Name="lblNombreFecha" VerticalAlignment="Bottom" Visibility="Visible" Width="493" />
+        <Label  FlowDirection="LeftToRight" FontSize="14" Height="28" HorizontalAlignment="Left" Margin="36,0,0,65" Name="lblComentarioFecha" VerticalAlignment="Bottom" Visibility="Visible" Width="1523" FontWeight="SemiBold" />
+        <TextBlock Margin="38,601,0,90" VerticalAlignment="Bottom" FontSize="16"><Hyperlink Click="hiperlinkFecha_Click" Name="hiperlinkFecha" FontSize="16" Foreground="Black"><TextBlock Name="texblokNombreFecha"  FontWeight="Bold"  FontStyle="Italic" FontSize="15" ToolTip="Ver mas." TextDecorations="None" Style="{StaticResource letraTituloOp}" Foreground="Black"></TextBlock></Hyperlink></TextBlock>
+        <Image Height="50" HorizontalAlignment="Left" Margin="41,0,0,118" Name="imgFecha" Source="/WpfApplication2;component/Images/moñonegro.jpg" Stretch="Fill" Visibility="Hidden" Width="50" VerticalAlignment="Bottom" />
+    </Grid>
+</Window>

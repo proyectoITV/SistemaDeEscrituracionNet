@@ -1,0 +1,80 @@
+﻿<Window x:Class="WpfApplication2.wLogin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Autenticación de usuario" Height="356" Width="516" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" Icon="/WpfApplication2;component/IconoEscrituracion.ico" Visibility="Visible">
+    <Window.Resources>
+        <ResourceDictionary  >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200*" />
+            <ColumnDefinition Width="45*" />
+            <ColumnDefinition Width="222*" />
+            <ColumnDefinition Width="27*" />
+        </Grid.ColumnDefinitions>
+        
+        <Image Height="48" HorizontalAlignment="Left" Margin="-1,0,0,0" Name="image1" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" Grid.ColumnSpan="4" />
+        <Label Content="Usuario" FlowDirection="RightToLeft" Grid.Column="1" HorizontalContentAlignment="Right" Margin="40,103,155,184" Name="lblUsuario" Style="{StaticResource letraNormal}" Grid.ColumnSpan="2" />
+        <Label Content="Contraseña" FlowDirection="RightToLeft" Grid.Column="1" Height="23" HorizontalContentAlignment="Right" Margin="41,0,154,154" Name="lblContraseña" Style="{StaticResource letraNormal}" VerticalAlignment="Bottom" Grid.ColumnSpan="2" />
+        <TextBox Grid.Column="2" Height="22" Margin="65,0,26,184" Name="txtUsuario" Style="{StaticResource Texbox}" TabIndex="1" VerticalAlignment="Bottom" GotFocus="txtUsuario_GotFocus" Grid.ColumnSpan="2" />
+        <PasswordBox BorderBrush="Tan" Grid.Column="2" Margin="65,140,26,155" Name="passContraseña" PasswordChar="*" TabIndex="2" KeyDown="passContraseña_KeyDown" Height="22" Grid.ColumnSpan="2" />
+        <Button Grid.Column="2" Margin="38,193,95,94" Name="cmd_IniciarSesion" Style="{StaticResource RoundedButton}" TabIndex="3" Click="cmd_IniciarSesion_Click">
+            <Grid Width="81">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="75*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.Column="1" Margin="4,5.5,-2,7.5" Text="Entrar" />
+                <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/aprobar.png" />
+            </Grid>
+        </Button>
+        <Image HorizontalAlignment="Left" Margin="21,87,0,98" Name="image2" Source="/WpfApplication2;component/Images/th%20%281%29.jpg" Stretch="Fill" Width="158" />
+        <CheckBox Content="Recordar usuario" Grid.Column="2" Height="16" HorizontalAlignment="Left" Margin="65,166,0,0" Name="ChRecordarUsuario" VerticalAlignment="Top" Width="122" KeyDown="ChRecordarUsuario_KeyDown" />
+        <Label Content="Módulo de Escrituración" HorizontalAlignment="Right" HorizontalContentAlignment="Right" Margin="0,8,8,276" Name="label2" Style="{StaticResource letraTituloVentana}" Width="216" Grid.Column="2" Grid.ColumnSpan="2" />
+        <Label Content="Autenticación de usuario" Grid.Column="2" Height="28" HorizontalAlignment="Left" Margin="43,69,0,0" Name="label1" VerticalAlignment="Top" FontWeight="SemiBold" FontSize="13" FontStretch="SemiCondensed" />
+        <Button Margin="135,193,26,94" Name="cmdCancelar" Style="{StaticResource RoundedButton}" TabIndex="3" Grid.Column="2" Grid.ColumnSpan="2" Click="cmdCancelar_Click">
+            <Grid Width="81">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="75*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <TextBlock FontFamily="calibri" FontSize="11" Foreground="Black" Grid.Column="1" Margin="4,5.5,-2,7.5" Text="Cancelar" />
+                <Image Margin="2.5,1,2.5,5" Source="/WpfApplication2;component/IMAGENES/detenido.png" />
+            </Grid>
+        </Button>
+        <Rectangle Height="170" HorizontalAlignment="Left" Margin="24,78,0,0" Name="rectangle1" Stroke="#8B9DB5CF" VerticalAlignment="Top" Width="2" Grid.Column="1" />
+        <StatusBar Height="20" HorizontalAlignment="Left" Margin="0,297,0,0" Name="statusBar1" VerticalAlignment="Top" Width="504" Grid.ColumnSpan="4" BorderBrush="Gainsboro" BorderThickness="1" >
+           
+          
+            <StatusBarItem   Content="SERVIDOR:" FontWeight="SemiBold" FontSize="10"></StatusBarItem>
+            <TextBlock  Name="txbServidor" Width="120" FontSize="10"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem   Content="BASE DE DATOS:" FontWeight="SemiBold" FontSize="10"></StatusBarItem>
+            <TextBlock   Name="txbBaseDatos" Width="120" FontSize="10"></TextBlock>
+            <Separator></Separator>
+            <StatusBarItem   Content="VERSION:" FontWeight="SemiBold" FontSize="10"></StatusBarItem>
+            <TextBlock  Name="txbVersion" Text="2.124" Width="40" FontSize="10"></TextBlock>
+        </StatusBar>
+        <TextBlock Height="26" HorizontalAlignment="Left" Name="txbModificar" VerticalAlignment="Bottom" Visibility="Visible" Width="16" FontSize="16" Margin="4,0,0,17" Foreground="#FF5D83BC" ToolTip="Configuración del sistema"><Hyperlink Click="hlinkConfiguracion_Click" Foreground="#FF262641" Name="hlinkConfiguracion">+</Hyperlink></TextBlock>
+        <Grid Margin="0,235,2,26" Background="#FFF2E9E9" Grid.Column="2" Visibility="Hidden" HorizontalAlignment="Right" Width="168">
+            <Label Content="Opciones de Descarga" Height="30" HorizontalAlignment="Left" Margin="6,-3,0,0" Name="label3" VerticalAlignment="Top" Width="129" FontWeight="Bold" FontSize="10" />
+            <TextBlock FontSize="16" Foreground="#FF5D83BC" Height="15" HorizontalAlignment="Left" Margin="12,0,0,17" Name="textBlockVersion" ToolTip="Ultima Version" VerticalAlignment="Bottom" Visibility="Visible" Width="150"><Hyperlink NavigateUri="https://192.168.159.5/actualizaciones/WpfApplication2.exe" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#FF8A0D0F" Name="hyperlink1" FontSize="11" FontFamily="Calibri">Ultima Version Plataforma
+        </Hyperlink></TextBlock>
+            <TextBlock FontSize="16" Foreground="#FF5D83BC" Height="15" HorizontalAlignment="Left" Margin="12,0,0,6" Name="textBlock1" ToolTip="Ultima Version" VerticalAlignment="Bottom" Visibility="Hidden" Width="127"><Hyperlink FontFamily="Calibri" FontSize="11" Foreground="#FF8A0D0F" Name="hyperlink2" NavigateUri="http://192.168.159.5/actualizaciones/WpfApplication2.exe" RequestNavigate="Hyperlink_RequestNavigate">Ultima Version Drive
+        </Hyperlink></TextBlock>
+        </Grid>
+    </Grid>
+</Window>

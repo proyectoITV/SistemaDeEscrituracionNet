@@ -1,0 +1,42 @@
+﻿<Window x:Class="WpfApplication2.wReporteCert"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="wReporteCert" Height="527" Width="797" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen" xmlns:my1="clr-namespace:System;assembly=mscorlib">
+    <Window.Resources>
+        <ResourceDictionary >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <GroupBox Height="344" HorizontalAlignment="Left" Margin="109,86,0,0" Name="groupBox1" VerticalAlignment="Top" Width="592" Header="Filtros">
+            <Grid>
+                <RadioButton Content="Oficio" Height="16" HorizontalAlignment="Left" Margin="30,31,0,0" Name="rbOficio" VerticalAlignment="Top" Checked="rbOficio_Checked" Unchecked="rbOficio_Unchecked" />
+                <RadioButton Content="Fecha" Height="16" HorizontalAlignment="Left" Margin="30,87,0,0" Name="rbFecha" VerticalAlignment="Top" Unchecked="rbFecha_Unchecked" Checked="rbFecha_Checked" />
+                <Label Content="Número Oficio:" Height="28" HorizontalAlignment="Left" Margin="147,45,0,0" Name="label6" VerticalAlignment="Top" Width="89" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="242,45,0,0" Name="txtoficio" VerticalAlignment="Top" Width="261" IsEnabled="False" />
+                <ComboBox Height="23" HorizontalAlignment="Right" ItemsSource="{Binding}" Margin="0,198,77,0" Name="cbox_municipio" VerticalAlignment="Top" Width="344" IsEnabled="False" SelectionChanged="cbox_municipio_SelectionChanged" />
+                <ComboBox Height="26" HorizontalAlignment="Right" ItemsSource="{Binding}" Margin="0,228,77,0" Name="cbox_colonia" VerticalAlignment="Top" Width="344" IsEnabled="False" SelectionChanged="cbox_colonia_SelectionChanged" />
+                <ComboBox Height="23" HorizontalAlignment="Right" Margin="0,260,77,0" Name="cbox_estatus" VerticalAlignment="Top" Width="344" IsEnabled="False" SelectionChanged="cbox_estatus_SelectionChanged">
+                    <ComboBoxItem Content="CORRECTO" />
+                    <ComboBoxItem Content="DENEGADO" />
+                </ComboBox>
+                <CheckBox Content="Municipio" Height="16" HorizontalAlignment="Left" Margin="30,198,0,0" Name="chkMunicipio" VerticalAlignment="Top" Checked="chkMunicipio_Checked" Unchecked="chkMunicipio_Unchecked" />
+                <CheckBox Content="Colonia" Height="16" HorizontalAlignment="Left" Margin="30,228,0,0" Name="chkColonia" VerticalAlignment="Top" Checked="chkColonia_Checked" Unchecked="chkColonia_Unchecked" />
+                <CheckBox Content="Estatus" Height="16" HorizontalAlignment="Left" Margin="30,262,0,0" Name="chkEstatus" VerticalAlignment="Top" Checked="chkEstatus_Checked" Unchecked="chkEstatus_Unchecked" />
+                <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="242,108,0,0" Name="dtpFechaInicio" SelectedDate="{x:Static my1:DateTime.Now}" VerticalAlignment="Top" Width="146" />
+                <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="242,136,0,0" Name="dtpFechaTermino" SelectedDate="{x:Static my1:DateTime.Now}" VerticalAlignment="Top" Width="146" />
+                <Label Content="Inicio" Height="28" HorizontalAlignment="Left" Margin="159,108,0,0" Name="label1" VerticalAlignment="Top" />
+                <Label Content="Termino" Height="28" HorizontalAlignment="Left" Margin="159,136,0,0" Name="label3" VerticalAlignment="Top" />
+            </Grid>
+        </GroupBox>
+        <Image Height="48" HorizontalAlignment="Left" Margin="-2,0,0,0" Name="image1" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" />
+        <Button Content="Generar" Height="33" HorizontalAlignment="Left" Margin="546,443,0,0" Name="cmdGenerar" VerticalAlignment="Top" Width="75" Click="cmdGenerar_Click" />
+        <Button Content="Salir" Height="33" HorizontalAlignment="Left" Margin="627,443,0,0" Name="cmdSalir" VerticalAlignment="Top" Width="75" Click="cmdSalir_Click" />
+        <Label Content="Reportes" FontWeight="Bold" Height="41" HorizontalAlignment="Left" Margin="645,7,0,0" Name="label2" Style="{StaticResource letraTituloVentana}" VerticalAlignment="Top" Width="130" />
+    </Grid>
+</Window>

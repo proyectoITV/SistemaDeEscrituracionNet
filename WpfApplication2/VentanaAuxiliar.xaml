@@ -1,0 +1,44 @@
+﻿<Window x:Class="WpfApplication2.VentanaAuxiliar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="clr-namespace:WpfApplication2"
+    Title="" Height="686" Width="1012" WindowStartupLocation="CenterScreen" 
+    xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit"  Loaded="Window_Loaded" Icon="/WpfApplication2;component/IconoEscrituracion.ico">
+    <Window.Resources>
+        <!--<local:StatusConverter x:Key="myConverter"></local:StatusConverter>
+        <local:SituacionConverter x:Key="Situacion"></local:SituacionConverter>-->
+        <ResourceDictionary  >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+
+    </Window.Resources>
+
+    <Grid Name="gdDetalle">
+       
+        <Grid.Resources>            
+            <c:cDependiente x:Key="MyDependiente" />
+        </Grid.Resources>
+        <Grid.DataContext>
+            <Binding Source="{StaticResource MyDependiente}"/>
+        </Grid.DataContext>
+        <Image Height="48" HorizontalAlignment="Left" Margin="-2,0,0,0" Name="image2" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" />
+        <Label HorizontalAlignment="Right" Margin="0,8,298,599" Name="lblEtiqueta" Width="252" FlowDirection="RightToLeft" Style="{StaticResource letraTituloVentana}" Visibility="Hidden">Modificar solicitante</Label>
+       
+        <Label Height="28" HorizontalAlignment="Left" Margin="27,60,0,0" Name="lblTipoPersona" VerticalAlignment="Top" Visibility="Hidden" Width="102">Tipo de persona:</Label>
+        
+        <ComboBox FontSize="11" Height="23" HorizontalAlignment="Left" Margin="135,65,0,0" Name="cboxTipoPersona" SelectedIndex="0" VerticalAlignment="Top" Visibility="Hidden" Width="161.005" Style="{StaticResource EstiloCombo}" SelectionChanged="cboxTipoPersona_SelectionChanged"> </ComboBox>
+        <Grid Margin="0,0,0,31" Height="527" VerticalAlignment="Bottom">
+           
+            <StackPanel Name="stackPanel1" Orientation="Vertical" Background="White" Margin="0,6,0,-21" />
+
+        </Grid>
+        <ListView Height="20.5" HorizontalAlignment="Left" Name="listViewDatos" VerticalAlignment="Bottom" Width="120" Visibility="Hidden" />
+        <Label Content="Edicion de Información" FlowDirection="RightToLeft" HorizontalAlignment="Right" Margin="0,8,12,608" Name="lblEtiquetaInformacion" Style="{StaticResource letraTituloVentana}" Width="252" />
+    </Grid>
+</Window>

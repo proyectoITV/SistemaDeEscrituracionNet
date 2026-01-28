@@ -1,0 +1,164 @@
+﻿<Window x:Class="WpfApplication2.wMensajeRespuesta"  
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Height="270" Width="349" 
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False">
+    <Window.Resources>
+
+        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" x:Key="Gradient">
+            <!--<GradientStop Color="#FF000000" Offset="0"/>-->
+            <!--<GradientStop Color="#C9DCEB" Offset="0"/>-->
+            <GradientStop Color="WhiteSmoke" Offset="0"/>
+            <GradientStop Color="White" Offset="1"/>
+        </LinearGradientBrush>
+
+
+
+        <Style x:Key="ButtonFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border>
+                            <Rectangle SnapsToDevicePixels="true" Margin="4" Stroke="WhiteSmoke" StrokeDashArray="1 2" StrokeThickness="1"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="RoundedButton" TargetType="{x:Type Button}">
+
+            <Setter Property="Background" Value="{StaticResource Gradient}"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ButtonFocusVisual}"/>
+            <!--<Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>-->
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="3"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="0,0,1,1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="ShowShine">
+
+                                <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="Shine"  Storyboard.TargetProperty="(UIElement.Opacity)"  >
+
+                                    <SplineDoubleKeyFrame KeyTime="00:00:00.5000000" Value="0.3"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                            <Storyboard x:Key="HideShine">
+                                <DoubleAnimationUsingKeyFrames BeginTime="00:00:00" Storyboard.TargetName="Shine" Storyboard.TargetProperty="(UIElement.Opacity)">
+                                    <SplineDoubleKeyFrame KeyTime="00:00:00.3000000" Value="0"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+                        <Border CornerRadius="5,5,5,5" BorderThickness="1,1,1,1" RenderTransformOrigin="0.5,0.5" x:Name="border" BorderBrush="#bc955c">
+                            <Border.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                    <SkewTransform AngleX="0" AngleY="0"/>
+                                    <RotateTransform Angle="0"/>
+                                    <TranslateTransform X="0" Y="0"/>
+                                </TransformGroup>
+                            </Border.RenderTransform>
+                            <Border Background="{TemplateBinding Background}" CornerRadius="5,5,5,5" x:Name="border1">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="0.5*"/>
+                                        <RowDefinition Height="0.5*"/>
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" CornerRadius="5,5,0,0">
+                                        <Border.Background>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="WhiteSmoke" Offset="0"/>
+                                                <GradientStop Color="#15FFFFFF" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <!--<Border Grid.Row="1" Opacity="0" x:Name="Shine" Width="Auto" Height="Auto" CornerRadius="0,0,5,5" Margin="1,0,-1,0" Background="{TemplateBinding BorderBrush}"/>-->
+                                    <Border Grid.Row="1" Opacity="0" x:Name="Shine" Width="Auto" Height="Auto" CornerRadius="0,0,5,5" Margin="1,0,-1,0" >
+                                        <Border.Background>
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                <GradientStop Color="#bc955c" Offset="1"/>
+                                                <GradientStop Color="White" Offset="0"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <ContentPresenter VerticalAlignment="Center"  Grid.RowSpan="2" HorizontalAlignment="Center" x:Name="contentPresenter"/>
+                                </Grid>
+                            </Border>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" TargetName="border1" Value="0.5"/>
+                                <Setter Property="Opacity" TargetName="border" Value="1"/>
+                                <Setter Property="Opacity" TargetName="contentPresenter" Value="0.5"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="RenderTransform" TargetName="border">
+                                    <Setter.Value>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
+                                            <SkewTransform AngleX="0" AngleY="0"/>
+                                            <RotateTransform Angle="0"/>
+                                            <TranslateTransform X="0" Y="0"/>
+                                        </TransformGroup>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard Storyboard="{StaticResource HideShine}" x:Name="HideShine_BeginStoryboard"/>
+                                </Trigger.ExitActions>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="ShowShine_BeginStoryboard" Storyboard="{StaticResource ShowShine}"/>
+                                </Trigger.EnterActions>
+                                <Setter Property="Cursor" Value="Hand"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="lblPregunta" Text="Ingrese su respuesta:" Margin="0,0,0,5" FontWeight="Bold"/>
+        <Grid Margin="0,108,0,30" Grid.Row="1">
+            <Button Height="38" HorizontalAlignment="Right" Margin="0,0,169,6" x:Name="cmd_Aceptar"  IsDefault="True" Style="{StaticResource RoundedButton}" VerticalAlignment="Bottom" Width="103" Click="btnAceptar_Click" Background="White" IsEnabled="True">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30" />
+                        <ColumnDefinition Width="75" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                    </Grid.RowDefinitions>
+                    <Image Height="25" Source="IMAGENES/aprobar.png" Width="25" />
+                    <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="7,6,15,7" Text="Aprobar" />
+                </Grid>
+            </Button>
+            <Button Height="38" HorizontalAlignment="Right" Margin="0,0,51,6" x:Name="cmdCancelar" IsCancel="True" Style="{StaticResource RoundedButton}" VerticalAlignment="Bottom" Width="110" Background="White">
+                <Grid Width="100">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="75" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                    </Grid.RowDefinitions>
+                    <Image Margin="2.5,2,2.5,4" Source="IMAGENES/detenido.png" Grid.ColumnSpan="2" />
+                    <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Margin="5,9,5,4" Grid.Column="2" ><Run Language="es-mx" Text="Cancelar"/></TextBlock>
+                </Grid>
+            </Button>
+        </Grid>
+        <TextBox x:Name="txtRespuesta" HorizontalAlignment="Left" Height="50" Margin="10,38.5,0,0" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Top" Width="303"/>
+    </Grid>
+</Window>
+

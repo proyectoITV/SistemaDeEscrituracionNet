@@ -1,0 +1,109 @@
+﻿<Window x:Class="WpfApplication2.wCapturaSolCert"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="wCapturaSolCert" Height="744" Width="847" WindowStartupLocation="CenterOwner" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" Loaded="Window_Loaded" ResizeMode="NoResize">
+    <Window.Resources>
+        <ResourceDictionary  >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+            
+        </ResourceDictionary>
+
+    </Window.Resources>
+    <Grid>
+        <Image Height="14" HorizontalAlignment="Left" Margin="-2,0,0,0" Name="image2" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" />
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Datos del Lote" Height="87" HorizontalAlignment="Left" Margin="12,9,0,0" Name="groupBox2" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="795" Background="LavenderBlush">
+            <Grid>
+                <Label Content="Municipio:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,11,0,0" Name="label5" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <Label Content="Manzana:" FontWeight="Medium" Height="28" HorizontalAlignment="Right" Margin="0,32,332,0" Name="label6" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="62" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Right" IsEnabled="False" Margin="0,37,255,0" Name="txtManzana" Style="{StaticResource Texbox}" TabIndex="3" VerticalAlignment="Top" Width="80" />
+                <Label Content="Colonia:" FontWeight="Medium" Height="28" Margin="311,11,252,0" Name="label8" Style="{StaticResource letraNormal}" VerticalAlignment="Top" />
+                <TextBox FontWeight="Normal" Height="23.35" HorizontalAlignment="Right" IsEnabled="False" Margin="0,0,13,6" Name="txtLote" Style="{StaticResource Texbox}" TabIndex="4" VerticalAlignment="Bottom" Width="87" />
+                <Label Content="Lote:" FontWeight="Medium" Height="28" HorizontalAlignment="Right" Margin="0,34,146,0" Name="label7" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="40" />
+                <Label Content="Fila:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,31,0,0" Name="label9" VerticalAlignment="Top" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="False" Margin="77,11,0,0" Name="txtMunicipio" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="215" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Right" IsEnabled="False" Margin="0,11,13,0" Name="txtColonia" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="322" />
+                <Label Content="Seccion:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="164,35,0,0" Name="label10" VerticalAlignment="Top" />
+                <TextBox Height="23" HorizontalAlignment="Left" Margin="77,38,0,0" Name="txtFila" Style="{StaticResource Texbox}" TabIndex="4" VerticalAlignment="Top" Width="81" />
+                <TextBox Height="23" HorizontalAlignment="Left"  Margin="220,37,0,0" Name="txtSeccion" Style="{StaticResource Texbox}" TabIndex="4" VerticalAlignment="Top" Width="72" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Solicitud de Certificado" Height="65" HorizontalAlignment="Left" Margin="12,96,0,0" Name="groupBox1" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="795">
+            <Grid>
+                <Label Content="Oficio:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,11,0,0" Name="label1" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="77,11,0,0" Name="txtOficioSol" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="377" MaxLength="100" />
+                <my:DatePicker BorderBrush="Tan" HorizontalAlignment="Left" Margin="521,10,0,0" Name="dtpFechaOficioSol" VerticalAlignment="Top" Width="175" FontWeight="Normal" IsEnabled="True" />
+                <Label Content="Fecha:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="474,9,0,0" Name="label2" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="48" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Antecedente" Height="160" HorizontalAlignment="Left" Margin="12,158,0,0" Name="groupBox3" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="801" Background="LavenderBlush" IsEnabled="True">
+            <Grid>
+                <Label Content="Decreto1" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,7,0,0" Name="label3" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <TextBox FontWeight="Normal" Height="40" HorizontalAlignment="Left" IsEnabled="True" Margin="76,50,0,0" Name="txtFincaAnt" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="699" IsReadOnly="False" TextWrapping="WrapWithOverflow" FontSize="9" VerticalScrollBarVisibility="Auto" CharacterCasing="Normal" />
+                <TextBox FontWeight="Normal" Height="39" HorizontalAlignment="Left" IsEnabled="True" Margin="77,94,0,0" Name="txtPlanoAnt" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="699" IsReadOnly="False" TextWrapping="WrapWithOverflow" FontSize="9" VerticalScrollBarVisibility="Auto" CharacterCasing="Normal" />
+                <Label Content="Plano:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,104,0,0" Name="label4" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <TextBox FontSize="9" FontWeight="Normal" Height="40" HorizontalAlignment="Left" IsEnabled="True" IsReadOnly="False" Margin="76,6,0,0" Name="txtdecreto1" Style="{StaticResource Texbox}" TextWrapping="WrapWithOverflow" VerticalAlignment="Top" Width="699" VerticalScrollBarVisibility="Auto" CharacterCasing="Normal" />
+                <Label Content="Decreto2" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="6,56,0,0" Name="label22" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Height="65" HorizontalAlignment="Left" Margin="12,316,0,0" Name="groupBox4" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="801" Header="Envio a IRC">
+            <Grid>
+                <Label Content="Oficio:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,11,0,0" Name="label11" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="77,11,0,0" Name="txtOficioIRC" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="699" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Entrada a IRC" Height="65" HorizontalAlignment="Left" Margin="12,378,0,0" Name="groupBox5" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="801">
+            <Grid>
+                <Label Content="Folio:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,10,0,0" Name="label12" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="77,10,0,0" Name="txtFolioEntradaIRC" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="278" />
+                <my:DatePicker BorderBrush="Tan" FontWeight="Normal" HorizontalAlignment="Left" Margin="521,10,0,0" Name="dtpFechaEntradaIRC" VerticalAlignment="Top" Width="175" />
+                <Label Content="Fecha:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="456,10,0,0" Name="label13" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Solventación" Height="65" HorizontalAlignment="Left" Margin="12,445,0,0" Name="groupBox6" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="801">
+            <Grid>
+                <Label Content="Oficio:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,10,0,0" Name="label14" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="48" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="54,9,0,0" Name="txtOficioSolv" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="222" />
+                <my:DatePicker BorderBrush="Tan" FontWeight="Normal" HorizontalAlignment="Left" Margin="340,8,0,0" Name="dtpFechaSolv" VerticalAlignment="Top" Width="131" SelectedDateFormat="Short" />
+                <Label Content="Fecha:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="288,8,0,0" Name="label15" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="46" />
+                <Label Content="Estatus:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="499,5,0,0" Name="label16" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="48" />
+                <ComboBox Height="23" HorizontalAlignment="Right" Margin="0,8,13,0" Name="cboxEstatusSolv" VerticalAlignment="Top" Width="149" ItemsSource="{Binding}" Style="{StaticResource EstiloCombo}" SelectionChanged="cboxEstatusSolv_SelectionChanged">
+                <ComboBoxItem Content="CORRECTO" />
+                <ComboBoxItem Content="DENEGADO" />
+                </ComboBox>
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Correcto" Height="98" HorizontalAlignment="Left" Margin="12,507,0,0" Name="gboxCorrecto" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="801" Visibility="Hidden">
+            <Grid>
+                <Label Content="Finca:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,10,0,0" Name="label17" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="48" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Right" IsEnabled="True" Margin="0,9,13,0" Name="txtFinca" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="617" />
+                <Label Content="Tititular:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,42,0,0" Name="label18" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="61" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="77,42,0,0" Name="txtTitular" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="619" IsReadOnly="False" />
+              
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Denegado" Height="98" HorizontalAlignment="Left" Margin="11,508,0,0" Name="gboxDenegado" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Visibility="Visible" Width="801">
+            <Grid>
+                <Label Content="Observacion:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,10,0,0" Name="label19" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="74" />
+                <TextBox FontWeight="Normal" Height="62" HorizontalAlignment="Right" IsEnabled="True" Margin="0,9,13,0" Name="txtObservacionesDen" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="617" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Focusable="True" FontFamily="Calibri" FontWeight="Bold" Header="Entrega Documento" Height="65" HorizontalAlignment="Left" Margin="12,607,0,0" Name="groupBox7" Style="{StaticResource EstiloGroupBox}" VerticalAlignment="Top" Width="801">
+            <Grid>
+                <Label Content="Oficio:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="10,10,0,0" Name="label20" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+                <TextBox FontWeight="Normal" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="77,10,0,0" Name="txtOficioEntrega" Style="{StaticResource Texbox}" VerticalAlignment="Top" Width="362" IsReadOnly="False" />
+                <my:DatePicker BorderBrush="Tan" FontWeight="Normal" HorizontalAlignment="Left" Margin="521,10,0,0" Name="dtpFechaEntrega" VerticalAlignment="Top" Width="175" />
+                <Label Content="Fecha:" FontWeight="Medium" Height="28" HorizontalAlignment="Left" Margin="456,10,0,0" Name="label21" Style="{StaticResource letraNormal}" VerticalAlignment="Top" Width="84" />
+            </Grid>
+        </GroupBox>
+        <Button Content="Guardar" Height="29" HorizontalAlignment="Left" Margin="558,674,0,0" Name="cmdGuardar" VerticalAlignment="Top" Width="121" Style="{StaticResource RoundedButton}" Click="cmdGuardar_Click" />
+        <ListView Height="20" HorizontalAlignment="Left" Margin="10,-11,0,0" Name="listViewDetalles" VerticalAlignment="Top" Visibility="Hidden" Width="120" />
+        <Button Content="Oficio Envio a IRC" Height="29" HorizontalAlignment="Left" Margin="427,674,0,0" Name="cmdImprimir" VerticalAlignment="Top" Width="121" Style="{StaticResource RoundedButton}" Click="cmdImprimir_Click" />
+        <Button Content="Salir" Height="29" HorizontalAlignment="Right" Margin="0,673,16,0" Name="cmdSalir" VerticalAlignment="Top" Width="121" Style="{StaticResource RoundedButton}" Click="cmdSalir_Click" />
+        <Button Content="Cancelar Registro" Height="29" HorizontalAlignment="Left" Margin="292,673,0,0" Name="cmdCancelarEnvio" Style="{StaticResource RoundedButton}" VerticalAlignment="Top" Width="121" Click="cmdCancelarEnvio_Click" />
+    </Grid>
+</Window>

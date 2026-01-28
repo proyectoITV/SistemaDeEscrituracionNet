@@ -1,0 +1,380 @@
+﻿    <Window x:Class="WpfApplication2.wIndicadores"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="wIndicadores" Height="764" Width="1032" WindowStartupLocation="CenterOwner" xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" Loaded="Window_Loaded" ResizeMode="CanMinimize" Icon="/WpfApplication2;component/IconoEscrituracion.ico">
+    <Window.Resources>
+        <ResourceDictionary  >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+            
+        </ResourceDictionary>
+
+    </Window.Resources>
+    <Grid ShowGridLines="False">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="34*" />
+            <ColumnDefinition Width="943*" />
+            <ColumnDefinition Width="34*" />
+        </Grid.ColumnDefinitions>
+        <Image Height="48" HorizontalAlignment="Left" Margin="3,0,0,0" Name="image2" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" Grid.ColumnSpan="3" />
+        <Label Content="Indicadores Clave del Proceso de Escritura" Height="36" HorizontalAlignment="Left" Margin="582,12,0,0" Name="label2" VerticalAlignment="Top" Width="387" Style="{StaticResource letraTituloVentana}" Grid.Column="1" Grid.ColumnSpan="2" />
+        <GroupBox Header="Filtros de Información" Height="76" HorizontalAlignment="Left" Margin="3,47,0,0" Name="groupBox1" VerticalAlignment="Top" Width="939" Grid.Column="1">
+            <Grid>
+                <ComboBox Height="23" HorizontalAlignment="Left" ItemsSource="{Binding}" Margin="94,8,0,0" Name="cboxDelegacion" SelectedIndex="0" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" SelectionChanged="cboxDelegacion_SelectionChanged" VerticalAlignment="Top" Width="171" Text="" Style="{StaticResource EstiloCombo}" />
+                <Label Content="Delegación" Height="28" HorizontalAlignment="Left" Margin="6,4,0,0" Name="label1" VerticalAlignment="Top" Width="77" />
+                <Label Content="Hasta" HorizontalAlignment="Right" Margin="0,4,423,48" Name="label4" Width="43" />
+                <Label Content="Desde" HorizontalAlignment="Left" Margin="304,8,0,19" Name="label3" Width="48" />
+                <my:DatePicker BorderBrush="#FFC1BCBC" HorizontalAlignment="Right" Margin="0,9,430,0" Name="dtpFechaInicio" SelectedDate="{x:Static sys:DateTime.Now}" VerticalAlignment="Top" Width="150">
+                    <my:DatePicker.Background>
+                        <SolidColorBrush />
+                    </my:DatePicker.Background>
+                </my:DatePicker>
+                <my:DatePicker BorderBrush="#FFC1BCBC" HorizontalAlignment="Left" Margin="565,10,0,0" Name="dtpFechaTermino" SelectedDate="{x:Static sys:DateTime.Now}" VerticalAlignment="Top" Width="150" />
+                <Button Background="White" Click="cmdMostrar_Click" Height="30" HorizontalAlignment="Right" Margin="0,0,92,13" Name="cmdMostrar" Style="{StaticResource RoundedButton}" VerticalAlignment="Bottom" Width="98">
+                    <Grid Width="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="75" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Height="25" Source="/WpfApplication2;component/IMAGENES/icono_detalles.png" Width="25" />
+                        <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="5,1,17,12" Text="Mostrar" />
+                        <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.Column="1" Margin="2,13,14,1" Text="Información" />
+                    </Grid>
+                </Button>
+                <Label Content="Hasta" HorizontalAlignment="Left" Margin="517,9,0,18" Name="label114" Width="48" />
+                <Button Background="White" Height="30" HorizontalAlignment="Left" Margin="857,0,0,14" Name="cmdImprimir" Style="{StaticResource RoundedButton}" VerticalAlignment="Bottom" Width="39" Click="cmdImprimir_Click" Visibility="Hidden">
+                    <Grid Width="40">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30" />
+                            <ColumnDefinition Width="0" />
+                            <ColumnDefinition Width="75*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                        </Grid.RowDefinitions>
+                        <Image Grid.ColumnSpan="3" Height="25" Margin="7,2,8,2" Source="/WpfApplication2;component/IMAGENES/icono_impresora.png" Width="25" />
+                    </Grid>
+                </Button>
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Header="SUBDIRECCIÓN DE ESCRITURACIÓN" Height="80" HorizontalAlignment="Left" Margin="1,298,0,0" Name="groupBox2" VerticalAlignment="Top" Width="450" Grid.Column="1">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-1,0,0" Name="label5" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,6,0,0" Name="lblEntradaJur" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaJur_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="72,-3,0,0" Name="label7" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-3,25,0" Name="label8" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label9" VerticalAlignment="Top" />
+                <Label Content="POR APROBAR" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="24,0,0,0" Name="label10" VerticalAlignment="Top" Width="94" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="43,6,0,0" Name="lblSalidaJur" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaJur_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" HorizontalAlignment="Left" Margin="38,1,0,13" Name="lblPorAprobarJur" Cursor="Hand" MouseDown="lblPorAprobarJur_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="38,7,0,0" Name="lblTotalJur" VerticalAlignment="Top" />
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Grid.Column="1" Header="IMPRESIÓN" Height="80" HorizontalAlignment="Left" Margin="494,297,0,0" Name="groupBox3" VerticalAlignment="Top" Width="450" Grid.ColumnSpan="2">
+            <Grid Background="WhiteSmoke" ShowGridLines="False" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-3,0,0" Name="label14" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,5,0,0" Name="lblEntradaImp" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaImp_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label16" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-3,25,0" Name="label17" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label18" VerticalAlignment="Top" />
+                <Label Content="ENVIAR A IMPRESIÓN" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label19" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="43,5,0,0" Name="lblSalidaImp" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaImp_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" HorizontalAlignment="Left" Margin="38,7,0,11" Name="lblReimpresion" Cursor="Hand" MouseDown="lblReimpresion_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="38,10,0,0" Name="lblTotalImp" VerticalAlignment="Top" />
+                <Label Content="REIMPRESIÓN" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="38,8,0,8" Name="lblParaImp" Cursor="Hand" MouseDown="lblParaImp_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Header="CERTIFICACIÓN DE NOTARIO" Height="80" HorizontalAlignment="Left" Margin="1,379,0,0" Name="groupBox4" VerticalAlignment="Top" Width="450" Grid.Column="1">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Background="WhiteSmoke" Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-1,0,0" Name="label24" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,6,0,0" Name="lblEntradaCer" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaCer_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label26" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-1,25,0" Name="label27" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label28" VerticalAlignment="Top" />
+                <Label Content="PARA ENVIAR A CERTIFICACIÓN" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label29" VerticalAlignment="Top" Width="164" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="43,6,0,0" Name="lblSalidaCer" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaCer_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" HorizontalAlignment="Left" Margin="50,7,0,13" Name="lblCertificacion" Cursor="Hand" MouseDown="lblCertificacion_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="50,9,0,0" Name="lblTotalCer" VerticalAlignment="Top" />
+                <Label Content="EN CERTIFICACIÓN" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label33" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,6,0,10" Name="lblParaCer" Cursor="Hand" MouseDown="lblParaCer_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Grid.Column="1" Header="FIRMA SUBDIRECCIÓN DE ESCRITURACIÓN" Height="80" HorizontalAlignment="Left" Margin="494,380,0,0" Name="groupBox5" VerticalAlignment="Top" Width="450" Grid.ColumnSpan="2">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-3,0,0" Name="label36" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,6,0,0" Name="lblEntradaFirmaInt" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaFirmaInt_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label38" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-3,25,0" Name="label39" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,9,0,0" Name="label40" VerticalAlignment="Top" />
+                <Label Content="PARA ENVIAR A FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label41" VerticalAlignment="Top" Width="164" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="43,6,0,0" Name="lblSalidaFirmaInt" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaFirmaInt_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,6,0,11" Name="lblFirmaInt" Cursor="Hand" MouseDown="lblFirmaInt_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Height="30" HorizontalAlignment="Left" Margin="50,10,0,0" Name="lblTotalFirmaInt" VerticalAlignment="Top" Grid.RowSpan="2" />
+                <Label Content="EN FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="22" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label45" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,8,0,8" Name="lblParaFirmaInt" Cursor="Hand" MouseDown="lblParaFirmaInt_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Grid.Column="1" Header="FIRMA DIRECTOR GENERAL" Height="80" HorizontalAlignment="Left" Margin="494,462,0,0" Name="groupBox7" VerticalAlignment="Top" Width="450" Grid.ColumnSpan="2">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-3,0,0" Name="label58" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,6,0,0" Name="lblEntradaFirmaDirGral" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaFirmaDirGral_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label60" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-3,25,0" Name="label61" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label62" VerticalAlignment="Top" />
+                <Label Content="PARA ENVIAR A FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label63" VerticalAlignment="Top" Width="164" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="43,6,0,0" Name="lblSalidaFirmaDirGral" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaFirmaDirGral_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,6,0,11" Name="lblFirmaDirGral" Cursor="Hand" MouseDown="lblFirmaDirGral_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="50,7,0,0" Name="lblTotalFirmaDirGral" VerticalAlignment="Top" />
+                <Label Content="EN FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label67" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,7,0,9" Name="lblParaFirmaDirGral" Cursor="Hand" MouseDown="lblParaFirmaDirGral_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Header="SELLO Y FIRMA DE NOTARIO" Height="80" HorizontalAlignment="Left" Margin="1,542,0,0" Name="groupBox8" VerticalAlignment="Top" Width="450" Grid.Column="1">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-1,0,0" Name="label69" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,6,0,0" Name="lblEntradaSello" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaSello_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label71" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-1,25,0" Name="label72" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label73" VerticalAlignment="Top" />
+                <Label Content="PARA ENVIAR A SELLO Y FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label74" VerticalAlignment="Top" Width="164" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="45,7,0,0" Name="lblSalidaSello" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaSello_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,7,0,10" Name="lblSello" Cursor="Hand" MouseDown="lblSello_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="50,8,0,0" Name="lblTotalSello" VerticalAlignment="Top" />
+                <Label Content="EN SELLO Y FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label78" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,7,0,9" Name="lblParaSello" Cursor="Hand" MouseDown="lblParaSello_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Grid.Column="1" Header="REGISTRO PÚBLICO" Height="80" HorizontalAlignment="Left" Margin="493,541,0,0" Name="groupBox9" VerticalAlignment="Top" Width="450" Grid.ColumnSpan="2">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-3,0,0" Name="label80" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,7,0,0" Name="lblEntradaRegistro" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaRegistro_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label82" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-3,25,0" Name="label83" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label84" VerticalAlignment="Top" />
+                <Label Content="PARA ENVIAR A REGISTRO" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label85" VerticalAlignment="Top" Width="164" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="46,5,0,0" Name="lblSalidaRegistro" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblSalidaRegistro_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,7,0,10" Name="lblRegistro" Cursor="Hand" MouseDown="lblRegistro_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="50,8,0,0" Name="lblTotalRegistro" VerticalAlignment="Top" />
+                <Label Content="EN REGISTRO" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label89" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,8,0,8" Name="lblParaRegistro" Cursor="Hand" MouseDown="lblParaRegistro_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Background="{x:Null}" BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Header="LOCALIZACIÓN" Height="80" HorizontalAlignment="Left" Margin="1,621,0,0" Name="groupBox10" VerticalAlignment="Top" Width="450" Grid.Column="1">
+            <Grid Background="AliceBlue" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="ENTREGADAS" FontSize="11" FontStyle="Normal" Grid.ColumnSpan="2" Grid.Row="2" Grid.RowSpan="2" Height="24" HorizontalAlignment="Left" Margin="7,6,0,0" Name="label95" VerticalAlignment="Top" Width="164" />
+                <Label Content="ESCRITURAS EN RESGUARDO" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.ColumnSpan="3" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="6,-2,0,0" Name="label96" VerticalAlignment="Top" Width="260" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="52,14,0,2" Name="lblResguardoDel" Cursor="Hand" MouseDown="lblResguardoDel_MouseDown" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="52,6,0,0" Name="lblEntregadas" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntregadas_MouseDown">
+                   
+                </Label>
+                <Label Content="ESCRITURAS EN DELEGACIÓN" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="2" Height="24" HorizontalAlignment="Left" Margin="6,0,0,0" Name="label100" VerticalAlignment="Top" Width="214" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="52,-3,0,5" Name="lblResguardo"  Cursor="Hand" MouseDown="lblResguardo_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Background="{x:Null}" BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Grid.Column="1" Header="ESCRITURAS INICIADAS Y FINALIZADAS" Height="92" HorizontalAlignment="Left" Margin="493,621,0,0" Name="groupBox11" VerticalAlignment="Top" Width="450" Grid.ColumnSpan="2">
+            <Grid Background="AliceBlue" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="15*" />
+                    <RowDefinition Height="13*" />
+                    <RowDefinition Height="13*" />
+                    <RowDefinition Height="3*" />
+                    <RowDefinition Height="13*" />
+                </Grid.RowDefinitions>
+                <Label Content="EFECTIVIDAD" FontSize="11" FontStyle="Normal" Grid.ColumnSpan="2" Grid.Row="2" Grid.RowSpan="3" Height="24" HorizontalAlignment="Left" Margin="7,13,0,0" Name="label91" VerticalAlignment="Top" Width="164" />
+                <Label Content="SOLICITUDES INICIADAS" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.ColumnSpan="3" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="6,-2,0,0" Name="label92" VerticalAlignment="Top" Width="260" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="44,16,0,0" Name="lblFinalizadas" Width="39" HorizontalContentAlignment="Center" MouseDown="lblFinalizadas_MouseDown" Cursor="Hand" VerticalAlignment="Top" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="10,0,0,-5" Name="lblEfectividad" VerticalAlignment="Bottom" HorizontalContentAlignment="Center" Width="108" />
+                <Label Content="SOLICITUDES FINALIZADAS" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="24" HorizontalAlignment="Left" Margin="6,14,0,0" Name="label97" VerticalAlignment="Top" Width="214" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="43,-3,0,5" Name="lblIniciadas" Width="41" HorizontalContentAlignment="Center" MouseDown="lblIniciadas_MouseDown" Cursor="Hand" />
+                <Label Content="SOLICITUDES TRAMITE" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.ColumnSpan="2" Height="24" HorizontalAlignment="Left" Margin="6,11,0,0" Name="label6" VerticalAlignment="Top" Width="214" Grid.Row="1" Grid.RowSpan="3" />
+                <Label Content="0" Cursor="Hand" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.RowSpan="4" Height="25" HorizontalAlignment="Left" HorizontalContentAlignment="Center" Margin="44,12,0,14" Name="lblEnTramite" Width="39" Grid.Column="3" Grid.Row="1" MouseDown="lblEnTramite_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <GroupBox Background="{x:Null}" BorderBrush="Silver" FontStyle="Italic" FontWeight="SemiBold" ForceCursor="True" Grid.Column="1" Header="SOLICITUDES" Height="105" HorizontalAlignment="Left" Margin="65,193,0,0" Name="groupBox12" VerticalAlignment="Top" Width="813">
+            <Grid Background="WhiteSmoke" ShowGridLines="False" Width="800">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="179*" />
+                    <ColumnDefinition Width="110*" />
+                    <ColumnDefinition Width="110*" />
+                    <ColumnDefinition Width="110*" />
+                    <ColumnDefinition Width="110*" />
+                    <ColumnDefinition Width="110*" />
+                    <ColumnDefinition Width="110*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Content="DELEGACIONES" FontSize="9" FontStyle="Normal" FontWeight="SemiBold" Grid.RowSpan="3" Height="22" HorizontalAlignment="Left" Margin="4,20,0,0" Name="label103" VerticalAlignment="Top" />
+                <Label Content="DIRECCIÓN  DE SUELO Y VIVIENDA" FontSize="9" FontStyle="Normal" FontWeight="SemiBold" Grid.Row="1" Grid.RowSpan="2" Height="20" HorizontalAlignment="Left" Margin="3,15,0,3" Name="label104" Width="165" />
+                <Label Content="DIRECCIÓN DE ADMINISTRACIÓN" FontSize="9" FontStyle="Normal" FontWeight="SemiBold" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="3,13,0,0" Name="label105" VerticalAlignment="Top" Width="151" />
+                <Label Content="Y FINANZAS" FontSize="9" FontStyle="Normal" FontWeight="SemiBold" Grid.Row="3" Height="25" HorizontalAlignment="Left" Margin="30,4,0,0" Name="label106" VerticalAlignment="Top" Width="72" />
+                <Label Content="ÁREA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Height="23" HorizontalAlignment="Left" Margin="41,-2,0,0" Name="label107" VerticalAlignment="Top" Width="48" />
+                <Label Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="25,1,0,0" Name="label108" VerticalAlignment="Top" Width="61" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="6" Grid.RowSpan="2" Height="28" Margin="29,1,23,0" Name="label109" VerticalAlignment="Top" />
+                <Label Content="PENDIENTES" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="2" Grid.RowSpan="2" Height="28" Margin="16,1,6,0" Name="label110" VerticalAlignment="Top" />
+                <Label Content="APROBADAS" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="17,1,10,0" Name="label111" VerticalAlignment="Top" />
+                <Label Content="DETENIDAS" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="4" Grid.RowSpan="2" Height="28" Margin="21,0,10,0" Name="label112" VerticalAlignment="Top" />
+                <Label Content="DEVUELTAS" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="5" Grid.RowSpan="2" Height="28" Margin="19,1,12,0" Name="label113" VerticalAlignment="Top" />
+                <Label Content="0" FontSize="13" FontStyle="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" HorizontalContentAlignment="Center" Margin="29,12,0,0" Name="lblEntradaSol" VerticalAlignment="Top" Width="52" Cursor="Hand" MouseDown="lblEntradaSol_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" HorizontalAlignment="Left" Margin="44,20,0,11" Name="lblPendientesDel" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" HorizontalAlignment="Left" Margin="44,17,0,17" Name="lblPendientesTec" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="3" HorizontalAlignment="Left" Margin="44,0,0,-2" Name="lblPendientesFin" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="2" HorizontalAlignment="Left" Margin="43,0,0,10" Name="lblAprobadasDel" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.Row="2" Grid.RowSpan="2" Height="27" HorizontalAlignment="Left" Margin="43,0,0,0" Name="lblAprobadasTec" VerticalAlignment="Top" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="3" Grid.Row="3" HorizontalAlignment="Left" Margin="43,1,0,-3" Name="lblAprobadasFin" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="4" Grid.Row="1" Grid.RowSpan="2" HorizontalAlignment="Left" Margin="48,0,0,10" Name="lblDetenidasDel" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="4" Grid.Row="2" Grid.RowSpan="2" HorizontalAlignment="Left" Margin="48,0,0,15" Name="lblDetenidasTec" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="4" Grid.Row="3" HorizontalAlignment="Left" Margin="48,1,0,-4" Name="lblDetenidasFin" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="5" Grid.Row="1" Grid.RowSpan="2" Height="27" HorizontalAlignment="Left" Margin="41,0,0,0" Name="lblDevueltasDel" VerticalAlignment="Top" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="5" Grid.Row="2" Grid.RowSpan="2" HorizontalAlignment="Left" Margin="41,0,0,15" Name="lblDevueltasTec" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="5" Grid.Row="3" HorizontalAlignment="Left" Margin="41,1,0,-4" Name="lblDevueltasFin" />
+                <Label Content="0" FontSize="13" FontStyle="Normal" FontWeight="SemiBold" Grid.Column="6" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" HorizontalContentAlignment="Center" Margin="29,12,0,0" Name="lblSalidaSol" VerticalAlignment="Top" Width="53" Cursor="Hand" MouseDown="lblSalidaSol_MouseDown" />
+            </Grid>
+        </GroupBox>
+        <Label Content="SOLICITUDES CAPTURADAS DE" Grid.Column="1" Height="28" HorizontalAlignment="Right" Margin="0,140,66,0" Name="lblTituloInidicadores" VerticalAlignment="Top" Width="801" FontWeight="ExtraBold" FontSize="14" Visibility="Visible" HorizontalContentAlignment="Center" />
+        <GroupBox BorderBrush="Silver" FontStyle="Italic" FontWeight="Bold" ForceCursor="True" Header="FIRMA DIRECTOR JURÍDICO" Height="80" HorizontalAlignment="Left" Margin="1,461,0,0" Name="groupBox6" VerticalAlignment="Top" Width="450" Grid.Column="1">
+            <Grid Background="WhiteSmoke" Width="440">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                    <ColumnDefinition Width="76*" />
+                    <ColumnDefinition Width="88*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20*" />
+                    <RowDefinition Height="17*" />
+                    <RowDefinition Height="18*" />
+                    <RowDefinition Height="22*" />
+                </Grid.RowDefinitions>
+                <Label Background="WhiteSmoke" Content="ENTRADA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="14,-1,0,0" Name="label47" VerticalAlignment="Top" />
+                <Label Content="0" FontStyle="Normal" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="31,6,0,0" Name="lblEntradaFirmaDirJur" VerticalAlignment="Top" Cursor="Hand" MouseDown="lblEntradaFirmaDirJur_MouseDown" />
+                <Label Content="EN PROCESO" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="73,-4,0,0" Name="label49" VerticalAlignment="Top" />
+                <Label Content="SALIDA" FontSize="11" FontStyle="Normal" FontWeight="Bold" Grid.Column="3" Grid.RowSpan="2" Height="28" Margin="29,-1,25,0" Name="label50" VerticalAlignment="Top" />
+                <Label Content="TOTAL" FontSize="11" FontStyle="Normal" Grid.Column="1" Grid.Row="2" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="28,7,0,0" Name="label51" VerticalAlignment="Top" />
+                <Label Content="PARA ENVIAR A FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,9,0,0" Name="label52" VerticalAlignment="Top" Width="164" />
+                <Label Content="0" FontSize="12" FontStyle="Normal" Grid.Column="3" Grid.Row="1" Grid.RowSpan="3" HorizontalAlignment="Left" Margin="43,5,0,9" Name="lblSalidaFirmaDirJur" Cursor="Hand" MouseDown="lblSalidaFirmaDirJur_MouseDown" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.Row="1" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,7,0,10" Name="lblFirmaDirJur" MouseDown="lblFirmaDirJur_MouseDown" Cursor="Hand" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" Grid.Column="2" Grid.Row="2" Grid.RowSpan="2" Height="25" HorizontalAlignment="Left" Margin="50,10,0,0" Name="lblTotalFirmaDirJur" VerticalAlignment="Top" />
+                <Label Content="EN FIRMA" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3" Height="28" HorizontalAlignment="Left" Margin="0,8,0,0" Name="label56" VerticalAlignment="Top" Width="118" />
+                <Label Content="0" FontSize="11" FontStyle="Normal" FontWeight="Normal" Grid.Column="2" Grid.RowSpan="3" Height="25" HorizontalAlignment="Left" Margin="50,8,0,8" Name="lblParaFirmaDirJur" MouseDown="lblParaFirmaDirJur_MouseDown" Cursor="Hand" />
+            </Grid>
+        </GroupBox>
+        <StackPanel Height="47" Margin="372,159,0,519" Name="stpMensaje" VerticalAlignment="Center" Visibility="Visible" HorizontalAlignment="Left" Width="218" Grid.Column="1" />
+        <TextBlock Height="17" HorizontalAlignment="Left" Margin="3,708,0,0" Name="textBlock1" Text="* Para ver mas detalles de clic sobre la cantidad deseada." VerticalAlignment="Top" Width="333" Grid.Column="1" FontSize="11" Foreground="#FF083496" />
+        <Label Height="28" HorizontalAlignment="Left" Margin="671,702,0,0" Name="lblCargando" VerticalAlignment="Top" Grid.Column="1" Width="269" FontWeight="Bold" FontStyle="Italic" />
+    </Grid>
+</Window>

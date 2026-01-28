@@ -1,0 +1,410 @@
+﻿<Window x:Class="WpfApplication2.wAsistenteReportes"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Asistente de Reportes" Height="716" Width="795"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:my="http://schemas.microsoft.com/wpf/2008/toolkit" WindowStartupLocation="CenterScreen" 
+        Loaded="Window_Loaded" Visibility="Visible" Icon="/WpfApplication2;component/IconoEscrituracion.ico" ResizeMode="NoResize">
+    <Window.Resources>
+        <ResourceDictionary >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloTab.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloBotones.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloFuentes.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/WpfApplication2;component/ESTILOS/EstiloDataGrid.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </Window.Resources>
+    <Grid Visibility="Visible">
+        <Rectangle Height="521" HorizontalAlignment="Left" Margin="285,77,0,0" Name="rectangle1" Stroke="#FFC3CDD8" VerticalAlignment="Top" Width="378" Visibility="Hidden" />
+        <Image Height="48" HorizontalAlignment="Left" Margin="-2,0,0,0" Name="image2" Source="/WpfApplication2;component/Images/header-bg3.jpg" Stretch="Fill" VerticalAlignment="Top" Width="Auto" />
+        <Label Content="Reportes" FontWeight="Bold" Height="41" HorizontalAlignment="Left" Margin="643,7,0,0" Name="label2" Style="{StaticResource letraTituloVentana}" VerticalAlignment="Top" Width="130" />
+
+        <Grid Height="321" HorizontalAlignment="Left" Margin="200,206,0,0" Name="gBienvenida" VerticalAlignment="Top" Width="527" Visibility="Visible">
+            <Label Content="Bienvenido" Height="34" HorizontalAlignment="Left" Margin="31,24,0,0" Name="label10" VerticalAlignment="Top" Width="193" FontSize="20" />
+            <TextBlock Height="57" HorizontalAlignment="Left" Margin="188,87,0,0" Name="textBlock2" Text=" Con este asistente puede crear diferentes reportes dependiendo de la información que necesite." VerticalAlignment="Top" TextWrapping="Wrap" Width="296" FontSize="14" FontFamily="Calibri" />
+            <Label Content="Clic en Siguiente para continuar" Height="28" HorizontalAlignment="Left" Margin="196,164,0,0" Name="label11" VerticalAlignment="Top" FontSize="14" FontFamily="Calibri" />
+            <Image Height="117" HorizontalAlignment="Left" Margin="31,87,0,0" Name="image1" Stretch="Fill" VerticalAlignment="Top" Width="129" Source="/WpfApplication2;component/Images/informe.png" />
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="111,77,0,0" Name="gPasos" VerticalAlignment="Top" Width="173" Background="#FFF1EDED" Visibility="Hidden">
+            <Label Content="Pasos:" FontStyle="Italic" FontWeight="Bold" Height="28" HorizontalAlignment="Left" Margin="27,25,0,0" Name="label1" VerticalAlignment="Top" />
+            <Label Content="2.- Tipo de Reporte" Height="28" HorizontalAlignment="Left" Margin="21,113,0,0" Name="lblTipoReporte" VerticalAlignment="Top" />
+            <Label Content="3.- Filtros de Información" Height="28" HorizontalAlignment="Left" Margin="21,147,0,0" Name="lblFiltros" VerticalAlignment="Top" />
+            <Label Content="4.- Generar Reporte" Height="28" HorizontalAlignment="Left" Margin="23,181,0,0" Name="lblGenerar" VerticalAlignment="Top" />
+            <Label Content="1.- Seleccion de Reporte" Height="28" HorizontalAlignment="Left" Margin="21,79,0,0" Name="lblSeleccionReporte" VerticalAlignment="Top" />
+
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="285,77,0,0" Name="gSeleccionReporte" VerticalAlignment="Top" Width="378" Visibility="Hidden" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="26*" />
+                <ColumnDefinition Width="352*" />
+            </Grid.ColumnDefinitions>
+            <Label Content="1.- Seleccion de Reporte" HorizontalAlignment="Left" Margin="0,7,0,43" Name="label7" FontWeight="Bold" Grid.Column="1" />
+            <TextBlock Height="23" HorizontalAlignment="Left" Margin="0,35,0,0" Name="textBlock3" Text="Por favor seleccione el reporte que desea generar." VerticalAlignment="Top" Width="327" Grid.Column="1" />
+            <GroupBox Header="Informacion sobre un trámite en especifico" Height="51" HorizontalAlignment="Left" Margin="6,59,0,0" Name="groupBox3" VerticalAlignment="Top" Width="332" Grid.RowSpan="3" Grid.Column="1" Background="WhiteSmoke">
+                <Grid>
+                    <RadioButton Content="Cronologia de una escritura" Height="16" HorizontalAlignment="Left" Margin="18,6,0,0" Name="rbCronologia" VerticalAlignment="Top" Checked="rbCronologia_Checked" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Header="Relacionado con el usuario" Height="51" HorizontalAlignment="Left" Margin="6,5,0,0" Name="groupBox2" VerticalAlignment="Top" Width="332" Grid.Column="1" Grid.Row="2" Background="WhiteSmoke">
+                <Grid>
+                    <RadioButton Content="Actividades por usuario" Height="16" HorizontalAlignment="Left" Margin="18,6,0,0" Name="rbActividades" VerticalAlignment="Top" Checked="rbActividades_Checked" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Background="WhiteSmoke" Header="Listados" Height="310" HorizontalAlignment="Left" Margin="6,62,0,0" Name="groupBox1" VerticalAlignment="Top" Width="350" Grid.Row="2" Grid.Column="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="18*" />
+                        <ColumnDefinition Width="302*" />
+                    </Grid.ColumnDefinitions>
+                    <RadioButton Checked="rbTramiteJuridico_Checked" Content="Listado de escrituras en trámite juridico" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,27,0,0" Name="rbTramiteJuridico" VerticalAlignment="Top" />
+                    <RadioButton Checked="rbImpresas_Checked" Content="Listado de escrituras impresas" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,49,0,0" Name="rbImpresas" VerticalAlignment="Top" />
+                    <RadioButton Checked="rbEnviadas_Checked" Content="Listado de escrituras enviadas" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,71,0,0" Name="rbEnviadas" VerticalAlignment="Top" />
+                    <RadioButton Checked="rbRecibidas_Checked" Content="Listado de escrituras recibidas" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,93,0,0" Name="rbRecibidas" VerticalAlignment="Top" />
+                    <RadioButton Checked="rbConFinca_Checked" Content="Listado de escrituras finalizadas" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,115,0,0" Name="rbConFinca" VerticalAlignment="Top" />
+                    <RadioButton Content="Listado de escrituras que estan actualmente en" Grid.Column="1" Height="16" HorizontalAlignment="Left" Name="rbActualmenteEn" VerticalAlignment="Top" Margin="0,6,0,0" Checked="rbActualmenteEn_Checked" />
+                    <RadioButton Content="Listado de colonias por municipio" Height="16" HorizontalAlignment="Left" Margin="0,0,0,6" Name="radioButton3" VerticalAlignment="Bottom" Grid.Column="1" Visibility="Hidden" Checked="radioButton3_Checked" />
+                    <RadioButton Content="Listado de escrituras por Area (Delegacion,Finanzas,..)" Height="16" HorizontalAlignment="Left" Margin="0,137,0,0" Name="rbPorArea" VerticalAlignment="Top" Grid.Column="1" Checked="rbPorArea_Checked" />
+                    <RadioButton Content="Indicadores detallado" Height="16" HorizontalAlignment="Left" Margin="0,159,0,0" Name="rbIndicadoresDetallado" VerticalAlignment="Top" Grid.Column="1" Visibility="Hidden" Checked="rbIndicadoresDetallado_Checked" />
+                    <RadioButton Content="Listado de solicitudes de escritura canceladas" Height="16" HorizontalAlignment="Left" Margin="0,159,0,0" Name="rbDevueltosDelegacion" VerticalAlignment="Top" Grid.Column="1" Checked="rbDevueltosDelegacion_Checked" />
+                    <RadioButton Content="Listado de solicitudes recibidas (Expedientes)" Height="16" HorizontalAlignment="Left" Margin="0,179,0,0" Name="rbRecExp" VerticalAlignment="Top" Grid.Column="1" Checked="rbRecExp_Checked" />
+                    <RadioButton Content="Listado de solicitudes Vencidas" Height="16" HorizontalAlignment="Left" Margin="0,197,0,0" Name="rbVencidas" VerticalAlignment="Top" Grid.Column="1" Checked="rbVencidas_Checked" />
+                    <RadioButton Content="Listado de Solicitudes Aprobadas Sin Finalizar" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,215,0,0" Name="rbSolicitudesAprobadasSinFin" VerticalAlignment="Top" Checked="rbSolicitudesAprobadasSinFinalizar_Checked" />
+                    <RadioButton Content="Listado de Solicitudes Capturadas" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,235,0,0" Name="rbSolicitudesCapturadas2" VerticalAlignment="Top" Checked="rbSolicitudesCapturadas2_Checked" />
+                    <RadioButton Content="Resumen de Escrituras Aprobadas-Juridico" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,250,0,0" Name="rbResumenEscriturasAprobadasJur" VerticalAlignment="Top" Checked="rbResumenEscriturasAprobadasJur_Checked_1" />
+                    <RadioButton x:Name="rbListado69" Content="Listado de Escrituras con más 6 y 9 Meses" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,265,0,0"  VerticalAlignment="Top" Checked="rbListado69_Checked"  />
+                </Grid>
+            </GroupBox>
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="284,77,0,0" VerticalAlignment="Top" Width="378" Name="gTipoReporte" Visibility="Hidden">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="26*" />
+                <ColumnDefinition Width="352*" />
+            </Grid.ColumnDefinitions>
+            <Label Content="2.-Tipo Reporte" FontWeight="Bold" HorizontalAlignment="Left" Margin="0,42,0,0" Name="label4" Grid.Column="1" />
+            <RadioButton Content="General " Height="16" HorizontalAlignment="Left" Margin="0,30,0,0" Name="rbGeneral" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Checked="rbGeneral_Checked" Unchecked="rbGeneral_Unchecked" />
+            <RadioButton Content="Detallado" Height="16" HorizontalAlignment="Left" Margin="0,70,0,0" Name="rbDetallado" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Checked="rbDetallado_Checked" />
+            <RadioButton Content="General por Mes" Height="16" HorizontalAlignment="Left" Margin="0,110,0,0" Name="rbGeneralxMes" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Checked="rbGeneralxMes_Checked" Visibility="Hidden" />
+
+            <GroupBox Background="WhiteSmoke" Header="RecibidasPrimeraVez" Height="114" HorizontalAlignment="Left" Name="groupBoxRecibidasExp" VerticalAlignment="Top" Width="350" Grid.ColumnSpan="2" Margin="17,178,0,0" Grid.Row="2" Visibility="Hidden">
+                <Grid>
+                    <RadioButton Content="General " Height="16" HorizontalAlignment="Left" Margin="0,15,0,0" Name="rbGeneralR" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Checked="rbGeneralR_Checked" />
+                    <RadioButton Content="Detallado " Height="16" HorizontalAlignment="Left" Margin="0,38,0,0" Name="rbDetalladoR" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Checked="rbDetalladoR_Checked" />
+                    <RadioButton Content="General por Mes " Height="16" HorizontalAlignment="Left" Margin="0,60,0,0" Name="rbGeneralporMesR" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Checked="rbGeneralporMesR_Checked" />
+                </Grid>
+            </GroupBox>
+
+            <TextBlock Grid.Column="1" Height="23" HorizontalAlignment="Left" Margin="0,5,0,0" Name="textBlock4" Text="Especifique como es que quiere que se muestre la información." VerticalAlignment="Top" Width="346" Grid.Row="1" />
+            <RadioButton Content="Cronologia (Tiempo transcurrido en cada etapa)" Height="16" HorizontalAlignment="Left" Margin="0,48,0,0" Name="rbCronologiaTiempo" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Visibility="Hidden" Checked="rbCronologiaTiempo_Checked"/>
+            <RadioButton Content="Cronologia " Height="16" HorizontalAlignment="Left" Margin="0,105,0,0" Name="rbCronologiaSimple" VerticalAlignment="Top" Grid.Column="1" Grid.Row="2" Visibility="Hidden" Checked="rbCronologiaSimple_Checked" />
+            <RadioButton Content="Actividades por usuario" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="25,70,0,0" Name="rbActividadesUsuario" VerticalAlignment="Top" Grid.ColumnSpan="2" Visibility="Hidden" Checked="rbActividadesUsuario_Checked"/>
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="284,77,0,0" VerticalAlignment="Top" Width="385" Name="gFiltros" Visibility="Hidden">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtos de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="20,14,0,38" Name="label5" />
+            <TextBlock Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock1" Text="Por favor indique los parametros con los que desea generar el reporte." VerticalAlignment="Top" Width="333" TextWrapping="Wrap" Grid.RowSpan="2" />
+            <CheckBox Content="Municipio"    Height="16" HorizontalAlignment="Left" Margin="20,134,0,0" Name="chkMunicipio" VerticalAlignment="Top" Grid.Row="2" Checked="chkMunicipio_Checked" Unchecked="chkMunicipio_Unchecked" />
+            <CheckBox Content="Colonia" Height="16" HorizontalAlignment="Left" Margin="20,166,0,0" Name="chkColonia" VerticalAlignment="Top" Grid.Row="2" Checked="chkColonia_Checked" Unchecked="chkColonia_Unchecked" />
+            <CheckBox Content="Notario" Height="16" HorizontalAlignment="Left" Margin="20,190,0,0" Name="chkNotario" VerticalAlignment="Top" Grid.Row="2" Checked="chkNotario_Checked" Unchecked="chkNotario_Unchecked" />
+
+            <CheckBox Content="Regresaron Con Error" Height="16" HorizontalAlignment="Left" Margin="20,218,0,0" Name="chkerror" VerticalAlignment="Top" Grid.Row="2"  Visibility="Hidden" />
+            <CheckBox Content="Todos los envios " Height="16" HorizontalAlignment="Left" Margin="20,232,0,0" Name="chktodoslosenvios" VerticalAlignment="Top" Grid.Row="2" Checked="chktodoslosenvios_Checked" Unchecked="chktodoslosenvios_Unchecked" />
+
+
+            <ComboBox Height="23" HorizontalAlignment="Left" Margin="111,127,0,0" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" ItemsSource="{Binding}" Name="cboxMunicipio" VerticalAlignment="Top" Width="220" Grid.Row="2" IsEnabled="False" SelectionChanged="cboxMunicipio_SelectionChanged" IsEditable="True" />
+            <ComboBox Height="23" HorizontalAlignment="Left" Margin="111,159,0,0" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" ItemsSource="{Binding}" Name="cboxColonia" VerticalAlignment="Top" Width="220" Grid.Row="2" IsEnabled="False" IsEditable="True" SelectionChanged="cboxColonia_SelectionChanged" />
+            <ComboBox Height="23" HorizontalAlignment="Left" Margin="111,188,0,0" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" ItemsSource="{Binding}" Name="cboxNotario" VerticalAlignment="Top" Width="220" Grid.Row="2" IsEnabled="False" IsEditable="True" />
+            <RadioButton Content="Oficio" Height="16" HorizontalAlignment="Left" Margin="20,32,0,0" Name="rbOficio" VerticalAlignment="Top" Grid.Row="2" Checked="rbOficio_Checked" Unchecked="rbOficio_Unchecked" />
+            <TextBox Height="23" HorizontalAlignment="Left" Margin="111,25,0,0" Name="txtOficio" VerticalAlignment="Top" Width="120" Grid.Row="2" IsEnabled="False" />
+            <RadioButton Content="Fecha" Height="16" HorizontalAlignment="Left" Margin="20,70,0,0" Name="rbFecha" VerticalAlignment="Top" Grid.Row="2" Checked="rbFecha_Checked" Unchecked="rbFecha_Unchecked" />
+            <ComboBox Height="23" HorizontalAlignment="Left" Margin="111,16,0,0" Name="cboxEnvio" VerticalAlignment="Top" Width="220" Grid.Row="1" Grid.RowSpan="2" IsEditable="True" ItemsSource="{Binding}" SelectionChanged="cboxEnvio_SelectionChanged">
+
+            </ComboBox>
+            <Label Content="Etapa" Height="28" HorizontalAlignment="Left" Margin="20,16,0,0" Name="lblEnvio" VerticalAlignment="Top" Width="73" Grid.Row="1" Grid.RowSpan="2" />
+            <Label Content="De:" HorizontalAlignment="Left" Margin="111,64,0,146" Name="label8" Grid.Row="2" />
+            <Label Content="Hasta:" Height="28" HorizontalAlignment="Left" Margin="111,88,0,0" Name="label9" VerticalAlignment="Top" Grid.Row="2" />
+            <my:DatePicker HorizontalAlignment="Left" Margin="185,64,0,276" Name="dtpFechaInicio" Width="146" Grid.Row="2" Foreground="Black" IsEnabled="True" SelectedDate="5/14/2012" />
+            <my:DatePicker SelectedDate="{x:Static sys:DateTime.Now}" Foreground="Black" HorizontalAlignment="Left" Margin="185,92,0,0" Name="dtpFechaTermino" VerticalAlignment="Top" Width="146" Grid.Row="2" IsEnabled="True" />
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="273,77,0,0" VerticalAlignment="Top" Width="378" Name="gGenerar" Visibility="Hidden">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="26*" />
+                <ColumnDefinition Width="352*" />
+            </Grid.ColumnDefinitions>
+
+            <Label Content="5.-Generar Reporte" FontWeight="Bold" HorizontalAlignment="Left" Margin="0,42,0,0" Name="l4" Grid.Column="1" />
+
+            <TextBlock Grid.Column="1" Height="77" HorizontalAlignment="Left" Margin="0,5,0,0" Name="t4" Text="Listo,  todos los parámetros para configurar el reporte  han sido agregados.
+ 
+Para finalizar por favor de click en el boton vista previa." VerticalAlignment="Top" Width="316" Grid.Row="1" Grid.RowSpan="2" TextWrapping="Wrap" />
+            <StackPanel Height="56" Margin="26,93,36,81" Name="stpMensaje" VerticalAlignment="Center" Visibility="Visible" Grid.Column="1" Grid.Row="2" />
+        </Grid>
+        <Button Height="30" HorizontalAlignment="Left" Margin="582,605,0,0" Name="cmdSalir" VerticalAlignment="Top" Width="90" Click="cmdSalir_Click">
+            <Grid Width="70">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="35" />
+                    <ColumnDefinition Width="5*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Height="25" Source="/WpfApplication2;component/IMAGENES/icono_detalles.png" Width="25" Margin="2,1,2,5" />
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Margin="27,5,1,8" Text="Salir"  Grid.ColumnSpan="2" TextAlignment="Center" />
+            </Grid>
+        </Button>
+        <Button Height="30" HorizontalAlignment="Left" Margin="488,605,0,0" Name="cmdSiguiente" VerticalAlignment="Top" Width="90" Click="cmdSiguiente_Click">
+            <Grid Width="86">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="35" />
+                    <ColumnDefinition Width="5*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Height="25" Margin="0,1,5,5" Source="/WpfApplication2;component/IMAGENES/icono_detalles.png" Width="25" />
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.ColumnSpan="3" Margin="17,5,0,8" Text="Siguiente" TextAlignment="Center" Name="txtBtnSiguiente" />
+            </Grid>
+        </Button>
+        <Button Height="30" HorizontalAlignment="Left" Margin="389,605,0,0" Name="cmdAnterior" VerticalAlignment="Top" Width="90" IsEnabled="True" Click="cmdAnterior_Click">
+            <Grid Width="80">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition Width="35" />
+                    <ColumnDefinition Width="5*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                </Grid.RowDefinitions>
+                <Image Height="25" Margin="2,1,2,5" Source="/WpfApplication2;component/IMAGENES/icono_detalles.png" Width="25" />
+                <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.ColumnSpan="3" Margin="27,5,6,8" Text="Anterior" TextAlignment="Center" />
+            </Grid>
+        </Button>
+        <Rectangle Height="521" HorizontalAlignment="Left" Margin="111,77,0,0" Name="rectangle2" Stroke="#FFC3CDD8" VerticalAlignment="Top" Width="173" Visibility="Hidden" />
+        <StatusBar BorderBrush="#FFA39B9B" BorderThickness="1" FontFamily="CALIBRI" FontSize="11" Height="22" Margin="-2,0,0,-3" Name="statusBar1" VerticalAlignment="Bottom"></StatusBar>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="285,77,0,0" Name="gFiltrosCronologia" VerticalAlignment="Top" Visibility="Hidden" Width="385">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtros de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="20,14,0,38" Name="label6" />
+            <TextBlock Grid.RowSpan="2" Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock5" Text="Por favor indique los parametros con los que desea generar el reporte." TextWrapping="Wrap" VerticalAlignment="Top" Width="333" />
+            <TextBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="160,25,0,0" Name="txtNumContrato" VerticalAlignment="Top" Width="199" />
+            <Label Content="Número de  Contrato" Grid.Row="2" Height="28" HorizontalAlignment="Left" Margin="10,22,0,0" Name="lblNumContrato" VerticalAlignment="Top" />
+
+        </Grid>
+        <Label Height="49" HorizontalAlignment="Left" Margin="-2,645,0,-7" Name="lblBarra" VerticalAlignment="Top" Width="775" FontSize="9" VerticalContentAlignment="Center" />
+        <Grid Height="521" HorizontalAlignment="Left" Margin="283,77,0,0" Name="gFiltrosGeneral" VerticalAlignment="Top" Visibility="Hidden" Width="385">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtos de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="258,104,0,0" Name="label3" />
+            <TextBlock Grid.RowSpan="2" Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock6" Text="Por favor indique los parametros con los que desea generar el reporte." TextWrapping="Wrap" VerticalAlignment="Top" Width="333" />
+            <CheckBox Content="Municipio" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="28,91,0,0" Name="chkMunicipioG" VerticalAlignment="Top" Checked="chkMunicipioG_Checked" Unchecked="chkMunicipioG_Unchecked" />
+            <CheckBox Content="Colonia" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="28,121,0,0" Name="chkColoniaG" VerticalAlignment="Top" Checked="chkColoniaG_Checked" Unchecked="chkColoniaG_Unchecked" />
+            <ComboBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="119,86,0,0" Name="cboxMunicipioG" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" SelectionChanged="cboxMunicipioG_SelectionChanged" />
+            <ComboBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="119,118,0,0" Name="cboxColoniaG" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" SelectionChanged="cboxColoniaG_SelectionChanged" />
+            <Label Content="De:" Grid.Row="2" HorizontalAlignment="Left" Margin="119,0,0,210" Name="label14" />
+            <Label Content="Hasta:" Grid.Row="2" Height="28" HorizontalAlignment="Left" Margin="119,24,0,0" Name="label15" VerticalAlignment="Top" />
+            <my:DatePicker Foreground="Black" Grid.Row="2" HorizontalAlignment="Left" IsEnabled="True" Margin="193,0,0,0" Name="dtpFechaInicioG" VerticalAlignment="Top" Width="146" DisplayDate="5/14/2012" SelectedDate="5/14/2012" />
+            <my:DatePicker Foreground="Black" Grid.Row="2" HorizontalAlignment="Left" IsEnabled="True" Margin="193,28,0,0" Name="dtpFechaTerminoG" SelectedDate="{x:Static sys:DateTime.Now}" VerticalAlignment="Top" Width="146" />
+            <Label Content="3.-Filtros de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="11,12,0,40" Name="label13" Visibility="Visible" />
+            <TextBlock Grid.Row="2" Height="45" HorizontalAlignment="Left" Margin="28,3,0,0" Name="textBlock7" Text="Rango de Fechas" VerticalAlignment="Top" Width="60" TextWrapping="Wrap" />
+            <CheckBox Content="Entregadas" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="28,62,0,0" Name="chkEntregadas" VerticalAlignment="Top" Visibility="Hidden" />
+            <CheckBox Content="Reporte solo con datos de Registro Público" Height="22" HorizontalAlignment="Left" Margin="28,145,0,0" Name="chkReporte" VerticalAlignment="Top" Grid.Row="2" Width="276" Visibility="Hidden" />
+            <Label Content="Año:" Grid.Row="2" HorizontalAlignment="Left" Margin="119,20,0,321" Name="lblAño" />
+            <TextBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="160,25,0,0" Name="txtAño" VerticalAlignment="Top" Width="199" AcceptsReturn="False" />
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="284,77,0,0" VerticalAlignment="Top" Visibility="Hidden" Width="378" Name="gSeleccionReporteDel">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="26*" />
+                <ColumnDefinition Width="352*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="1.- Seleccion de Reporte" FontWeight="Bold" Grid.Column="1" HorizontalAlignment="Left" Margin="0,19,0,31" Name="label16" />
+            <TextBlock Grid.Column="1" Height="23" HorizontalAlignment="Left" Margin="0,47,0,0" Name="textBlock8" Text="Por favor seleccione el reporte que desea generar." VerticalAlignment="Top" Width="327" />
+            <GroupBox Background="WhiteSmoke" Grid.Column="1" Grid.Row="1" Grid.RowSpan="2" Header="Informacion sobre un trámite en especifico" Height="51" HorizontalAlignment="Left" Margin="6,0,0,0" Name="groupBox4" VerticalAlignment="Top" Width="332">
+                <Grid>
+                    <RadioButton Checked="rbCronologia_Checked" Content="Cronologia de una escritura" Height="16" HorizontalAlignment="Left" Margin="18,6,0,0" Name="rbCronologiaDel" VerticalAlignment="Top" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Background="WhiteSmoke" Grid.Column="1" Grid.Row="2" Header="Relacionado con el usuario" Height="51" HorizontalAlignment="Left" Margin="6,24,0,0" Name="groupBox5" VerticalAlignment="Top" Width="332">
+                <Grid>
+                    <RadioButton Checked="rbActividades_Checked" Content="Actividades por usuario" Height="16" HorizontalAlignment="Left" Margin="18,6,0,0" Name="rbActividadesDel" VerticalAlignment="Top" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Background="WhiteSmoke" Grid.Column="1" Grid.Row="2" Header="Listados" Height="168" HorizontalAlignment="Left" Margin="6,79,0,0" Name="gboxListadosDelegacion" VerticalAlignment="Top" Width="332" Visibility="Hidden">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="18*" />
+                        <ColumnDefinition Width="302*" />
+                    </Grid.ColumnDefinitions>
+                    <RadioButton Content="Listado de Solicitudes Capturadas" Grid.Column="1" HorizontalAlignment="Left" Margin="0,10,0,119" Name="rbSolicitudesCapturadas" Checked="rbSolicitudesCapturadas_Checked" />
+                    <RadioButton Content="Listado de Solicitudes Enviadas (Aprobadas)" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,28,0,0" Name="rbSolicitudesAprobadas" VerticalAlignment="Top" Checked="rbSolicitudesAprobadas_Checked" />
+                    <RadioButton Content="Listado de Solicitudes Aprobadas Sin Finalizar" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,45,0,0" Name="rbSolicitudesAprobadasSinFinalizar" VerticalAlignment="Top" Checked="rbSolicitudesAprobadasSinFinalizar_Checked" />
+                    <RadioButton Content="Listado de Solicitudes Cancelados" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,65,0,0" Name="rbSolicitudesCanceladas" VerticalAlignment="Top" Checked="rbDevueltosDelegacion_Checked" />
+                    <RadioButton Content="Listado de Escrituras Entregadas" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,85,0,0" Name="rbEscritruasEntregadasDel" VerticalAlignment="Top" Checked="rbEscritruasEntregadasDel_Checked" />
+                    <RadioButton Content="Listado de Solicitudes en tramite por área" Grid.Column="1" Height="16" HorizontalAlignment="Left" Margin="0,105,0,0" Name="rbSolicitudesEnDel" VerticalAlignment="Top" Checked="rbSolicitudesEnDel_Checked" />
+                </Grid>
+            </GroupBox>
+            <GroupBox Background="WhiteSmoke" Header="Listados" Height="168" HorizontalAlignment="Left" Margin="0,94,0,0" Name="gboxListadosFinanzasTecnica" VerticalAlignment="Top" Visibility="Visible" Width="332" Grid.Column="1" Grid.Row="2">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="18*" />
+                        <ColumnDefinition Width="302*" />
+                    </Grid.ColumnDefinitions>
+                    <RadioButton Content="Listado de Solicitudes Recibidas (Expedientes)" Grid.Column="1" HorizontalAlignment="Left" Margin="0,10,0,119" Name="rbRecExp2" Checked="rbRecExp2_Checked" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+        <Grid Height="415" HorizontalAlignment="Left" Margin="285,77,0,0" Name="gFiltroUsuario" VerticalAlignment="Top" Visibility="Hidden" Width="385">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtros de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="20,14,0,38" Name="label12" />
+            <TextBlock Grid.RowSpan="2" Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock9" Text="Por favor indique los parametros con los que desea generar el reporte." TextWrapping="Wrap" VerticalAlignment="Top" Width="333" />
+            <TextBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEnabled="True" Margin="160,25,0,0" Name="txtUsuario" VerticalAlignment="Top" Width="147" />
+            <Label Content="Usuario" Grid.Row="2" Height="28" HorizontalAlignment="Left" Margin="87,21,0,0" Name="lblUsuario" VerticalAlignment="Top" />
+            <Label Content="De:" HorizontalAlignment="Left" Margin="87,72,0,138" Name="lblDe" Grid.Row="2" />
+            <Label Content="Hasta:" Height="28" HorizontalAlignment="Left" Margin="87,96,0,0" Name="lblHasta" VerticalAlignment="Top" Grid.Row="2" />
+            <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="161,72,0,0" Name="dtFechaInicioU" VerticalAlignment="Top" Width="146" Grid.Row="2" SelectedDate="5/14/2012" DisplayDate="5/14/2012" />
+            <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="161,100,0,0" Name="dtFechaTerminoU" SelectedDate="{x:Static sys:DateTime.Now}" VerticalAlignment="Top" Width="146" Grid.Row="2" />
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="284,77,0,0" Name="gFiltrosEnviadas" VerticalAlignment="Top" Visibility="Hidden" Width="385">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtos de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="20,14,0,38" Name="label17" />
+            <TextBlock Grid.RowSpan="2" Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock10" Text="Por favor indique los parametros con los que desea generar el reporte." TextWrapping="Wrap" VerticalAlignment="Top" Width="333" />
+            <ComboBox Grid.Row="1" Grid.RowSpan="2" Height="23" HorizontalAlignment="Left" IsEditable="True" ItemsSource="{Binding}" Margin="111,16,0,0" Name="cboxEnviosGral" VerticalAlignment="Top" Width="220" SelectionChanged="cboxEnviosGral_SelectionChanged">
+                <!--<ComboBoxItem Content="SELECCIONAR" />
+                <ComboBoxItem Content="CERTIFICACION" />
+                <ComboBoxItem Content="FIRMAS INTERNAS" />
+                <ComboBoxItem Content="FIRMAS DIRECTOR JURIDICO" />
+                <ComboBoxItem Content="FIRMAS DIRECTOR GENERAL" />
+                <ComboBoxItem Content="SELLO Y FIRMA" />
+                <ComboBoxItem Content="REGISTRO PUBLICO" />
+                <ComboBoxItem Content="RESGUARDO" />
+                <ComboBoxItem Content="RESGUARDO-DELEGACION" />-->
+            </ComboBox>
+            <Label Content="Etapa" Grid.Row="1" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="20,16,0,0" Name="label18" VerticalAlignment="Top" Width="73" />
+            <Label Content="De:" Grid.Row="2" HorizontalAlignment="Left" Margin="28,12,0,197" Name="label19" />
+            <Label Content="Hasta:" Grid.Row="2" Height="28" HorizontalAlignment="Left" Margin="28,34,0,0" Name="label20" VerticalAlignment="Top" />
+            <my:DatePicker Foreground="Black" Grid.Row="2" HorizontalAlignment="Left" IsEnabled="True" Margin="185,13,0,325" Name="dtpFechaInicioGralEnvios" Width="146" DisplayDate="5/14/2012" SelectedDate="5/14/2012" />
+            <my:DatePicker Foreground="Black" Grid.Row="2" HorizontalAlignment="Left" IsEnabled="True" Margin="185,41,0,0" Name="dtpFechaTerminoGralEnvios" SelectedDate="{x:Static sys:DateTime.Now}" VerticalAlignment="Top" Width="146" />
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="284,77,0,0" Name="gFiltrosEn" VerticalAlignment="Top" Visibility="Hidden" Width="385">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtos de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="20,14,0,38" Name="label21" />
+            <TextBlock Grid.RowSpan="2" Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock11" Text="Por favor indique los parametros con los que desea generar el reporte." TextWrapping="Wrap" VerticalAlignment="Top" Width="333" />
+            <CheckBox Content="Municipio" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="20,20,0,0" Name="chkMunicipioA" VerticalAlignment="Top" Checked="chkMunicipioA_Checked" Unchecked="chkMunicipioA_Unchecked" />
+            <CheckBox Content="Colonia" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="20,52,0,0" Name="chkColoniaA" VerticalAlignment="Top" Checked="chkColoniaA_Checked" Unchecked="chkColoniaA_Unchecked" />
+            <CheckBox Content="Notario" Grid.Row="2" Height="16" HorizontalAlignment="Left" Margin="20,84,0,0" Name="chkNotarioA" VerticalAlignment="Top" Checked="chkNotarioA_Checked" Unchecked="chkNotarioA_Unchecked" />
+            <ComboBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="111,13,0,0" Name="cboxMunicipioA" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" SelectionChanged="cboxMunicipioA_SelectionChanged" />
+            <ComboBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="111,45,0,0" Name="cboxColoniaA" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" SelectionChanged="cboxColoniaA_SelectionChanged" />
+            <ComboBox Grid.Row="2" Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="111,74,0,0" Name="cboxNotarioA" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" />
+            <ComboBox Grid.Row="1" Grid.RowSpan="2" Height="23" HorizontalAlignment="Left" IsEditable="True" ItemsSource="{Binding}" Margin="111,16,0,0" Name="cboxEnvioA" VerticalAlignment="Top" Width="220" SelectionChanged="cboxEnvioA_SelectionChanged" />
+            <Label Content="Etapa" Grid.Row="1" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="20,16,0,0" Name="label22" VerticalAlignment="Top" Width="73" />
+            <CheckBox Content="Fecha" Height="16" HorizontalAlignment="Left" Margin="20,122,0,0" Name="rbFechaA" VerticalAlignment="Top" Grid.Row="2" Checked="rbFechaA_Checked" Unchecked="rbFechaA_Unchecked" />
+            <Grid Grid.Row="2" Height="73" HorizontalAlignment="Left" Margin="101,112,0,0" Name="gridFecha" VerticalAlignment="Top" Width="249">
+                <Label Content="De:" HorizontalAlignment="Left" Margin="10,10,0,39" Name="label24" />
+                <Label Content="Hasta:" Height="28" HorizontalAlignment="Left" Margin="10,34,0,0" Name="label25" VerticalAlignment="Top" />
+                <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="84,10,0,40" Name="dtFechaInicioA" Width="146" Visibility="Visible" DisplayDate="5/14/2012" SelectedDate="5/14/2012" />
+                <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="84,38,0,0" Name="dtFechaTerminoA" SelectedDate="{x:Static sys:DateTime.Now}" VerticalAlignment="Top" Width="146" />
+            </Grid>
+
+        </Grid>
+        <Grid Height="521" HorizontalAlignment="Left" Margin="284,77,0,0" Name="gFiltrosPorArea" VerticalAlignment="Top" Visibility="Hidden" Width="385">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="67*" />
+                <RowDefinition Height="28*" />
+                <RowDefinition Height="230*" />
+            </Grid.RowDefinitions>
+            <Label Content="3.-Filtos de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="20,14,0,38" Name="label23" />
+            <TextBlock Grid.RowSpan="2" Height="40" HorizontalAlignment="Left" Margin="28,38,0,0" Name="textBlock12" Text="Por favor indique los parametros con los que desea generar el reporte." TextWrapping="Wrap" VerticalAlignment="Top" Width="333" />
+            <ComboBox Grid.Row="1" Grid.RowSpan="2" Height="23" HorizontalAlignment="Left" IsEditable="True" ItemsSource="{Binding}"  SelectedValuePath="Type.FullName" Margin="111,16,0,0" Name="cboxArea" VerticalAlignment="Top" Width="220" SelectionChanged="cboxArea_SelectionChanged">
+                <ComboBoxItem Content="DELEGACION" />
+                <ComboBoxItem Content="TECNICA" />
+                <ComboBoxItem Content="FINANZAS" />
+                <ComboBoxItem Content="JURIDICO" />
+            </ComboBox>
+            <ComboBox Grid.Row="1" Grid.RowSpan="2" Height="23" HorizontalAlignment="Left" IsEditable="True" ItemsSource="{Binding}"  SelectedValuePath="Type.FullName" Margin="111,16,0,0" Name="cboxAreaSol" VerticalAlignment="Top" Width="220" SelectionChanged="cboxAreaSol_SelectionChanged" Visibility="Hidden">
+
+                <ComboBoxItem Content="TECNICA" />
+                <ComboBoxItem Content="FINANZAS" />
+                <ComboBoxItem Content="JURIDICO" />
+            </ComboBox>
+            <Label Content="Area" Grid.Row="1" Grid.RowSpan="2" Height="28" HorizontalAlignment="Left" Margin="20,16,0,0" Name="lblArea" VerticalAlignment="Top" Width="73" />
+            <ComboBox Height="23" HorizontalAlignment="Left" IsEditable="True" ItemsSource="{Binding}" Margin="111,16,0,0" Name="cboxEstatus" VerticalAlignment="Top" Width="220" Grid.Row="2" SelectionChanged="cboxEstatus_SelectionChanged">
+                <ComboBoxItem Content="PENDIENTES" />
+                <ComboBoxItem Content="APROBADAS" />
+                <ComboBoxItem Content="EN PAUSA Y/O DEVUELTAS" />
+                <ComboBoxItem Content="FINALIZADAS" />
+                <ComboBoxItem Content="PARA REVISIÓN" />
+                <ComboBoxItem Content="CORREGIDAS" />
+                <ComboBoxItem Content="ENTREGADAS" />
+                <ComboBoxItem Content="APROBADAS POR DELEGACION-SIN FINALIZAR" />
+                <!--<ComboBoxItem Content="RECHAZADAS" />-->
+                <!--<ComboBoxItem Content="EN TRAMITE" />-->
+            </ComboBox>
+            <Label Content="Estatus" Height="28" HorizontalAlignment="Left" Margin="20,16,0,0" Name="lblEstatus" VerticalAlignment="Top" Width="73" Grid.Row="2" />
+            <GroupBox Grid.Row="2" Header="..." Height="210" HorizontalAlignment="Left" Margin="17,44,0,0" Name="groupBox7" VerticalAlignment="Top" Width="341">
+                <Grid>
+                    <CheckBox Content="Municipio" Height="16" HorizontalAlignment="Left" Margin="10,0,0,125" Name="chkMunicipioArea" VerticalAlignment="Bottom" Checked="chkMunicipioArea_Checked" Unchecked="chkMunicipioArea_Unchecked" />
+                    <CheckBox Content="Colonia" Height="16" HorizontalAlignment="Left" Margin="10,82,0,0" Name="chkColoniaArea" VerticalAlignment="Top" Checked="chkColoniaArea_Checked" Unchecked="chkColoniaArea_Unchecked" />
+                    <CheckBox Content="Delegacion" Height="16" HorizontalAlignment="Left" Margin="10,10,0,0" Name="chkDelegacionPorArea" VerticalAlignment="Top" Checked="chkDelegacionPorArea_Checked" Unchecked="chkDelegacionPorArea_Unchecked" />
+                    <ComboBox Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="101,0,0,118" Name="cboxMunicipioArea" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Bottom" Width="220" SelectionChanged="cboxMunicipioArea_SelectionChanged"  />
+                    <ComboBox Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="101,76,0,0" Name="cboxColoniaArea" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" SelectionChanged="cboxColoniaArea_SelectionChanged" />
+                    <ComboBox Height="23" HorizontalAlignment="Left" IsEditable="True" IsEnabled="False" ItemsSource="{Binding}" Margin="101,11,0,0" Name="cboxDelegacionArea" SelectedItem="{Binding Path=Type}" SelectedValuePath="Type.FullName" VerticalAlignment="Top" Width="220" SelectionChanged="cboxDelegacionArea_SelectionChanged" />
+                    <Label Content="De:" HorizontalAlignment="Left" Margin="27,117,0,20" Name="label26" />
+                    <Label Content="Hasta:" Height="28" HorizontalAlignment="Left" Margin="27,141,0,0" Name="label27" VerticalAlignment="Top" />
+                    <my:DatePicker Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="101,117,0,0" Name="dtpFechaInicioArea" VerticalAlignment="Top" Width="146" SelectedDate="5/14/2012" />
+                    <my:DatePicker SelectedDate="{x:Static sys:DateTime.Now}" Foreground="Black" HorizontalAlignment="Left" IsEnabled="True" Margin="101,145,0,0" Name="dtpFechaTerminoArea" VerticalAlignment="Top" Width="146" />
+                </Grid>
+            </GroupBox>
+            <Label Height="28" HorizontalAlignment="Left" Margin="181,0,0,0" Name="lblVista" VerticalAlignment="Top" Width="208" Content="Bienvenida" Visibility="Hidden" />
+        </Grid>
+        <Grid  Margin="345.5,251.5,89,235.5" x:Name="gFiltros69Meses" Height="200" Visibility="Hidden">
+            <Label Content="3.-Filtros de Informacion" FontWeight="Bold" HorizontalAlignment="Left" Margin="11,12,0,40" Name="filtros" Visibility="Visible" />
+            <TextBlock Grid.Column="1" Height="23" HorizontalAlignment="Left" Margin="20,50,0,0" Name="txbTexto" Text="Por favor seleccione el reporte que desea generar." VerticalAlignment="Top" Width="327" />
+            <RadioButton Content="6 Meses de Antigüedad" Height="16" HorizontalAlignment="Left" Margin="20,70,0,0" x:Name="rb6Meses" VerticalAlignment="Top" Grid.Row="2"  />
+            <RadioButton Content="9 Meses o más de Antigüedad" Height="16" HorizontalAlignment="Left" Margin="20,96,0,0" x:Name="rb9Meses" VerticalAlignment="Top"  />
+        </Grid>
+    </Grid>
+</Window>
