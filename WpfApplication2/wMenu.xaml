@@ -545,7 +545,7 @@
             <StatusBarItem Content="MODULO DE ESCRITURACIÓN" Width="200" FontWeight="Bold" HorizontalContentAlignment="Center"></StatusBarItem>
             <Separator></Separator>
             <StatusBarItem   Content="VERSION:" FontWeight="SemiBold"></StatusBarItem>
-            <TextBlock  Name="txbVersion" Text="2.122 30-09-2025" Width="100"></TextBlock>
+            <TextBlock  Name="txbVersion" Text="2.124 03-02-2026" Width="100"></TextBlock>
             <Separator></Separator>
             <StatusBarItem   Content="SERVIDOR:" FontWeight="SemiBold"></StatusBarItem>
             <TextBlock  Name="txbServidor" Width="120"></TextBlock>
