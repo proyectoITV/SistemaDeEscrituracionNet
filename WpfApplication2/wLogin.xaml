@@ -69,7 +69,7 @@
             <TextBlock  Name="txbVersion" Text="2.124" Width="40" FontSize="10"></TextBlock>
         </StatusBar>
         <TextBlock Height="26" HorizontalAlignment="Left" Name="txbModificar" VerticalAlignment="Bottom" Visibility="Visible" Width="16" FontSize="16" Margin="4,0,0,17" Foreground="#FF5D83BC" ToolTip="Configuración del sistema"><Hyperlink Click="hlinkConfiguracion_Click" Foreground="#FF262641" Name="hlinkConfiguracion">+</Hyperlink></TextBlock>
-        <Grid Margin="0,235,2,26" Background="#FFF2E9E9" Grid.Column="2" Visibility="Hidden" HorizontalAlignment="Right" Width="168">
+        <Grid Margin="0,235,2,26" Background="#FFF2E9E9" Grid.Column="2" HorizontalAlignment="Right" Width="168" Visibility="Hidden">
             <Label Content="Opciones de Descarga" Height="30" HorizontalAlignment="Left" Margin="6,-3,0,0" Name="label3" VerticalAlignment="Top" Width="129" FontWeight="Bold" FontSize="10" />
             <TextBlock FontSize="16" Foreground="#FF5D83BC" Height="15" HorizontalAlignment="Left" Margin="12,0,0,17" Name="textBlockVersion" ToolTip="Ultima Version" VerticalAlignment="Bottom" Visibility="Visible" Width="150"><Hyperlink NavigateUri="https://192.168.159.5/actualizaciones/WpfApplication2.exe" RequestNavigate="Hyperlink_RequestNavigate" Foreground="#FF8A0D0F" Name="hyperlink1" FontSize="11" FontFamily="Calibri">Ultima Version Plataforma
         </Hyperlink></TextBlock>

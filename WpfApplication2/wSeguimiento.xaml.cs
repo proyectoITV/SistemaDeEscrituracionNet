@@ -4760,12 +4760,15 @@ namespace WpfApplication2
 
                     cmdMostrar_Click(sender, e);
                 }
-                //else if (tipoUsuario == )
-                //{
-                //    cboxEstatus.SelectedIndex = 9;
+                else if (tipoUsuario == 58 ||  tipoUsuario == 60)
+                {
+                    // cboxEstatus.SelectedIndex = 9;
+                    // cboxEstatus.SelectedIndex = 10;
+                    cboxEstatus.SelectedIndex = 0;
 
-                //    cmdMostrar_Click(sender, e);
-                //}
+                    cmdMostrar_Click(sender, e);
+                }
+              
                 else
                 {
 
@@ -8299,30 +8302,30 @@ namespace WpfApplication2
                             {
 
                                 //// pregunta fecha de nacimiento del solicitante a manera de validacion antes de aprobar el tramite
-                                //ventanaauxiliar = new CapturaDato();
-                                //ventanaauxiliar.Owner = this;
-                                //ventanaauxiliar.letrero = "Introduzca Número de Trámite";
-                                //ventanaauxiliar.titulo = "Captura para verificacion";
-                                //ventanaauxiliar.operacion = "aut_jur";
-                                //ventanaauxiliar.tipo_usuario = tipoUsuario;
-                                //this.IsEnabled = false;
-                                //ventanaauxiliar.ShowDialog();
-
-
-                                //19/01/2026
-                                //NUEVA PROGRAMACIÓN  PARA OMISION DE VOVBO DE TENNICA Y FINANZAS
-                                wCapturaDatoJuridico ventanajuridico = new wCapturaDatoJuridico();
-                                ObtenerValores(clave_escritura, strContrato);
-                                ventanajuridico.vDelegacion = vDelegacion;
-                                ventanajuridico.vFinanzas = vFinanzas;
-                                ventanajuridico.vTecnica = vTecnica;
-
-                                ventanajuridico.Owner = this;
-                                ventanajuridico.strNumEscritura = clave_escritura;
-                                ventanajuridico.strNumContrato = strContrato;
-                                ventanajuridico.tipo_usuario = tipoUsuario;
+                                ventanaauxiliar = new CapturaDato();
+                                ventanaauxiliar.Owner = this;
+                                ventanaauxiliar.letrero = "Introduzca Número de Trámite";
+                                ventanaauxiliar.titulo = "Captura para verificacion";
+                                ventanaauxiliar.operacion = "aut_jur";
+                                ventanaauxiliar.tipo_usuario = tipoUsuario;
                                 this.IsEnabled = false;
-                                ventanajuridico.ShowDialog();
+                                ventanaauxiliar.ShowDialog();
+
+
+                                ////19/01/2026
+                                ////NUEVA PROGRAMACIÓN  PARA OMISION DE VOVBO DE TENNICA Y FINANZAS
+                                //wCapturaDatoJuridico ventanajuridico = new wCapturaDatoJuridico();
+                                //ObtenerValores(clave_escritura, strContrato);
+                                //ventanajuridico.vDelegacion = vDelegacion;
+                                //ventanajuridico.vFinanzas = vFinanzas;
+                                //ventanajuridico.vTecnica = vTecnica;
+
+                                //ventanajuridico.Owner = this;
+                                //ventanajuridico.strNumEscritura = clave_escritura;
+                                //ventanajuridico.strNumContrato = strContrato;
+                                //ventanajuridico.tipo_usuario = tipoUsuario;
+                                //this.IsEnabled = false;
+                                //ventanajuridico.ShowDialog();
 
                             }
 
