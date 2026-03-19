@@ -47,7 +47,7 @@
     <SuiteName>Modulo de Escrituracion</SuiteName>
     <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
     <WebPage>ModuloEscrituracion.htm</WebPage>
-    <ApplicationRevision>180</ApplicationRevision>
+    <ApplicationRevision>181</ApplicationRevision>
     <ApplicationVersion>2.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -311,6 +311,11 @@
     </Compile>
     <Compile Include="REPORTES\SeguimientoXmes.cs">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="REPORTES\SeguimientoXmes1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SeguimientoXmes.rpt</DependentUpon>
     </Compile>
     <Compile Include="uDetenerTramiteJuridico.xaml.cs">
       <DependentUpon>uDetenerTramiteJuridico.xaml</DependentUpon>

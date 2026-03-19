@@ -213,6 +213,7 @@
                   CellStyle="{StaticResource BaseCellStyle}"  >
             <my:DataGrid.Columns>
                 <my:DataGridTextColumn Header="MUNICIPIO" Binding="{Binding Municipio}" Width="120" IsReadOnly="True"  ElementStyle="{StaticResource LeftText}" />
+                <my:DataGridTextColumn Header="CAP" Binding="{Binding Capturadas}" Width="50" IsReadOnly="True" ElementStyle="{StaticResource CenterText}" />
                 <my:DataGridTextColumn Header="REC" Binding="{Binding Recibidas}" Width="50" IsReadOnly="True" ElementStyle="{StaticResource CenterText}" />
                 <my:DataGridTextColumn Header="AD" Binding="{Binding AprobDel}" Width="50" IsReadOnly="True"  ElementStyle="{StaticResource CenterText}" />
                 <my:DataGridTextColumn Header="AT" Binding="{Binding AprobTec}" Width="50" IsReadOnly="True"  ElementStyle="{StaticResource CenterText}" />

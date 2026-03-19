@@ -8239,7 +8239,7 @@ namespace WpfApplication2
             {
                 System.Data.DataRowView renglon;
                 renglon = (System.Data.DataRowView)dgSeguimiento.SelectedItems[0];
-                clave_escritura = renglon.Row.ItemArray[0].ToString();
+                clave_escritura = renglon.Row.ItemArray[0].ToString().Trim();
                 strContrato = renglon.Row.ItemArray[1].ToString();
                 if (tipoUsuario == 58)
                 {
@@ -9375,7 +9375,7 @@ namespace WpfApplication2
                 System.Data.DataRowView renglon;
 
                 renglon = (System.Data.DataRowView)dgSeguimiento.SelectedItems[0];
-                clave_escritura = renglon.Row.ItemArray[0].ToString();
+                clave_escritura = renglon.Row.ItemArray[0].ToString().Trim();
 
                 if (tipoUsuario == 58)
                 {
