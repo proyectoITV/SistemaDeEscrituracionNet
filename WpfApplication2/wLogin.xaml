@@ -66,7 +66,7 @@
             <TextBlock   Name="txbBaseDatos" Width="120" FontSize="10"></TextBlock>
             <Separator></Separator>
             <StatusBarItem   Content="VERSION:" FontWeight="SemiBold" FontSize="10"></StatusBarItem>
-            <TextBlock  Name="txbVersion" Text="2.124" Width="40" FontSize="10"></TextBlock>
+            <TextBlock  Name="txbVersion" Text="2.125" Width="40" FontSize="10"></TextBlock>
         </StatusBar>
         <TextBlock Height="26" HorizontalAlignment="Left" Name="txbModificar" VerticalAlignment="Bottom" Visibility="Visible" Width="16" FontSize="16" Margin="4,0,0,17" Foreground="#FF5D83BC" ToolTip="Configuración del sistema"><Hyperlink Click="hlinkConfiguracion_Click" Foreground="#FF262641" Name="hlinkConfiguracion">+</Hyperlink></TextBlock>
         <Grid Margin="0,235,2,26" Background="#FFF2E9E9" Grid.Column="2" HorizontalAlignment="Right" Width="168" Visibility="Hidden">

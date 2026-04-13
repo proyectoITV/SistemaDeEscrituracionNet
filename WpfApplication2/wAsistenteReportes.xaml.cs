@@ -10302,6 +10302,7 @@ namespace WpfApplication2
                         TextObject opTxtFECHA = (TextObject)rptObjectTxtfECHA;
                         opTxtFECHA.Text = "";
                     }
+
                     else
                     {
                         //if (txtOficio.Text != "")
@@ -10323,6 +10324,85 @@ namespace WpfApplication2
                         ReportObject rptObjectTxtfECHA = RSolicitudesEn.Section2.ReportObjects["Text12"];
                         TextObject opTxtFECHA = (TextObject)rptObjectTxtfECHA;
                         opTxtFECHA.Text = "FECHA DE ENVIO:";
+
+                        ReportObject rptObjectTxtFechaInicio = RSolicitudesEn.Section2.ReportObjects["TxtFechaInicio"];
+                        TextObject opTxtFechaInicio = (TextObject)rptObjectTxtFechaInicio;
+                        opTxtFechaInicio.Text = "";
+
+                        ReportObject rptObjectTxtHasta = RSolicitudesEn.Section2.ReportObjects["Text11"];
+                        TextObject opTxtHasta = (TextObject)rptObjectTxtHasta;
+                        opTxtHasta.Text = "";
+
+                        ReportObject rptObjectTxtFechaTermino = RSolicitudesEn.Section2.ReportObjects["TxtFechaTermino"];
+                        TextObject opTxtFechaTermino = (TextObject)rptObjectTxtFechaTermino;
+                        opTxtFechaTermino.Text = "";
+
+                    }
+
+                    ReportObject rpUsuario = RSolicitudesEn.Section2.ReportObjects["TextUsuario"];
+                    TextObject opUsuario = (TextObject)rpUsuario;
+                    opUsuario.Text = ClsConfiguracion.nomserverEsc.Substring(0, (ClsConfiguracion.nomserverEsc.Length - 4)) + "***  BD " + ClsConfiguracion.nombaseEsc + " ID " + claveUsuario;
+
+                    crystalReportViewer2.ReportSource = RSolicitudesEn;
+                }
+
+
+                if (strEnvio == "RESGUARDO-JURIDICO INTERNO")
+                {
+                    
+                    //  ReporteSolicitudesRecibidasExp RSolicitudesEn = new ReporteSolicitudesRecibidasExp();
+                  
+                    ReporteSolicitudesEnviadasRecibidasResguardo RSolicitudesEn = new ReporteSolicitudesEnviadasRecibidasResguardo();
+                    RSolicitudesEn.SetDataSource(dsEscriturasEN.Tables[0]);
+
+                    ReportObject rptTotal = RSolicitudesEn.Section1.ReportObjects["txtTotal"];
+                    TextObject Total = (TextObject)rptTotal;
+                    Total.Text = dsEscriturasEN.Tables[0].Rows.Count.ToString();
+
+                    titulo = "LISTADO DE ESCRITURAS ENVIADAS A " + strEnvio;
+                    ReportObject rptObject = RSolicitudesEn.Section1.ReportObjects["txtEnvio"];
+                    TextObject op = (TextObject)rptObject;
+                    op.Text = titulo;
+
+
+                    
+                    
+
+
+                    //ReportObject rptObjectTxt = RSolicitudesEn.Section2.ReportObjects["Text1"];
+                    //TextObject opTxt = (TextObject)rptObjectTxt;
+                    //opTxt.Text = "FECHA ENVIO:";
+
+                    if (rbFecha.IsChecked == true)
+                    {
+
+
+
+                        ReportObject rptObjectTxtDe = RSolicitudesEn.Section2.ReportObjects["Text10"];
+                        TextObject opTxtDe = (TextObject)rptObjectTxtDe;
+                        opTxtDe.Text = "DE:";
+
+                        ReportObject rptObjectTxtFechaInicio = RSolicitudesEn.Section2.ReportObjects["TxtFechaInicio"];
+                        TextObject opTxtFechaInicio = (TextObject)rptObjectTxtFechaInicio;
+                        opTxtFechaInicio.Text = dtpFechaInicio.Text.ToString();
+
+                        ReportObject rptObjectTxtHasta = RSolicitudesEn.Section2.ReportObjects["Text11"];
+                        TextObject opTxtHasta = (TextObject)rptObjectTxtHasta;
+                        opTxtHasta.Text = "HASTA:";
+
+                        ReportObject rptObjectTxtFechaTermino = RSolicitudesEn.Section2.ReportObjects["TxtFechaTermino"];
+                        TextObject opTxtFechaTermino = (TextObject)rptObjectTxtFechaTermino;
+                        opTxtFechaTermino.Text = dtpFechaTermino.Text.ToString();
+
+
+                    }
+
+                    else
+                    {
+
+                        ReportObject rptObjectTxtfECHA = RSolicitudesEn.Section2.ReportObjects["Text12"];
+                        TextObject opTxtFECHA = (TextObject)rptObjectTxtfECHA;
+                        opTxtFECHA.Text = "FECHA DE ENVIO";
 
                         ReportObject rptObjectTxtFechaInicio = RSolicitudesEn.Section2.ReportObjects["TxtFechaInicio"];
                         TextObject opTxtFechaInicio = (TextObject)rptObjectTxtFechaInicio;

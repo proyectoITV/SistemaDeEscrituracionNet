@@ -408,7 +408,7 @@ namespace WpfApplication2
                     }
                     catch
                     {
-                        MessageBox.Show("No es posible cancelar el tramite de escritura en este momento, No se puede conectar con el servidor!", "Advertencia - Accion no completada", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("No es posible cancelar el tramite de escritura en este momento, No existe el tramite en Oficinas Centrales!", "Advertencia - Accion no completada", MessageBoxButton.OK, MessageBoxImage.Error);
                         return false;
 
                     }
