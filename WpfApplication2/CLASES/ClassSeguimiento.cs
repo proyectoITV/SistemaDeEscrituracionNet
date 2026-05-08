@@ -59,6 +59,7 @@ namespace WpfApplication2
         Correccion_Juridico=89,
         CancelacionDeTramite_Escritura = 137,
         Recepcion_Expediente = 145,
+        Envio_ResguardoDelegacion = 181,
     }
 
     public enum Resultado_ejecucion

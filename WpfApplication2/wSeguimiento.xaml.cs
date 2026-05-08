@@ -5908,7 +5908,7 @@ namespace WpfApplication2
 
                 if (notificacion == "DELEGACION")
                 {   //str = "update MovEscrituras set FechaUltimaMod=getdate(), enviar=1,aprobjur = 2 , aprobdel=3,Doc_OK=0 , IdEmpModifica= '" + claveUsuario + "' where  NumEscritura= '" + clave_escritura + "' ";
-                    str = "update MovEsc set MovEsc.FechaUltimaMod=getdate(), MovEsc.enviar=1,MovEsc.aprobjur = 2 , MovEsc.aprobdel=3,MovEsc.Doc_OK=0 , MovEsc.IdEmpModifica= '" + claveUsuario + "'";
+                    str = "update MovEsc set MovEsc.FechaUltimaMod=getdate(), MovEsc.enviar=1,MovEsc.aprobjur = 2 ,MovEsc.EscImp=3, MovEsc.aprobdel=3,MovEsc.Doc_OK=0 , MovEsc.IdEmpModifica= '" + claveUsuario + "'";
                     str = str + " from MovEscrituras as MovEsc inner join lotes as lot on MovEsc.idlote=lot.idLote inner join contratos as con on lot.idLote=con.IdLote where MovEsc.Cancelado=0 and  con.NumContrato= '" + strContrato + "'";
                 }
                 else if (notificacion == "TECNICA")

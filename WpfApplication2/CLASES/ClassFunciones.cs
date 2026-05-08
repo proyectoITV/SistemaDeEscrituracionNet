@@ -70,7 +70,7 @@ namespace WpfApplication2.CLASES
                 case 28: idDelMun = 13; break;
                 case 29: idDelMun = 13; break;
                 case 30: idDelMun = 6; break;
-                case 31: idDelMun = 66; break;
+                case 31: idDelMun = 69; break;
                 case 32: idDelMun = 3; break;
                 case 33: idDelMun = 9; break;
                 case 34: idDelMun = 6; break;

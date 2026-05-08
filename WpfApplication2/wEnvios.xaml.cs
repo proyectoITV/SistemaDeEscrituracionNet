@@ -122,6 +122,7 @@ namespace WpfApplication2
                 label10.Content = "Envios a Delegacion";
                 chk6Meses.Visibility = Visibility.Visible;
                 cmdRechazar.Visibility = Visibility.Hidden;
+                chkResguradoInterno.Visibility = Visibility.Visible;
             }
 
             try
@@ -202,6 +203,8 @@ namespace WpfApplication2
         }
         public void Cargar_Grid(string elegido)
         {
+
+       
             SqlConnection con = new SqlConnection();
 
             SqlDataAdapter ad = new SqlDataAdapter();
@@ -212,12 +215,7 @@ namespace WpfApplication2
             str = "SELECT      " + elegido + " as elegido, MovEscrituras.NumEscritura, DELEGACIONES.Delegacion,Municipios.Municipio, CatColonia.NOMBRE_OFICIAL as Colonia, REPLACE(Lotes.manzana,'@','''') AS Manzana, Lotes.Lote, ISNULL(solicitantes.Nombre,'') ";
             str = str + " + ' ' + ISNULL(solicitantes.Paterno,'') + ' ' + isnull(solicitantes.Materno,'') AS Persona, ISNULL(Lotes.seccion,'0')as seccion,ISNULL( Lotes.Fila,'0') as Fila , Municipios.Municipio  ";
             str = str + " , Contratos.NumContrato,CatColonia.Colonia, CatColonia.NOMBRE_OFICIAL,";
-           
-                str = str + "(select convert(varchar,Max(seguimiento.FechaOperacion),103) from Seguimiento where seguimiento.IdAccion = 70 and seguimiento.idelemento=MovEscrituras.NumEscritura) as FechaRegEscritura";
-
-
-           
-            
+            str = str + "(select convert(varchar,Max(seguimiento.FechaOperacion),103) from Seguimiento where seguimiento.IdAccion = 70 and seguimiento.idelemento=MovEscrituras.NumEscritura) as FechaRegEscritura";
             str = str + " FROM SOLICITUDES INNER JOIN  contratos ON solicitudes.IdDelegacion = contratos.IdDelegacion ";
             str = str + " AND solicitudes.IdPrograma = contratos.IdPrograma    AND solicitudes.Folio = contratos.Folio  ";
             str = str + " INNER JOIN   solicitantes ON solicitudes.IdSolicitante = solicitantes.IdSolicitante";
@@ -236,7 +234,7 @@ namespace WpfApplication2
                 str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
                 str = str + " and (MovEscrituras.CerNot=0 or MovEscrituras.CerNot is null)";
                 str = str + " and (MovEscrituras.FirmasInt=0 or MovEscrituras.FirmasInt is null) AND (MovEscrituras.FirmasDirJur=0 or MovEscrituras.FirmasDirJur is null) AND (MovEscrituras.FirmasDirGral=0 or MovEscrituras.FirmasDirGral is null)  and (MovEscrituras.SelloNot=0 or MovEscrituras.SelloNot is null) and  (MovEscrituras.IRPP=0 or MovEscrituras.IRPP is null)";
-                str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ORDER BY    DELEGACIONES.Delegacion, CatColonia.Colonia, lotes.Manzana, lotes.Lote ";
+                str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ";
             }
             else if (TipoEnvio == "FIRMAS INTERNAS" || TipoEnvio == "FIRMAS DIRECTOR JURIDICO" || TipoEnvio == "FIRMAS DIRECTOR GENERAL")
             {
@@ -248,20 +246,20 @@ namespace WpfApplication2
                 {
 
                     str = str + " and (MovEscrituras.FirmasInt=0 or MovEscrituras.FirmasInt is null) AND (MovEscrituras.FirmasDirJur=0 or MovEscrituras.FirmasDirJur is null) AND (MovEscrituras.FirmasDirGral=0 or MovEscrituras.FirmasDirGral is null)  and (MovEscrituras.SelloNot=0 or MovEscrituras.SelloNot is null) and  (MovEscrituras.IRPP=0 or MovEscrituras.IRPP is null)";
-                    str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ORDER BY    DELEGACIONES.Delegacion, CatColonia.Colonia, lotes.Manzana, lotes.Lote ";
+                    str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ";
                 }
                 else if (cboxFirmas.SelectedIndex == 1)
                 {
 
 
                     str = str + " and (MovEscrituras.FirmasInt=1) AND (MovEscrituras.FirmasDirJur=0 or MovEscrituras.FirmasDirJur is null) AND (MovEscrituras.FirmasDirGral=0 or MovEscrituras.FirmasDirGral is null)  and (MovEscrituras.SelloNot=0 or MovEscrituras.SelloNot is null) and  (MovEscrituras.IRPP=0 or MovEscrituras.IRPP is null)";
-                    str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ORDER BY  DELEGACIONES.Delegacion, CatColonia.Colonia, lotes.Manzana, lotes.Lote ";
+                    str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null)";
                 }
                 else if (cboxFirmas.SelectedIndex == 2)
                 {
 
                     str = str + "and (MovEscrituras.FirmasInt=1)  and (MovEscrituras.FirmasDirJur=1) and (ISNULL(MovEscrituras.FirmasDirGral,0)=0) and  (ISNULL(MovEscrituras.SelloNot,0)=0) and (ISNULL(MovEscrituras.IRPP,0)=0)";
-                    str = str + "and  (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ORDER BY DELEGACIONES.Delegacion, CatColonia.Colonia, lotes.Manzana, lotes.Lote ";
+                    str = str + "and  (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null)  ";
                 }
             }
             else if (TipoEnvio == "SELLO Y FIRMA")
@@ -269,47 +267,90 @@ namespace WpfApplication2
                 str = str + " WHERE  MovEscrituras.Cancelado=0 and  CONTRATOS.Cancelado = 0 and (MovEscrituras.escimp=1)";
                 str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
                 str = str + " and (MovEscrituras.CerNot=1) and (MovEscrituras.FirmasInt=1) and (MovEscrituras.FirmasDirGral=1) and (ISNULL(MovEscrituras.SelloNot,0)=0) and (ISNULL(MovEscrituras.IRPP,0)=0)";
-                str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ORDER BY DELEGACIONES.Delegacion, CatColonia.Colonia, lotes.Manzana, lotes.Lote ";
+                str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null)";
             }
             else if (TipoEnvio == "REGISTRO PUBLICO")
             {
                 str = str + " WHERE  MovEscrituras.Cancelado=0 and  CONTRATOS.Cancelado = 0 and (MovEscrituras.escimp=1)";
                 str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
                 str = str + " and (MovEscrituras.CerNot=1) and (MovEscrituras.FirmasInt=1) and (MovEscrituras.FirmasDirGral=1) AND  (MovEscrituras.FirmasDirJur=1) and (MovEscrituras.SelloNot=1) and (ISNULL(MovEscrituras.IRPP,0)=0)";
-                str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ORDER BY    DELEGACIONES.Delegacion, CatColonia.Colonia, lotes.Manzana, lotes.Lote ";
+                str = str + " and (MovEscrituras.paqenv=0 or MovEscrituras.paqenv is null) ";
+            }
+            else if (TipoEnvio == "RESGUARDO")
+            {
+                if (chkResguradoInterno.IsChecked == true)
+                {
+                    str = str + " INNER JOIN seguimiento on MovEscrituras.numescritura = seguimiento.idelemento ";
+                    str = str + " WHERE  MovEscrituras.Cancelado=0 and  CONTRATOS.Cancelado = 0";
+                    str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
+                    str = str + " and MovEscrituras.IRPP = 1  and  (MovEscrituras.escimp=1) and MovEscrituras.EnResguardoInt = 1";
+                    str = str + "   and Seguimiento.IdAccion in(64) and Seguimiento.Estatus='A' and seguimiento.Observaciones='ENVIADO A: JURIDICO INTERNO; '";
+                      str = str + " AND seguimiento.FechaOperacion= (select Max(seguimiento.FechaOperacion) from Seguimiento where seguimiento.IdAccion IN( 64) and seguimiento.idelemento=MovEscrituras.NumEscritura)";
+                      if (cboxNotario.SelectedIndex > -1)
+                      {
+                          if (Convert.ToInt16(cboxNotario.SelectedValue.ToString()) > 0 && Convert.ToInt16(cboxNotario.SelectedValue.ToString()) != 100)
+                          {
+                              str = str + " and contratos.IdDelegacion=" + cboxNotario.SelectedValue.ToString();
+                          }
+                      }
+                
+                }
             }
 
-
-            else if (TipoEnvio == "DELEGACION")
+            else if (TipoEnvio == "DELEGACION" || TipoEnvio == "")
             {
 
-                str = str + " INNER JOIN seguimiento on MovEscrituras.numescritura = seguimiento.idelemento ";
-                str = str + " WHERE  MovEscrituras.Cancelado=0 and  CONTRATOS.Cancelado = 0";
-                str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
-                str = str + " and MovEscrituras.IRPP = 1  and  (MovEscrituras.escimp=1) and (MovEscrituras.EscEnt=0 or MovEscrituras.EscEnt is null) and  (MovEscrituras.paqEnv=0 or  MovEscrituras.paqEnv is null)";
 
 
-                str = str + "   and ((Seguimiento.IdAccion in(92,70) and Seguimiento.Estatus='A' and ";
-                if (chk6Meses.IsChecked == true)
-                { str = str + " DATEDIFF(MONTH, MovEscrituras.FechaImpresion, GETDATE() )>=6)	) "; }
-                else { str = str + "  DATEDIFF(MONTH, MovEscrituras.FechaImpresion, GETDATE() )>=0)	)"; }
-
-                str = str + " AND seguimiento.FechaOperacion= (select Max(seguimiento.FechaOperacion) from Seguimiento where seguimiento.IdAccion IN( 92,70) and seguimiento.idelemento=MovEscrituras.NumEscritura)";
-                if (cboxNotario.SelectedIndex > -1)
+                if (chkResguradoInterno.IsChecked == true)
                 {
-                    if (Convert.ToInt16(cboxNotario.SelectedValue.ToString()) > 0 && Convert.ToInt16(cboxNotario.SelectedValue.ToString()) != 100)
+                    str = str + " INNER JOIN seguimiento on MovEscrituras.numescritura = seguimiento.idelemento ";
+                    str = str + " WHERE  MovEscrituras.Cancelado=0 and  CONTRATOS.Cancelado = 0";
+                    str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
+                    str = str + " and MovEscrituras.IRPP = 1  and  (MovEscrituras.escimp=1) and MovEscrituras.EnResguardoInt = 1";
+                    str = str + "   and Seguimiento.IdAccion in(64) and Seguimiento.Estatus='A' and seguimiento.Observaciones='ENVIADO A: JURIDICO INTERNO; '";
+                    str = str + " AND seguimiento.FechaOperacion= (select Max(seguimiento.FechaOperacion) from Seguimiento where seguimiento.IdAccion IN( 64) and seguimiento.idelemento=MovEscrituras.NumEscritura)";
+                    if (cboxNotario.SelectedIndex > -1)
                     {
-                        str = str + " and contratos.IdDelegacion=" + cboxNotario.SelectedValue.ToString();
+                        if (Convert.ToInt16(cboxNotario.SelectedValue.ToString()) > 0 && Convert.ToInt16(cboxNotario.SelectedValue.ToString()) != 100)
+                        {
+                            str = str + " and contratos.IdDelegacion=" + cboxNotario.SelectedValue.ToString();
+                        }
+                    }
+
+                }
+                else{
+
+                    str = str + " INNER JOIN seguimiento on MovEscrituras.numescritura = seguimiento.idelemento ";
+                    str = str + " WHERE  MovEscrituras.Cancelado=0 and  CONTRATOS.Cancelado = 0";
+                    str = str + " and MovEscrituras.aprobdel = 1  and  MovEscrituras.aprobtec = 1 and  MovEscrituras.aprobfin = 1  and MovEscrituras.aprobjur = 1";
+                    str = str + " and MovEscrituras.IRPP = 1  and  (MovEscrituras.escimp=1) and (MovEscrituras.EscEnt=0 or MovEscrituras.EscEnt is null) and  (MovEscrituras.paqEnv=0 or  MovEscrituras.paqEnv is null)";
+
+
+                    str = str + "   and ((Seguimiento.IdAccion in(92,70) and Seguimiento.Estatus='A' and ";
+                    if (chk6Meses.IsChecked == true)
+                    { str = str + " DATEDIFF(MONTH, MovEscrituras.FechaImpresion, GETDATE() )>=6)	) "; }
+                    else { str = str + "  DATEDIFF(MONTH, MovEscrituras.FechaImpresion, GETDATE() )>=0)	)"; }
+
+                    str = str + " AND seguimiento.FechaOperacion= (select Max(seguimiento.FechaOperacion) from Seguimiento where seguimiento.IdAccion IN( 92,70) and seguimiento.idelemento=MovEscrituras.NumEscritura)";
+                    if (cboxNotario.SelectedIndex > -1)
+                    {
+                        if (Convert.ToInt16(cboxNotario.SelectedValue.ToString()) > 0 && Convert.ToInt16(cboxNotario.SelectedValue.ToString()) != 100)
+                        {
+                            str = str + " and contratos.IdDelegacion=" + cboxNotario.SelectedValue.ToString();
+                        }
                     }
                 }
-                //str = str + " order by DELEGACIONES.Delegacion, Municipios.Municipio , CatColonia.NOMBRE_OFICIAL, Lotes.Manzana, Lotes.Lote"; ;
+                    //str = str + " order by DELEGACIONES.Delegacion, Municipios.Municipio , CatColonia.NOMBRE_OFICIAL, Lotes.Manzana, Lotes.Lote"; ;
 
-
+            }
+           
+            
              str = str + "    ORDER BY DELEGACIONES.Delegacion, Municipios.Municipio, CatColonia.NOMBRE_OFICIAL, ";
              str = str + " cASE WHEN IsNumeric(Lotes.Manzana) = 1 THEN RIGHT(Replicate('0', 21) + Lotes.Manzana, 20) WHEN IsNumeric(Lotes.Manzana) = 0 THEN LEFT(Lotes.Manzana + Replicate('', 21), 20) ELSE Lotes.Manzana end asc";
              str = str + " ,CASE WHEN IsNumeric(lotes.lote) = 1 THEN RIGHT(Replicate('0', 21) + lotes.lote, 20) WHEN IsNumeric(lotes.lote) = 0 THEN LEFT(lotes.lote + Replicate('', 21), 20) ELSE lotes.lote END asc ";
              strResguardo = str;
-            }
+            
 
 
             cmd.CommandText = str;
@@ -425,6 +466,9 @@ namespace WpfApplication2
                 con.Close();
             }
             catch { }
+
+
+
         }
 
         private void cmdSalir_Click(object sender, RoutedEventArgs e)
@@ -447,12 +491,7 @@ namespace WpfApplication2
 
             }
 
-            //if (txt_Destino.Text == "")
-            //{
-            //    MessageBox.Show("Por favor, Introduzaca el Número de Notaria", "Atencion");
-            //    return;
-
-            //}
+           
             if (txtOficio.Text == "")
             {
                 MessageBox.Show("Por favor, Introduzca el Número de oficio", "Atencion", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -460,9 +499,6 @@ namespace WpfApplication2
 
             }
             ClassSeguimiento ClsSeguimiento = new ClassSeguimiento();
-
-
-
             //recorrer todos los renglones verificar cuales estan seleccionados
             string numcontrato = "";
             for (int i = 0; i < dgEnvios.Items.Count - 1; i++)
@@ -481,18 +517,18 @@ namespace WpfApplication2
                     // Proceder a registrar como enviada la escritura
 
                     SqlConnection con = new SqlConnection();
-
                     SqlCommand cmd = new SqlCommand();
-
                     String str;
-
                     con.ConnectionString = cadenaConexion;
-
                     cmd.Connection = con;
-
-
                     // Registrar las escrituras como empaquetada paqenv = 1
-                    str = "SET DATEFORMAT dmy; update MovEscrituras  set FechaUltimaMod='" + DateTime.Now.ToString("dd/MM/yyyy hh:mm") + "', enviar=1, paqenv = 1 , IdEmpModifica= '" + claveUsuario + "' where cancelado=0 and   numescritura = '" + clave_escritura + "' ";
+                     str = "SET DATEFORMAT dmy; update MovEscrituras  set FechaUltimaMod='" + DateTime.Now.ToString("dd/MM/yyyy hh:mm") + "', enviar=1,";
+                     if (cboxNotario.Text=="JURIDICO INTERNO")
+                     {
+                         str = str + " EnResguardoInt = 1,";
+                     }
+                     
+                     str = str + "paqenv = 1, IdEmpModifica= '" + claveUsuario + "' where cancelado=0 and   numescritura = '" + clave_escritura + "' ";
                     cmd.CommandText = str;
                     con.Open();
                     try
@@ -544,13 +580,16 @@ namespace WpfApplication2
                             else if (TipoEnvio == "DELEGACION" || TipoEnvio == "RESGUARDO")
                             {
                                 TipoEnvio = "RESGUARDO";
-                                ClsSeguimiento.idaccion = Tipo_Accion.Envio_Resguardo;
+                                ClsSeguimiento.idaccion = Tipo_Accion.Envio_ResguardoDelegacion;
+                                
                                 if (cboxNotario.Text != "COORDINACIÓN DE DELEGACIONES" && cboxNotario.Text != "JURIDICO INTERNO")
                                 {
+                                    ClsSeguimiento.idaccion = Tipo_Accion.Envio_Resguardo;
                                     ClsSeguimiento.observaciones = "DELEGACION: " + cboxNotario.Text + "; " + txtObservaciones.Text;
                                 }
                                 else if (cboxNotario.Text == "JURIDICO INTERNO")
                                 {
+                                    ClsSeguimiento.idaccion = Tipo_Accion.Envio_Resguardo;
                                     TipoEnvio = "RESGUARDO";
                                     ClsSeguimiento.observaciones = "ENVIADO A: " + cboxNotario.Text + "; " + txtObservaciones.Text;
                                     //ClsSeguimiento.observaciones = "" + cboxNotario.Text + "; " + txtObservaciones.Text;
@@ -577,11 +616,6 @@ namespace WpfApplication2
 
                                 try
                                 {
-
-
-
-
-
                                     ClsConfiguracion = new ClassConfiguracion();
                                     ClsConfiguracion.Cargar_Datos();
                                     con = new SqlConnection();
@@ -609,17 +643,17 @@ namespace WpfApplication2
                 }
             }
             MessageBox.Show("Se registro el paquete de documentos a enviar", "Exito", MessageBoxButton.OK, MessageBoxImage.Information);
-
-            // new System.Threading.Thread(EscriturasEnvidas).Start();
-            // EscriturasEnvidas();
-            // Recargar el grid con los registros restantes despues de procesar la solicitud de impresion
-
+            if (label10.Content as string == "Envios a Delegacion")
+            {
+                TipoEnvio = "DELEGACION";
+            }
             txtObservaciones.Text = "";
             txtOficio.Text = "";
+            cboxNotario.SelectedIndex = -1;
+            chkResguradoInterno.IsChecked = false;
+            chk6Meses.IsChecked = false;
+            chk_todos.IsChecked = false;
             Cargar_Grid("0");
-
-
-
 
         }
 
@@ -893,6 +927,7 @@ namespace WpfApplication2
         {
             if (cboxNotario.SelectedIndex >= 0 && label10.Content.ToString() == "Envios a Delegacion")
             {
+                //TipoEnvio=cboxNotario.Text;
                 Cargar_Grid("0");
             }
         }
@@ -1335,6 +1370,20 @@ namespace WpfApplication2
             {
                 MessageBox.Show(error.Message, "Error, Ocurrio un error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+       
+
+        private void chkResguradoInterno_Checked(object sender, RoutedEventArgs e)
+        {
+           // TipoEnvio = "RESGUARDO";
+            Cargar_Grid("0");
+        }
+
+        private void chkResguradoInterno_Unchecked(object sender, RoutedEventArgs e)
+        {
+         
+            Cargar_Grid("0");
         }
 
     }

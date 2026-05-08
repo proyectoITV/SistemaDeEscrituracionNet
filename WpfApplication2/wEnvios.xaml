@@ -184,5 +184,6 @@
         </Expander>
         <CheckBox Content="En resguardo por más de 6 Meses" Height="16" HorizontalAlignment="Left" Margin="164,81,0,0" Name="chk6Meses" VerticalAlignment="Top" Visibility="Hidden" Checked="chk6Meses_Checked" Unchecked="chk6Meses_Unchecked" />
         <StackPanel Height="33" Margin="10,42,678,586" Name="stpMensaje" VerticalAlignment="Center" Visibility="Visible" />
+        <CheckBox x:Name="chkResguradoInterno" Content="En Resguardo Interno" HorizontalAlignment="Left" Margin="455,77,0,0" VerticalAlignment="Top" Checked="chkResguradoInterno_Checked" Unchecked="chkResguradoInterno_Unchecked" Visibility="Hidden" />
     </Grid>
 </Window>

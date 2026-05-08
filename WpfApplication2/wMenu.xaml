@@ -545,7 +545,7 @@
             <StatusBarItem Content="MODULO DE ESCRITURACIÓN" Width="200" FontWeight="Bold" HorizontalContentAlignment="Center"></StatusBarItem>
             <Separator></Separator>
             <StatusBarItem   Content="VERSION:" FontWeight="SemiBold"></StatusBarItem>
-            <TextBlock  x:Name="txbVersion" Width="100"><Run Text="2.12"/><Run Language="es-mx" Text="5"/><Run Text=" "/><Run Language="es-mx" Text="31"/><Run Text="-03-2026"/></TextBlock>
+            <TextBlock  x:Name="txbVersion" Width="100"><Run Text="2.12"/><Run Language="es-mx" Text="5"/><Run Text=" "/><Run Language="es-mx" Text="05"/><Run Text="-0"/><Run Language="es-mx" Text="5"/><Run Text="-2026"/></TextBlock>
             <Separator></Separator>
             <StatusBarItem   Content="SERVIDOR:" FontWeight="SemiBold"></StatusBarItem>
             <TextBlock  Name="txbServidor" Width="120"></TextBlock>

@@ -159,7 +159,7 @@
 Para finalizar por favor de click en el boton vista previa." VerticalAlignment="Top" Width="316" Grid.Row="1" Grid.RowSpan="2" TextWrapping="Wrap" />
             <StackPanel Height="56" Margin="26,93,36,81" Name="stpMensaje" VerticalAlignment="Center" Visibility="Visible" Grid.Column="1" Grid.Row="2" />
         </Grid>
-        <Button Height="30" HorizontalAlignment="Left" Margin="582,605,0,0" Name="cmdSalir" VerticalAlignment="Top" Width="90" Click="cmdSalir_Click">
+        <Button Height="30" HorizontalAlignment="Left" Margin="513,612.04,0,0" Name="cmdSalir" VerticalAlignment="Top" Width="90" Click="cmdSalir_Click">
             <Grid Width="70">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="30" />
@@ -173,7 +173,7 @@ Para finalizar por favor de click en el boton vista previa." VerticalAlignment="
                 <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Margin="27,5,1,8" Text="Salir"  Grid.ColumnSpan="2" TextAlignment="Center" />
             </Grid>
         </Button>
-        <Button Height="30" HorizontalAlignment="Left" Margin="488,605,0,0" Name="cmdSiguiente" VerticalAlignment="Top" Width="90" Click="cmdSiguiente_Click">
+        <Button Height="30" HorizontalAlignment="Left" Margin="419,612.04,0,0" Name="cmdSiguiente" VerticalAlignment="Top" Width="90" Click="cmdSiguiente_Click">
             <Grid Width="86">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="30" />
@@ -187,7 +187,7 @@ Para finalizar por favor de click en el boton vista previa." VerticalAlignment="
                 <TextBlock FontFamily="calibri" FontSize="12" Foreground="Black" Grid.ColumnSpan="3" Margin="17,5,0,8" Text="Siguiente" TextAlignment="Center" Name="txtBtnSiguiente" />
             </Grid>
         </Button>
-        <Button Height="30" HorizontalAlignment="Left" Margin="389,605,0,0" Name="cmdAnterior" VerticalAlignment="Top" Width="90" IsEnabled="True" Click="cmdAnterior_Click">
+        <Button Height="30" HorizontalAlignment="Left" Margin="326,612.04,0,0" Name="cmdAnterior" VerticalAlignment="Top" Width="90" IsEnabled="True" Click="cmdAnterior_Click">
             <Grid Width="80">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="30" />
@@ -406,5 +406,6 @@ Para finalizar por favor de click en el boton vista previa." VerticalAlignment="
             <RadioButton Content="6 Meses de Antigüedad" Height="16" HorizontalAlignment="Left" Margin="20,70,0,0" x:Name="rb6Meses" VerticalAlignment="Top" Grid.Row="2"  />
             <RadioButton Content="9 Meses o más de Antigüedad" Height="16" HorizontalAlignment="Left" Margin="20,96,0,0" x:Name="rb9Meses" VerticalAlignment="Top"  />
         </Grid>
+        <Button x:Name="cmdExportar" Content="Exportar a Excel" HorizontalAlignment="Left" Margin="606,612.04,0,0" VerticalAlignment="Top" Width="90" Height="30" Click="cmdExportar_Click" Visibility="Hidden"/>
     </Grid>
 </Window>

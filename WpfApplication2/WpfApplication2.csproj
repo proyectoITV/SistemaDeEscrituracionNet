@@ -47,7 +47,7 @@
     <SuiteName>Modulo de Escrituracion</SuiteName>
     <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
     <WebPage>ModuloEscrituracion.htm</WebPage>
-    <ApplicationRevision>185</ApplicationRevision>
+    <ApplicationRevision>192</ApplicationRevision>
     <ApplicationVersion>2.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -90,12 +90,17 @@
     <Reference Include="Ionic.Zip">
       <HintPath>bin\Debug\Ionic.Zip.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Office.Interop.Excel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" />
     <Reference Include="Microsoft.Office.Interop.Word, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" />
     <Reference Include="Microsoft.ReportViewer.Common, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.ReportViewer.WinForms, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Vbe.Interop, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\..\..\..\..\..\Windows\assembly\GAC_MSIL\Microsoft.Vbe.Interop\15.0.0.0__71e9bce111e9429c\Microsoft.Vbe.Interop.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="ReachFramework">
@@ -174,6 +179,8 @@
     <Compile Include="CLASES\ClassFtp.cs" />
     <Compile Include="CLASES\ClassFunciones.cs" />
     <Compile Include="CLASES\cVariablesGlobales.cs" />
+    <Compile Include="ExcelPackage.cs" />
+    <Compile Include="ExcelWorksheet.cs" />
     <Compile Include="OficioSolicitudIndividual.cs">
       <DependentUpon>OficioSolicitudIndividual.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -310,12 +317,6 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="REPORTES\SeguimientoXmes.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="REPORTES\SeguimientoXmes1.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>SeguimientoXmes.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="uDetenerTramiteJuridico.xaml.cs">
@@ -882,7 +883,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="REPORTES\ReporteSolicitudesEnviadasRecibidasResguardo.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>ReporteSolicitudesEnviadasRecibidasResguardo.cs</LastGenOutput>
+      <LastGenOutput>ReporteSolicitudesEnviadasRecibidasResguardo1.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="REPORTES\ReporteSolicitudesRecibidasExpMeses.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -2011,6 +2012,35 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\moñonegro.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="Microsoft.Office.Core">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>7</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="Microsoft.Office.Interop.Excel">
+      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>8</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
